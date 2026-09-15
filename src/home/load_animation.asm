@@ -242,7 +242,7 @@ LoadScene::
 ; draws player's portrait at b,c
 DrawPlayerPortrait::
 	ld a, EVENT_PLAYER_GENDER
-	farcall GetEventValue
+	call GetEventValue
 	or a
  	ld a, PORTRAIT_PLAYER
 	jr z, .got_pic

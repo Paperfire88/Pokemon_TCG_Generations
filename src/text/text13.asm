@@ -27,10 +27,10 @@ FirestarterName:
 	done
 
 FirestarterDescription:
-	text "Once per turn, you can Attach 1 <FIRE>"
-	line "Energy card from your discard pile"
-	line "to one of your Benched PKMN. then,"
-	line "Put 1 <HP_NOK> damage counter on it."
+	text "Once per turn, you can Attach 1"
+	line "[<FIRE>] Energy card from your discard"
+	line "pile to one of your Benched PKMN."
+	line "Put 1 [<HP_NOK>] damage counter on it."
 	done 
 
 SkyDropName:
@@ -43,9 +43,9 @@ SkyDropDescription:
 	done	
 
 FireCallForFamilyDescription:
-	text "If your Bench isn't full:Search your"
-	line "deck for a <FIRE> Basic PKMN and put it"
-	line "onto your Bench. Shuffle your deck."
+	text "Search your deck for a [<FIRE>] Basic"
+	line "PKMN and put it onto your Bench."
+	line "Shuffle your deck."
 	done
 
 ChooseBasicFirePokemonText:
@@ -331,7 +331,7 @@ GreeningCellsName:
 GreeningCellsDescription:
 	text "When you play this PKMN from your"
 	line "hand, Search your deck for up to 2"
-	line "<GRASS> Energy and put them into your"
+	line "[<GRASS>] Energy and put them into your"
 	line "hand. Shuffle your deck afterward."
 	done
 
@@ -388,7 +388,7 @@ FindIceName:
 	done
 
 FindIceDescription:
-	text "Search your deck for up to 2 <WATER>"
+	text "Search your deck for up to 2 [<WATER>]"
 	line "Energy and put them into your hand."
 	line "Shuffle your deck afterward."
 	done
@@ -400,7 +400,7 @@ JawLockName:
 JawLockDescription:
 	text "During your opponent's next turn the"
 	line "Defending PKMN can't retreat. If it"
-	line "has a Retreat cost of 2 or more <COLORLESS>,"
+	line "has a Retreat cost of 2 or more [<COLORLESS>]"
 	line "Discard an Energy (If any), from it."
 	done
 
@@ -629,9 +629,9 @@ DrawaCardforeachHeadsText:
 	done
 
 LightningCallForFamilyDescription:
-	text "If your Bench isn't full:Search your"
-	line "deck for a <LIGHTNING> Basic PKMN and put it"
-	line "onto your Bench. Shuffle your deck."
+	text "Search your deck for a [<LIGHTNING>] Basic"
+	line "PKMN and put it onto your Bench."
+	line "Shuffle your deck."
 	done
 
 MagnetismName:
@@ -725,9 +725,10 @@ StrangePollenName:
 	done		
 
 StrangePollenDescription:
-	text "Heal 20 damage from this PKMN."
-	line "If it has full HP <HP_OK>, the Defending"
-	line "PKMN is now Burned and Asleep."
+	text "If this PKMN is at full HP [<HP_OK>], the"
+	line "Defending PKMN is now Burned and"
+	line "Asleep. else, Heal 20 damage from"
+	line "this PKMN."
 	done
 
 LitwickName:
@@ -755,8 +756,8 @@ KindlingPanicName:
 	done
 
 Discard1cardfromTopOPDescription:
-	text "Discard the Top card of Your"
-	line "Opponent's Deck."
+	text "Discard the Top card of Your Opp.'s"
+	line "Deck."
 	done
 
 SearingFlameName:
@@ -768,7 +769,7 @@ ScorchingEmbersName:
 	done
 
 ScorchingEmbersDescription:
-	text "You can Discard 1 <FIRE> Energy card"
+	text "You can Discard 1 [<FIRE>] Energy card"
 	line "attached to This PKMN; The Defending"
 	line "PKMN is now Burned."
 	done	
@@ -799,8 +800,8 @@ SoulBurnerName:
 	done
 
 SoulBurnerDescription:	
-	text "this does +10 damage for each PKMN in"
-	line "your Opp. discard pile (up to 10)."
+	text "this does +10 damage for each PKMN"
+	line "in your Opp. discard pile (up to 10)"
 	done
 
 BillowingHeatWaveName:
@@ -897,11 +898,9 @@ MiracleScalesName:
 	done
 
 MiracleScalesDescription:
-	text "As long as this PKMN is on play,"
-	line "Heal 10 more damage each time you"
-	line "heal a PKMN with a card or effect."
-	line "Only 1 [MIRCACLE SCALES] can be"
-	line "activated at the same time."
+	text "Each time you heal a PKMN, heal it"
+	line "for 10 more damage. The effect of"
+	line "[MIRCACLE SCALES] doesn't stack."
 	done
 
 WoodHammerName:
@@ -909,9 +908,8 @@ WoodHammerName:
 	done
 
 WoodHammerDescription:
-	text "this does 30 damage to itself. If you"
-	line "healed HP this turn, this attack"
-	line "does +20 damage."
+	text "Take 30 recoil damage. If you healed"
+	line "HP this turn, this does +20 damage."
 	done
 
 SpikesName:
@@ -960,7 +958,7 @@ WaterDripName:
 	done
 
 WaterDripDescription:
-	text "Bounce 1 <WATER> Energy card attached to"
+	text "Bounce 1 [<WATER>] Energy attached to"
 	line "this PKMN to your hand; Draw 1 card."
 	done
 
@@ -991,7 +989,7 @@ WaterSplashName:
 	done
 
 WaterSplashDescription:
-	text "You can Bounce 1 <WATER> Energy card"
+	text "You can Bounce 1 [<WATER>] Energy"
 	line "attached to this PKMN to your hand;"
 	line "this attack does +20 damage."
 	done
@@ -1175,8 +1173,8 @@ BurningPoisonName:
 	done
 
 BurningPoisonDescription:
-	text "Discard 1 <FIRE> Energy attached to This"
-	line "PKMN; the Defending PKMN is now"
+	text "Discard 1 [<FIRE>] Energy attached to"
+	line "This PKMN; the Defending PKMN is now"
 	line "Poisoned and Burned."
 	done
 
@@ -1290,9 +1288,9 @@ RipOffName:
 	done
 
 PsychicCallForFamilyDescription:
-	text "If your Bench isn't full:Search your"
-	line "deck for a <PSYCHIC> Basic PKMN and put it"
-	line "onto your Bench. Shuffle your deck."
+	text "Search your deck for a [<PSYCHIC>] Basic"
+	line "PKMN and put it onto your Bench."
+	line "Shuffle your deck."
 	done
 
 MysteriousPowderName:
@@ -1353,8 +1351,8 @@ SleepDrainName:
 SleepDrainDescription:
 	text "If the Defending PKMN is Asleep,"
 	line "This Attack does +20 Damage and"
-	line "Heal damage from this PKMN equal to"
-	line "half the damage done (rounded up)."
+	line "Heal this PKMN for half the damage"
+	line "done (rounded up)."
 	done		
 
 FairyWindName:
@@ -1491,9 +1489,9 @@ ThiefName:
 	done
 
 DarknessCallForFamilyDescription:
-	text "If your Bench isn't full:Search your"
-	line "deck for a <DARKNESS> Basic PKMN and put it"
-	line "onto your Bench. Shuffle your deck."
+	text "Search your deck for a [<DARKNESS>] Basic"
+	line "PKMN and put it onto your Bench."
+	line "Shuffle your deck."
 	done
 
 SpitPoisonName:

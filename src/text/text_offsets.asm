@@ -2007,7 +2007,6 @@ TextOffsets::
 	textpointer PoisonBeeName
 	textpointer DecidueyeDescription
 	textpointer CascoonName
-	textpointer SnakeName
 	textpointer EkansDescription
 	textpointer DustoxName
 	textpointer LuringGlowName
@@ -2043,7 +2042,6 @@ TextOffsets::
 	textpointer ZubatName
 	textpointer LeechLifeName
 	textpointer LeechLifeDescription
-	textpointer BatName
 	textpointer ZubatDescription
 	textpointer GolbatName
 	textpointer GolbatDescription
@@ -2076,7 +2074,6 @@ TextOffsets::
 	textpointer YanmegaName
 	textpointer VenomPowderName
 	textpointer VenomPowderDescription
-	textpointer PoisonmothName
 	textpointer YANMEGADescription
 	textpointer BounsweetName
 	textpointer BounsweetDescription
@@ -2127,7 +2124,6 @@ TextOffsets::
 	textpointer ScytherDescription
 	textpointer ScizorName
 	textpointer IronGripName
-	textpointer StagbeetleName
 	textpointer ScizorDescription
 	textpointer TepigName
 	textpointer EmberName
@@ -2159,7 +2155,6 @@ TextOffsets::
 	textpointer KingdraDescription
 	textpointer SizzlipedeName
 	textpointer FlareName
-	textpointer PuppyName
 	textpointer SizzlipedeDescription
 	textpointer CentiskorchName
 	textpointer QuickAttackName
@@ -2209,7 +2204,6 @@ TextOffsets::
 	textpointer RainDanceDescription
 	textpointer HydroPumpName
 	textpointer HydroPumpDescription
-	textpointer ShellfishName
 	textpointer GreninjaDescription
 	textpointer BuizelName
 	textpointer KnockOffName
@@ -2224,7 +2218,6 @@ TextOffsets::
 	textpointer TympoleName
 	textpointer WaterGunName
 	textpointer PoliwagsWaterGunDescription
-	textpointer TadpoleName
 	textpointer TympoleDescription
 	textpointer PalpitoadName
 	textpointer AmnesiaName
@@ -2242,7 +2235,6 @@ TextOffsets::
 	textpointer TentacruelDescription
 	textpointer SeelName
 	textpointer HeadbuttName
-	textpointer SeaLionName
 	textpointer SeelDescription
 	textpointer DewgongName
 	textpointer CrushingIceName
@@ -2266,14 +2258,12 @@ TextOffsets::
 	textpointer ClawitzerDescription
 	textpointer HorseaName
 	textpointer OpponentAttackMayDoNothingDescription
-	textpointer DragonName
 	textpointer HorseaDescription
 	textpointer SeadraName
 	textpointer SeadrasWaterGunDescription
 	textpointer SeadraDescription
 	textpointer BasculinName
 	textpointer HornAttackName
-	textpointer GoldfishName
 	textpointer BasculinDescription
 	textpointer BasculegionName
 	textpointer WaterfallName
@@ -2291,7 +2281,6 @@ TextOffsets::
 	textpointer SneaselName
 	textpointer TackleName
 	textpointer MagikarpsFlailDescription
-	textpointer FishName
 	textpointer SneaselDescription
 	textpointer WeavileName
 	textpointer DragonRageName
@@ -2304,14 +2293,12 @@ TextOffsets::
 	textpointer VaporeonName
 	textpointer FocusEnergyName
 	textpointer FocusEnergyDescription
-	textpointer BubbleJetName
 	textpointer DrednawDescription
 	textpointer VaporeonLv42Description
 	textpointer OmanyteName
 	textpointer MysteriousFossilName
 	textpointer ClairvoyanceName
 	textpointer ClairvoyanceDescription
-	textpointer SpiralName
 	textpointer OmanyteDescription
 	textpointer OmastarName
 	textpointer OmastarDescription
@@ -2319,7 +2306,6 @@ TextOffsets::
 	textpointer FreezeDryName
 	textpointer BlizzardName
 	textpointer BlizzardDescription
-	textpointer FreezeName
 	textpointer RelicanthDescription
 	textpointer QuickfreezeName
 	textpointer QuickfreezeDescription
@@ -2330,7 +2316,6 @@ TextOffsets::
 	textpointer VoltSwitchName
 	textpointer ThunderJoltName
 	textpointer ThunderJoltDescription
-	textpointer MouseName
 	textpointer BlitzleDescription
 	textpointer SparkName
 	textpointer SparkDescription
@@ -2352,7 +2337,6 @@ TextOffsets::
 	textpointer HelioliskDescription
 	textpointer MagnemiteName
 	textpointer ThunderWaveName
-	textpointer MagnetName
 	textpointer MagnemiteLv13Description
 	textpointer MagneticStormName
 	textpointer MagneticStormDescription
@@ -2452,7 +2436,6 @@ TextOffsets::
 	textpointer MegatonName
 	textpointer GolemDescription
 	textpointer HawluchaName
-	textpointer RockSnakeName
 	textpointer Hawlucha
 	textpointer LarvitarName
 	textpointer SnivelName
@@ -2472,12 +2455,10 @@ TextOffsets::
 	textpointer StretchKickName
 	textpointer StretchKickDescription
 	textpointer HighJumpKickName
-	textpointer KickingName
 	textpointer HitmonleeDescription
 	textpointer HitmonchanName
 	textpointer JabName
 	textpointer SkyUppercut
-	textpointer PunchingName
 	textpointer HitmonchanDescription
 	textpointer CufantName
 	textpointer LeerName
@@ -2502,7 +2483,6 @@ TextOffsets::
 	textpointer FossilName
 	textpointer AerodactylDescription
 	textpointer DeinoName
-	textpointer PsiName
 	textpointer AbraDescription
 	textpointer ZweilousName
 	textpointer KadabrasRecoverDescription
@@ -2526,7 +2506,6 @@ TextOffsets::
 	textpointer SleepingGasName
 	textpointer MayInflictSleepDescription
 	textpointer DestinyBondName
-	textpointer RequiemName
 	textpointer DuskullDescription
 	textpointer EnergyConversionName
 	textpointer EnergyConversionDescription
@@ -2536,14 +2515,11 @@ TextOffsets::
 	textpointer TransparencyDescription
 	textpointer NightmareName
 	textpointer DusclopsDescription
-	textpointer DreamEaterName
-	textpointer DreamEaterDescription
 	textpointer DusknoirName
 	textpointer SinisterHandName
 	textpointer SinisterHandDescription
 	textpointer PhantomPainName
 	textpointer PhantomPainDescription
-	textpointer ShadowName
 	textpointer DusknoirDescription
 	textpointer MurkrowName
 	textpointer PoundName
@@ -2567,7 +2543,6 @@ TextOffsets::
 	textpointer MewtwoName
 	textpointer PsychicName
 	textpointer PsychicDescription
-	textpointer GeneticName
 	textpointer UmbreonDescription
 	textpointer EnergyAbsorptionName
 	textpointer EnergyAbsorptionDescription
@@ -2576,7 +2551,6 @@ TextOffsets::
 	textpointer MewName
 	textpointer DummyDollName
 	textpointer NeutralizingShieldDescription
-	textpointer NewSpeciesName
 	textpointer MimikyuDescription
 	textpointer MysteryAttackName
 	textpointer MysteryAttackDescription
@@ -2586,7 +2560,6 @@ TextOffsets::
 	textpointer DevolutionBeamName
 	textpointer DevolutionBeamDescription
 	textpointer RookideeName
-	textpointer TinyBirdName
 	textpointer RookideeDescription
 	textpointer CorvisquireName
 	textpointer MirrorMoveName
@@ -2600,7 +2573,6 @@ TextOffsets::
 	textpointer HurricaneDescription
 	textpointer PorygonZDescription
 	textpointer ZigzagoonName
-	textpointer RacoonName
 	textpointer RattataDescription
 	textpointer LinooneName
 	textpointer SuperFangName
@@ -2639,7 +2611,6 @@ TextOffsets::
 	textpointer MeowthName
 	textpointer CatPunchName
 	textpointer CatPunchDescription
-	textpointer ScratchCatName
 	textpointer Porygon2Description
 	textpointer PayDayName
 	textpointer PayDayDescription
@@ -2681,24 +2652,20 @@ TextOffsets::
 	textpointer DittoName
 	textpointer MorphName
 	textpointer MorphDescription
-	textpointer TransformName
 	textpointer DittoDescription
 	textpointer TailWagName
 	textpointer TailWagDescription
-	textpointer EvolutionName
 	textpointer EeveeDescription
 	textpointer PorygonName
 	textpointer Conversion1Name
 	textpointer Conversion1Description
 	textpointer Conversion2Name
 	textpointer Conversion2Description
-	textpointer VirtualName
 	textpointer PorygonDescription
 	textpointer KilowattrelName
 	textpointer ThickSkinnedName
 	textpointer ThickSkinnedDescription
 	textpointer BodySlamName
-	textpointer SleepingName
 	textpointer GoomyName
 	textpointer DratiniDescription
 	textpointer SliggooName
@@ -3053,7 +3020,6 @@ TextOffsets::
 	textpointer	HuntingName; 0x0ced
 	textpointer ViseBiteDescription; 0x0cee
 	textpointer	LoudMixName; 0x0cef
-	textpointer	KabutiDescription; 0x0cf0
 	textpointer	ElectricalRiotDescription; 0x0cf1
 	textpointer	CinderCannonDescription; 0x0cf2
 	textpointer	FlareUpName; 0x0cf8
@@ -3104,96 +3070,11 @@ TextOffsets::
 	textpointer HoohTradeCardName; 0x0cff
 	textpointer KrookodileTradeCardName; 0x0cff
 	textpointer OrbeetleTradeCardName; 0x0cff		
-	textpointer EruptionName; 0x0cff		
-	textpointer BlastTurtleName; 0x0cff		
-	textpointer BubbleFrogName; 0x0cff		
-	textpointer NinjaName; 0x0cff			
-	textpointer CaveName; 0x0cff	
-	textpointer SeaWeaselName; 0x0cff		
-	textpointer VibrationName; 0x0cff		
-	textpointer MockKelpName; 0x0cff			
-	textpointer SeagullName; 0x0cff		
-	textpointer WaterBirdName; 0x0cff			
-	textpointer HowlitzerName; 0x0cff	
-	textpointer HostileName; 0x0cff			
-	textpointer BigFishName; 0x0cff				
-	textpointer WaterBubbleName; 0x0cff		
-	textpointer SharpClawName; 0x0cff					
-	textpointer SnappingName; 0x0cff						
-	textpointer LongevityName; 0x0cff						
-	textpointer AuroraName; 0x0cff						
+	textpointer EruptionName; 0x0cff								
 	textpointer ElectroCannonName; 0x0cff						
-	textpointer ElectrifiedName; 0x0cff						
-	textpointer GeneratorName; 0x0cff						
-	textpointer SeaUrchinName; 0x0cff						
-	textpointer FlashName; 0x0cff	
-	textpointer GleamEyesName; 0x0cff		
-	textpointer SkySquirrelName; 0x0cff							
-	textpointer BabyName; 0x0cff							
-	textpointer PunkName; 0x0cff							
-	textpointer BatteryName; 0x0cff	
-	textpointer ThunderclapName; 0x0cff	
-	textpointer EleFishName; 0x0cff	
-	textpointer VikingName; 0x0cff	
-	textpointer SandSnakeName; 0x0cff	
-	textpointer ToxicMouthName; 0x0cff	
-	textpointer DesertCrocName; 0x0cff	
 	textpointer IntimidationName; 0x0cff	
-	textpointer AntPitName; 0x0cff	
-	textpointer MysticName; 0x0cff
-	textpointer WrestlingName; 0x0cff	
-	textpointer ArmorName; 0x0cff	
-	textpointer HardShellName; 0x0cff	
-	textpointer RockSkinName; 0x0cff
-	textpointer CopperdermName; 0x0cff	
-	textpointer DespotName; 0x0cff	
-	textpointer IrateName; 0x0cff	
-	textpointer BrutalName; 0x0cff	
-	textpointer GnashTeethName; 0x0cff	
-	textpointer RevolvingName; 0x0cff	
-	textpointer OverturningName; 0x0cff	
-	textpointer BeckonName; 0x0cff	
-	textpointer GripperName; 0x0cff	
-	textpointer ScreechName; 0x0cff	
-	textpointer MagicalName; 0x0cff	
-	textpointer BigBossName; 0x0cff	
-	textpointer ForbiddenName; 0x0cff	
-	textpointer SunName; 0x0cff	
-	textpointer MoonlightName; 0x0cff	
-	textpointer RadomeName; 0x0cff	
-	textpointer SevenSpotName; 0x0cff	
-	textpointer DisguiseName; 0x0cff		
-	textpointer LunarName; 0x0cff			
-	textpointer RavenName; 0x0cff	
-	textpointer TinyRacconName; 0x0cff	
-	textpointer RushingName; 0x0cff				
-	textpointer SpikeBallName; 0x0cff					
-	textpointer HappinessName; 0x0cff					
-	textpointer JubileeName; 0x0cff	
-	textpointer FlailingName; 0x0cff	
-	textpointer StrongArmName; 0x0cff	
-	textpointer PlumpMouseName; 0x0cff	
-	textpointer BeaverName; 0x0cff	
-	textpointer HearingName; 0x0cff	
-	textpointer EagletName; 0x0cff	
-	textpointer ValiantName; 0x0cff	
-	textpointer PlacidName; 0x0cff	
-	textpointer SageName; 0x0cff	
-	textpointer MusicNoteName; 0x0cff	
-	textpointer BigHornName; 0x0cff	
-	textpointer MountName; 0x0cff	
-	textpointer SoftTissueName; 0x0cff	
-	textpointer IronSnakeName; 0x0cff	
-	textpointer IronBallName; 0x0cff	
-	textpointer IronClawName; 0x0cff	
-	textpointer IronLegName; 0x0cff	
-	textpointer RockHeadName; 0x0cff	
-	textpointer EnduranceName; 0x0cff		
-	textpointer WolfName; 0x0cff	
-	textpointer ElectronName; 0x0cff	
+	textpointer GnashTeethName; 0x0cff		
 	textpointer LiveCoalName; 0x0cff	
-	textpointer RainbowName; 0x0cff			
-	textpointer DrowsingName; 0x0cff		
 	textpointer GrubbinName
 	textpointer TangrowthName
 	textpointer LashesName
@@ -3742,13 +3623,11 @@ TextOffsets::
 	textpointer KirliaDescription
 	textpointer GardevoirDescription
 	textpointer GalladeDescription
-	textpointer JewelName
 	textpointer CarbinkDescription
 	textpointer BlipbugDescription
 	textpointer DottlerDescription
 	textpointer CutieflyDescription
 	textpointer RibombeeDescription
-	textpointer BeeFlyName
 	textpointer DeinoDescription
 	textpointer ZweilousDescription
 	textpointer HydreigonDescription
@@ -3787,11 +3666,8 @@ TextOffsets::
 	textpointer CopycatDescription2
 	textpointer RecycleDescription2
 	textpointer ImpidimpDescription
-	textpointer WilyName
 	textpointer MorgremDescription
-	textpointer DeviousName
 	textpointer GrimmsnarlDescription
-	textpointer BulkUpName
 	textpointer PawniardDescription
 	textpointer BisharpDescription
 	textpointer GastlyDescription
@@ -3802,37 +3678,27 @@ TextOffsets::
 	textpointer PichuDescription
 	textpointer PikachuDescription
 	textpointer RaichuDescription
-	textpointer ParasiteName
 	textpointer NihilegoDescription
 	textpointer RioluDescription
-	textpointer AuraName
 	textpointer LucarioDescription
 	textpointer LeafeonDescription
 	textpointer GlaceonDescription
-	textpointer SnowName
-	textpointer InterwiningName
 	textpointer SylveonDescription
 	textpointer WooperDescription
 	textpointer ClodsireDescription
-	textpointer GasName
 	textpointer MudkipDescription
-	textpointer MudFishName
 	textpointer MarshtompDescription
 	textpointer SwampertDescription
 	textpointer TyrogueDescription
 	textpointer HitmontopDescription
-	textpointer ScuffleName
 	textpointer LitwickDescription
 	textpointer LampentDescription
 	textpointer ChandelureDescription
 	textpointer DarkaiDescription
-	textpointer PitchBlackName
 	textpointer Jangmo_oDescription
-	textpointer ScalyName
 	textpointer Hakamo_oDescription
 	textpointer Kommo_oDescription
 	textpointer TinkatinkDescription
-	textpointer MetalSmithName
 	textpointer TinkatuffDescription
 	textpointer TinkatonDescription	
 	textpointer SalanditDescription
@@ -3845,14 +3711,11 @@ TextOffsets::
 	textpointer RaltsAndFriendsDeckName
 	textpointer PyroarDescription
 	textpointer KilowattrelDescription
-	textpointer BlandeName
-	textpointer EmotionName
 	textpointer DragonPulseName
 	textpointer EmeraldBreakName
 	textpointer BurnCheckText
 	textpointer StaticBuildupName
 	textpointer DragonPulseDescription
-	textpointer SkyHighName
 	textpointer LunarDreamsName
 	textpointer LunarDreamsDescription
 	textpointer LunarCressName
@@ -3884,13 +3747,10 @@ TextOffsets::
 	textpointer WhirlipedeDescription
 	textpointer ScolipedeName
 	textpointer ScolipedeDescription
-	textpointer CentipedeName
 	textpointer MagikarpName
 	textpointer MagikarpDescription
 	textpointer GyaradosName
 	textpointer GyaradosDescription
-	textpointer AtrociusName
-	textpointer SwordName
 	textpointer HonedgeName
 	textpointer HonedgeDescription
 	textpointer DoubladeName
@@ -3904,7 +3764,6 @@ TextOffsets::
 	textpointer OnixDescription
 	textpointer SteelixName
 	textpointer SteelixDescription
-	textpointer WoolName
 	textpointer MareepName
 	textpointer MareepDescription
 	textpointer FlaaffyName
@@ -3915,7 +3774,6 @@ TextOffsets::
 	textpointer WimpodDescription
 	textpointer GolisopodName
 	textpointer GolisopodDescription
-	textpointer HexNutName
 	textpointer MeltanName
 	textpointer MeltanDescription
 	textpointer MelmetalName
@@ -3928,7 +3786,6 @@ TextOffsets::
 	textpointer AggronDescription
 	textpointer IsleBoosterText
 	textpointer Item5LostIsleText
-	textpointer BronzeName
 	textpointer BronzorName
 	textpointer BronzorDescription
 	textpointer BronzongName
@@ -3937,7 +3794,6 @@ TextOffsets::
 	textpointer ClobbopusDescription
 	textpointer GrapploctName
 	textpointer GrapploctDescription
-	textpointer JujitsuName
 	textpointer CharmanderName
 	textpointer CharmanderDescription
 	textpointer CharmeleonName
@@ -3946,14 +3802,12 @@ TextOffsets::
 	textpointer CharizardDescription
 	textpointer PumpkabooName
 	textpointer PumpkabooDescription
-	textpointer PumpkinName
 	textpointer GourgeistName
 	textpointer GourgeistDescription
 	textpointer GolettName
 	textpointer GolettDescription
 	textpointer GolurkName
 	textpointer GolurkDescription
-	textpointer AutomatonName
 	textpointer GrookeyName
 	textpointer GrookeyDescription
 	textpointer ThwackeyName
@@ -3966,7 +3820,6 @@ TextOffsets::
 	textpointer GlalieDescription
 	textpointer FroslassName
 	textpointer FroslassDescription
-	textpointer SaltName
 	textpointer NacliName
 	textpointer NacliDescription
 	textpointer NaclstackName
@@ -3992,17 +3845,14 @@ TextOffsets::
 	textpointer GothoritaDescription
 	textpointer GothitelleName
 	textpointer GothitelleDescription
-	textpointer AstralName
 	textpointer SkarmoryName
 	textpointer SkarmoryDescription
 	textpointer JirachiName
 	textpointer JirachiDescription
-	textpointer WishName
 	textpointer JoltikName
 	textpointer JoltikDescription
 	textpointer GalvantulaName
 	textpointer GalvantulaDescription
-	textpointer EleSpiderName
 	textpointer RegielekiName
 	textpointer RegielekiDescription
 	textpointer RegidragoName
@@ -4015,7 +3865,6 @@ TextOffsets::
 	textpointer RegiceDescription
 	textpointer RegigigasName
 	textpointer RegigigasDescription
-	textpointer ColosalName
 	textpointer PetalSpikeName
 	textpointer PetalSpikeDescription
 	textpointer AssassinsRoseName
@@ -4043,21 +3892,18 @@ TextOffsets::
 	textpointer PrimeapeDescription
 	textpointer AnnihilapeName
 	textpointer AnnihilapeDescription
-	textpointer PigMonkeyName
 	textpointer WaveCrashName
 	textpointer WaveCrashDescription
 	textpointer NymbleName
 	textpointer NymbleDescription
 	textpointer LokixName
 	textpointer LokixDescription
-	textpointer GrasshopperName
 	textpointer DreepyName
 	textpointer DreepyDescription
 	textpointer DrakloakName
 	textpointer DrakloakDescription
 	textpointer DragapultName
 	textpointer DragapultDescription
-	textpointer StealthName
 	textpointer CobwebTripName
 	textpointer ElectrowebName
 	textpointer ElectrowebDescription
@@ -4067,13 +3913,10 @@ TextOffsets::
 	textpointer FletchinderDescription
 	textpointer TalonflameName
 	textpointer TalonflameDescription
-	textpointer ScorchingName
 	textpointer ZoruaName
 	textpointer ZoruaDescription
 	textpointer ZoroarkName
 	textpointer ZoroarkDescription
-	textpointer IllusionName
-	textpointer GearName
 	textpointer KlinkName
 	textpointer KlinkDescription
 	textpointer KlangName
@@ -4086,13 +3929,10 @@ TextOffsets::
 	textpointer PiloswineDescription
 	textpointer MamoswineName
 	textpointer MamoswineDescription
-	textpointer SwineName
 	textpointer RellorName
 	textpointer RellorDescription
 	textpointer RabscaName
 	textpointer RabscaDescription
-	textpointer RollingName
-	textpointer CoinName
 	textpointer GimmighoulName
 	textpointer GimmighoulDescription
 	textpointer GholdengoName
@@ -4290,7 +4130,6 @@ TextOffsets::
 	textpointer StrangeEvolutionSnorlaxDescription
 	textpointer SnackSearchName
 	textpointer SnackSearchDescription
-	textpointer BigEaterName
 	textpointer SnorlaxName
 	textpointer SnorlaxDescription
 	textpointer BigAppetiteName
@@ -4328,12 +4167,10 @@ TextOffsets::
 	textpointer ChipOffDescription
 	textpointer SeedotName
 	textpointer SeedotDescription
-	textpointer AcornName
 	textpointer NuzleafName
 	textpointer NuzleafDescription
 	textpointer ShiftryName
 	textpointer ShiftryDescription
-	textpointer WickedName
 	textpointer TenguStrikeName	
 	textpointer TenguStrikeDescription
 	textpointer TrickeryName
@@ -4404,27 +4241,20 @@ TextOffsets::
 	textpointer ShayminDescription
 	textpointer HeatranName
 	textpointer HeatranDescription
-	textpointer LavaDomeName
 	textpointer GroudonName
 	textpointer GroudonDescription
-	textpointer ContinentName
 	textpointer KyogreName
 	textpointer KyogreDescription
-	textpointer SeaBasinName
 	textpointer MiraidonName
 	textpointer MiraidonDescription
-	textpointer ParadoxName
 	textpointer KoraidonName
 	textpointer KoraidonDescription
 	textpointer XerneasName
 	textpointer XerneasDescription
-	textpointer LifeName
 	textpointer YveltalName
 	textpointer YveltalDescription
-	textpointer DestructionName
 	textpointer ArceusName
 	textpointer ArceusDescription
-	textpointer AlphaName
 	textpointer MissingNoDescription
 	textpointer MissingNoName
 	textpointer NoName
@@ -4490,3 +4320,4 @@ TextOffsets::
 	textpointer Gen7Text
 	textpointer Gen8Text
 	textpointer Gen9Text
+	textpointer DrapionDescription

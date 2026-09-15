@@ -26,9 +26,9 @@ CallForFamilyName:
 	done
 
 GrassCallForFamilyDescription:
-	text "If your Bench isn't full:Search your"
-	line "deck for a <GRASS> Basic PKMN and put it"
-	line "onto your Bench. Shuffle your deck."
+	text "Search your deck for a [<GRASS>] Basic"
+	line "PKMN and put it onto your Bench."
+	line "Shuffle your deck."
 	done
 
 AccelgorName:
@@ -111,12 +111,7 @@ LeechLifeName:
 	done
 
 LeechLifeDescription:
-	text "Heal damage from this PKMN equal to"
-	line "the damage done."
-	done
-
-BatName:
-	text "Bat"
+	text "Heal this PKMN for the damage done."
 	done
 
 GolbatName:
@@ -132,7 +127,7 @@ TradeName:
 	done
 
 TradeDescription:
-	text "Discard 1 card from your hand;" 
+	text "Discard 1 card from your hand, then," 
 	line "Draw 2 cards."
 	done
 
@@ -228,10 +223,6 @@ VenomPowderDescription:
 	line "without flipping a coin."
 	done
 
-PoisonmothName:
-	text "Poison-moth"
-	done
-
 BounsweetName:
 	text "Bounsweet"
 	done
@@ -298,9 +289,9 @@ DarkForestDescription:
 	text "If the Defending PKMN attacks, your"
 	line "opponent Flips a Coin. If Tails," 
 	line "that attack fails."
-	line "[If that PKMN had a <PSYCHIC> Weakness,"
+	line "If that PKMN had a [<PSYCHIC>] Weakness,"
 	line "Your Opponent can't play any Item"
-	line "cards during their next turn.]"
+	line "cards during their next turn."
 	done
 
 SnoverName:
@@ -407,10 +398,6 @@ ScizorName:
 
 IronGripName:
 	text "Iron-grip"
-	done
-
-StagbeetleName:
-	text "Stag beetle"
 	done
 
 TepigName:
@@ -521,10 +508,6 @@ FlareName:
 	text "Flare"
 	done
 
-PuppyName:
-	text "Puppy"
-	done
-
 CentiskorchName:
 	text "Centiskorch"
 	done
@@ -544,8 +527,8 @@ FlareblitzName:
 
 FlareblitzDescription:
 	text "Discard 1 Energy card attached to"
-	line "this PKMN; this attack. Does +10"
-	line "damage for each <HP_NOK> damage counter"
+	line "this PKMN; this attack Does +10"
+	line "damage for each [<HP_NOK>] damage counter"
 	line "on this PKMN."
 	done
 TakeDownName:
@@ -614,7 +597,7 @@ RageName:
 
 FlareonsRageDescription:
 	text "Does damage +10 damage for each"
-	line "<HP_NOK> damage counter on this PKMN."
+	line "[<HP_NOK>] damage counter on this PKMN."
 	done
 
 EnteiName:
@@ -643,7 +626,7 @@ FiregiverName:
 
 FiregiverDescription:
 	text "When you play this PKMN from your"
-	line "hand, add 1 to 4 <FIRE> Energy cards"
+	line "hand, add 1 to 4 [<FIRE>] Energy cards"
 	line "from your deck at random. Then,"
 	line "Shuffle your deck."
 	done
@@ -677,7 +660,7 @@ RainDanceName:
 	done
 
 RainDanceDescription:
-	text "Once per turn, you can attach 1 <WATER>"
+	text "Once per turn,you can attach 1 [<WATER>]"
 	line "basic Energy from your hand to 1"
 	line "of your PKMN."
 	done
@@ -688,13 +671,9 @@ HydroPumpName:
 
 HydroPumpDescription:
 	text "This attack does +20 damage for each"
-	line "extra <WATER> energy attached to this"
+	line "extra [<WATER>] energy attached to this"
 	line "PKMN (in addition to its attack cost"
 	line "and up to +60 damage)."
-	done
-
-ShellfishName:
-	text "Shellfish"
 	done
 
 BuizelName:
@@ -746,13 +725,9 @@ WaterGunName:
 
 PoliwagsWaterGunDescription:
 	text "This attack does +10 damage for each"
-	line "extra <WATER> energy attached to this"
+	line "extra [<WATER>] energy attached to this"
 	line "PKMN (in addition to its attack cost"
 	line "and up to +30 damage)."
-	done
-
-TadpoleName:
-	text "Tadpole"
 	done
 
 PalpitoadName:
@@ -806,10 +781,6 @@ SeelName:
 
 HeadbuttName:
 	text "Headbutt"
-	done
-
-SeaLionName:
-	text "Sea Lion"
 	done
 
 DewgongName:
@@ -870,10 +841,6 @@ HornAttackName:
 	text "Strength"
 	done
 
-GoldfishName:
-	text "Goldfish"
-	done
-
 SeadraName:
 	text "Seadra"
 	done
@@ -896,11 +863,6 @@ OpponentAttackMayDoNothingDescription:
 	line "opponent Flips a Coin. If Tails," 
 	line "that attack fails."
 	done
-
-DragonName:
-	text "Dragon"
-	done
-
 MeteorMashName:
 	text "Meteor Mash"
 	done
@@ -913,10 +875,6 @@ MeteorMashDescription:
 FocusEnergyDescription:
 	text "During your next turn, Bite base"
 	line "damage is doubled."
-	done
-
-BubbleJetName:
-	text "Bubble Jet"
 	done
 
 OmastarName:
@@ -941,10 +899,6 @@ ClairvoyanceDescription:
 	line "revealed."
 	done
 
-SpiralName:
-	text "Spiral"
-	done
-
 SuicuneName:
 	text "Suicune"
 	done
@@ -962,10 +916,6 @@ BlizzardDescription:
 	line "to each of your opponent's Benched"
 	line "PKMN (Don't apply Weakness or"
 	line "Resistance). If tails, Draw 1 card."
-	done
-
-FreezeName:
-	text "Freeze"
 	done
 
 QuickfreezeName:
@@ -998,9 +948,6 @@ ThunderJoltName:
 	done
 ThunderJoltDescription:
 	text "Flip a coin.If tails,take 10 damage."
-	done
-MouseName:
-	text "Mouse"
 	done
 SparkName:
 	text "Spark"
@@ -1052,10 +999,6 @@ MagnemiteName:
 
 ThunderWaveName:
 	text "Thunder Wave"
-	done
-
-MagnetName:
-	text "Magnet"
 	done
 
 GigashockName:
@@ -1398,9 +1341,6 @@ MegatonName:
 HawluchaName:
 	text "Hawlucha"
 	done
-RockSnakeName:
-	text "Rock Snake"
-	done
 LarvitarName:
 	text "Larvitar"
 	done
@@ -1452,10 +1392,9 @@ WailName:
 	done
 
 WailDescription:
-	text "Each player randomly selects Basic" 
-	line "PKMN from their deck to fill their"
-	line "Bench (If Any). Each Player shuffles" 
-	line "their deck afterwards."
+	text "Each player fills their Bench with" 
+	line "random Basic PKMN from their deck."
+	line "Then,Each Player shuffles their deck"
 	done
 
 HitmonleeName:
@@ -1478,9 +1417,6 @@ StretchKickDescription:
 HighJumpKickName:
 	text "High Jump Kick"
 	done
-KickingName:
-	text "Kicking"
-	done
 HitmonchanName:
 	text "Hitmonchan"
 	done
@@ -1489,9 +1425,6 @@ JabName:
 	done
 SkyUppercut:
 	text "Sky Uppercut"
-	done
-PunchingName:
-	text "Punching"
 	done
 CufantName:
 	text "Cufant"
@@ -1566,11 +1499,6 @@ FossilName:
 DeinoName:
 	text "Deino"
 	done
-
-PsiName:
-	text "Psi"
-	done
-
 
 ZweilousName:
 	text "Zweilous"
@@ -1686,14 +1614,14 @@ TwineedleDescription:
 ApplefallDescription:
 	text "After doing damage, Both Active PKMN"
 	line "are now Confused. If this PKMN has"
-	line "any <FIRE> energy attached, this attack"
-	line "does +20 damage."
+	line "any [<FIRE>] energy attached, this"
+	line "attack does +20 damage."
 	done	
 
 SweetImpactDescription:
 	text "If this attack deals damage, Heal 10"
 	line "damage from this PKMN. If this PKMN"
-	line "has any <FIRE> energy attached, this"
+	line "has any [<FIRE>] energy attached, this"
 	line "attack does +20 damage."
 	done	
 
@@ -1704,14 +1632,6 @@ HuntingName:
 LoudMixName:
 	text "Electrical Riot"
 	done		
-
-KabutiDescription:
-	text "Heal damage from this PKMN equal to"
-	line "half the damage done (rounded up)."
-	line "If this PKMN has any <LIGHTNING> energy"
-	line "attached, this attack does +20 more"
-	line "damage."
-	done
 
 ElectricalRiotDescription:
 	text "If this PKMN has any <DARKNESS> energy"
@@ -1731,8 +1651,8 @@ CounterPunchName:
 	done		
 
 DamageCounterDescription:
-	text "If this PKMN has any <HP_NOK> damage" 
-	line "counters on it, this does +30 damage."
+	text "If this PKMN has any [<HP_NOK>] damage" 
+	line "counters on it, this does +30 damage"
 	done		
 
 ClawRendName:
@@ -1751,7 +1671,7 @@ EntrapName:
 
 EntrapDescription:
 	text "The Defending PKMN Retreat cost is 1"
-	line "<COLORLESS> More until the end of the next"
+	line "[<COLORLESS>] More until the end of the next"
 	line "turn. If your opponent has the most"
 	line "Benched PKMN in play, Draw 2 cards." 
 	done	
@@ -1761,13 +1681,12 @@ GaintBloomName:
 	done	
 
 GiantBloomDescription:
-	text "Heal damage from this PKMN equal to"
-	line "half the damage done (rounded up)."
-	line "If this PKMN has 4 or more <GRASS>energy"
-	line "attached, Flip a coin. If heads," 
-	line "the Defending PKMN is now Paralyzed." 
-	line "If tails, the Defending PKMN is" 
-	line "now Asleep."
+	text "Heal this PKMN for half the damage"
+	line "done (rounded up). If this PKMN has"
+	line "4 or more [<GRASS>] energy attached,"
+	line "Flip a coin. If heads, the Defending" 
+	line "PKMN is now Paralyzed. If tails," 
+	line "is now Asleep." 
 	done
 
 GrassKnotName:

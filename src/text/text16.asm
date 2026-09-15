@@ -1,8 +1,8 @@
 FirstImpressionDescription:
 	text "If this PKMN was Switched-In this"
 	line "turn, this attack does +30 damage."
-	line "After dealing damage, if the"
-	line "defending PKMN is KO: Draw 2 cards."
+	line "After doing damage, if the defending"
+	line "PKMN is K.O.: Draw 2 cards."
 	done	
 FlipTurnDescription:
 	text "After doing damage, you can Switch"
@@ -24,8 +24,8 @@ IceWallName:
 	done
 IceWallDescription:
 	text "This PKMN takes -20 less damage from"
-	line "opponent's PKMN affected by"
-	line "a status condition."
+	line "any opponent's PKMN affected by a"
+	line "status condition."
 	done
 CryoMouthName:
 	text "Cryo Mouth"
@@ -92,9 +92,6 @@ AnnihilapeDescription:
 	text "Booster Pack: (LOST ISLE)"
 	line "OG Set: (Surging Sparks 100)"
 	line "OG illustrator: (SIE NANAHARA)"
-	done
-PigMonkeyName:
-	text "Pig Monkey"
 	done	
 WaveCrashName:
 	text "Wave Crash"
@@ -121,9 +118,6 @@ LokixDescription:
 	line "OG Set: (Paradox Rift 112)"
 	line "OG illustrator: (Souichirou Gunjima)"
 	done
-GrasshopperName:
-	text "Grasshopper"
-	done
 DreepyName:
 	text "Dreepy"
 	done
@@ -148,9 +142,7 @@ DragapultDescription:
 	line "OG Set: (Rebel Clash 183)"
 	line "OG illustrator: (aky CG Works)"
 	done	
-StealthName:
-	text "Stealth"
-	done					
+				
 ElectrowebName:
 	text "Electroweb"
 	done
@@ -187,9 +179,6 @@ TalonflameDescription:
 	line "OG Set: (Paldea Evolved 30)"
 	line "OG illustrator: (Nisota Niso)"
 	done	
-ScorchingName:
-	text "Scorching"
-	done	
 ZoruaName:
 	text "Zorua"
 	done
@@ -206,9 +195,7 @@ ZoroarkDescription:
 	line "OG Set: (Trainer Kit Zoroark 17)"
 	line "OG illustrator: (Shin Nagasawa)"
 	done		
-IllusionName:
-	text "Illusion"
-	done
+
 KlinkName:
 	text "Klink"
 	done
@@ -232,10 +219,7 @@ KlinklangDescription:
 	text "Booster Pack: (LOST ISLE)"
 	line "OG Set: (Black Bolt 63)"
 	line "OG illustrator: (Amelicart)"
-	done
-GearName:
-	text "Gear"
-	done		
+	done	
 SwinubName:
 	text "Swinub"
 	done
@@ -260,9 +244,6 @@ MamoswineDescription:
 	line "OG Set: (Legends Awakened 9)"
 	line "OG illustrator: (Kouki Saitou)"
 	done
-SwineName:
-	text "Swine"
-	done	
 RellorName:
 	text "Rellor"
 	done
@@ -278,10 +259,7 @@ RabscaDescription:
 	text "Booster Pack: (LOST ISLE)"
 	line "OG Set: (Paldea Evolved 99)"
 	line "OG illustrator: (Oswaldo KATO)"
-	done			
-RollingName:
-	text "Rolling"
-	done	
+	done				
 GimmighoulName:
 	text "Gimmighoul"
 	done
@@ -298,9 +276,6 @@ GholdengoDescription:
 	line "OG Set: (Surging Sparks 131)"
 	line "OG illustrator: (Dsuke)"
 	done			
-CoinName:
-	text "Coin"
-	done
 NitroDrawName:
 	text "Nitro Draw"
 	done
@@ -332,8 +307,8 @@ IcicleCrashDescription:
 	text "Don't apply Weakness/Resistance for"
 	line "this attack. [If the total retreat"
 	line "cost of all your PKMN is 10 or More,"
-	line "this does +20 damage and the defending"
-	line "PKMN it's now Confused."
+	line "this attack does +20 damage and the"
+	line "defending PKMN it's now Confused.]"
 	done
 IceFangName:
 	text "Ice Fang"
@@ -373,9 +348,10 @@ ScorchingScalesName:
 	text "Scorching Scales"
 	done
 ScorchingScalesDescription:
-	text "During between turns, Put 4 damage"
-	line "counters instead of 2 on your"
-	line "opponents burned PKMN."
+	text "Put 2 more damage counters on your"
+	line "opponents burned PKMN between turns."
+	line "The effect of [Scorching Scales]"
+	line "doesn't stack."
 	done
 Received40DamageDueToBurnText:
     text "<RAMTEXT> lost"
@@ -537,9 +513,9 @@ JungleSpiritName:
 	text "Jungle Spirit"
 	done
 JungleSpiritDescription:
-	text "All <GRASS> PKMN pay 1 <COLORLESS> less to use"
-	line "their attacks.Only 1 [Jungle Spirit]"
-	line "can be use at the same time."
+	text "All [<GRASS>] PKMN pay 1 [<COLORLESS>] less to"
+	line "use their attacks. The effect of"
+	line "[Jungle Spirit] doesn't stack."
 	done		
 DrumBeatingName:
 	text "Drum Beating"
@@ -547,8 +523,8 @@ DrumBeatingName:
 DrumBeatingDescription:
 	text "Flip a coin. If heads, The Defending"
 	line "PKMN Attacks and Retreat cost is 1"
-	line "<COLORLESS> More until the end of the next"
-	line "turn."
+	line "[<COLORLESS>] More until the end of the"
+	line "next turn."
 	done
 DrumBeatingCheckText:
 	text "Effect check! If Heads, Attack"
@@ -561,7 +537,7 @@ SuperSpeedName:
 	text "Super Speed"
 	done
 SuperSpeedDescription:
-	text "If this PKMN was Switched in this"
+	text "If this PKMN was Switched-in this"
 	line "turn, Draw 3 cards."
 	done
 DragonLauncherName:
@@ -653,7 +629,7 @@ Choose3CardsFromDiscardPileText:
 	done		
 KnockOffDescription:
 	text "If the defending PKMN has any energy"
-	line "attached to it, this does +20 damage."
+	line "attached to it, this does +20 damage"
 	line "After dealing damage, Discard an"
 	line "Energy from the Defending PKMN."
 	done
@@ -730,8 +706,8 @@ RecycleEnergyName:
 	text "Recycle Energy"
 	done
 RecycleEnergyDescription:
-	text "[Special Energy Card]"
-	line "Provides 1 <COLORLESS> Energy. If this card"
+	text "      -[Special Energy Card]-"
+	line "Provides 1 [<COLORLESS>] Energy. If this card"
 	line "from play is put into the discard"
 	line "pile, put it into your hand instead."
 	done
@@ -739,8 +715,8 @@ MemoryEnergyName:
 	text "Memory Energy"
 	done
 MemoryEnergyDescription:
-	text "[Special Energy Card]"
-	line "Provides 1 <COLORLESS> Energy."
+	text "      -[Special Energy Card]-"
+	line "Provides 1 [<COLORLESS>] Energy."
 	line "The PKMN this card is attached to"
 	line "can use any attack from its previous"
 	line "Evolutions. (You still need the"
@@ -802,8 +778,8 @@ CrimsonFireName:
 	text "Crimson Fire"
 	done
 CrimsonFireDescription:
-	text "Discard Up to 12 <FIRE> Energy from any"
-	line "of your PKMN as you like.this does +10"
+	text "Discard Up to 12 [<FIRE>] Energy from"
+	line "your PKMN. this attack does +10"
 	line "damage for each Energy discarded."
 	done
 DiscardedCardText:

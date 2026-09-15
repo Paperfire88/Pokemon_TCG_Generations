@@ -86,10 +86,7 @@ GalladeDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (Plasma Storm 61)"
 	line "OG illustrator: (kawayoo)"
-	done		
-JewelName:
-	text "Jewel"
-	done	
+	done			
 CarbinkDescription:	
 	text "Booster Pack: (MYSTERY)"
 	line "OG Set: (Lost Origin 108)"
@@ -114,9 +111,6 @@ RibombeeDescription:
 	text "Booster Pack: (MYSTERY)"
 	line "OG Set: (Burning Shadows 96)"
 	line "OG illustrator: (Megumi Mizutani)"
-	done
-BeeFlyName:
-	text "Bee Fly"
 	done
 DeinoDescription:
 	text "Booster Pack: (COLOSSEUM)"
@@ -278,24 +272,15 @@ ImpidimpDescription:
 	line "OG Set: (Fusion Strike 176)"
 	line "OG illustrator: (sowsow)"
 	done	
-WilyName:
-	text "Wily"
-	done	
 MorgremDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (Rebel Clash 124)"
 	line "OG illustrator: (Hitoshi Ariga)"
-	done	
-DeviousName:
-	text "Devious"
-	done		
+	done			
 GrimmsnarlDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (Journey Together 73)"
 	line "OG illustrator: (Nisota Niso)"
-	done
-BulkUpName:
-	text "Bulk Up"
 	done		
 PawniardDescription:
 	text "Booster Pack: (LABORATORY)"
@@ -347,9 +332,6 @@ RaichuDescription:
 	line "OG Set: (Gym Challenge 11)"
 	line "OG illustrator: (Ken Sugimori)"
 	done	
-ParasiteName:
-	text "Parasite"
-	done
 NihilegoDescription:
 	text "Booster Pack: (LABORATORY)"
 	line "OG Set: (Lost Thunder 106)"
@@ -360,9 +342,6 @@ RioluDescription:
 	line "OG Set: (Brilliant Stars 78)"
 	line "OG illustrator: (Teeziro)"
 	done	
-AuraName:
-	text "Aura"
-	done
 LucarioDescription:
 	text "Booster Pack: (COLOSSEUM)"
 	line "OG Set: (Japanese Promo)"
@@ -377,13 +356,7 @@ GlaceonDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (Evolving Skies 40)"
 	line "OG illustrator: (5ban Graphics)"
-	done	
-SnowName:
-	text "Snow"
-	done	
-InterwiningName:
-	text "Intertwining"
-	done
+	done		
 SylveonDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (Evolving Skies 75)"
@@ -399,16 +372,10 @@ ClodsireDescription:
 	line "OG Set: (Paldea Evolved 130)"
 	line "OG illustrator: (PLANETA Mochizuki)"
 	done				
-GasName:
-	text "Gas"
-	done
 MudkipDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (PokéPark Forest 3)"
 	line "OG illustrator: (Kanako Eo)"
-	done	
-MudFishName:
-	text "Mud Fish"
 	done	
 MarshtompDescription:
 	text "Booster Pack: (EVOLUTION)"
@@ -424,10 +391,7 @@ TyrogueDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (Tyrogue OS anime)"
 	line "OG illustrator: (Pokémon anime)"
-	done				
-ScuffleName:
-	text "Scuffle"
-	done	
+	done					
 HitmontopDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (Vivid Voltage 88)"
@@ -455,17 +419,11 @@ DarkaiDescription:
 	text "Booster Pack: (PROMO)"
 	line "OG Set: (Ultra Prism 77)"
 	line "OG illustrator: (Naoki Saito)"
-	done	
-PitchBlackName:
-	text "Pitch Black"
-	done	
+	done		
 Jangmo_oDescription:
 	text "Booster Pack: (LABORATORY)"
 	line "OG Set: (Sun & Moon Promos 40)"
 	line "OG illustrator: (Naoki Saito)"
-	done	
-ScalyName:
-	text "Scaly"
 	done	
 Hakamo_oDescription:
 	text "Booster Pack: (LABORATORY)"
@@ -482,9 +440,7 @@ TinkatinkDescription:
 	line "OG Set: (Paldea Evolved 100)"
 	line "OG illustrator: (Mizue)"
 	done		
-MetalSmithName:
-	text "Metal Smith"	
-	done
+
 TinkatuffDescription:
 	text "Booster Pack: (COLOSSEUM)"
 	line "OG Set: (Paradox Rift 84)"
@@ -541,13 +497,7 @@ KilowattrelDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (Paldea Evolved 82)"
 	line "OG illustrator: (Pani Kobayashi)"
-	done
-BlandeName:
-	text "Blade"
-	done
-EmotionName:
-	text "Emotion"
-	done			
+	done		
 MewDescription:
 	text "Booster Pack: (PROMO)"
 	line "OG Set: (POP Series-5 3)"
@@ -585,9 +535,7 @@ MercilessDescription:
 DarkVoidName:
 	text "Dark Void"
 	done
-SkyHighName:
-	text "Sky High"
-	done
+
 LunarDreamsName:
 	text "Lunar Dreams"
 	done		
@@ -616,8 +564,8 @@ SpectralFlamesDescription:
 	line "Confused as long as it is burned."
 	done
 BurningVoiceDescription:
-	text "this does +30 damage if the Defending"
-	line "PKMN is Burned. After doing damage:"
+	text "if the Defending PKMN is Burned,this"
+	line "does +30 damage. After doing damage:"
 	line "If the Defending PKMN has an Ability"
 	line "it's now Burned."
 	done
@@ -680,7 +628,7 @@ MetalEnergyName:
 	text "Metal Energy"
 	done	
 MetalEnergyDescription:
-	text "Provides 1 <METAL> Energy."	
+	text "Provides 1 [<METAL>] Energy."	
 	done	
 VenipedeName:
 	text "Venipede"
@@ -705,9 +653,6 @@ ScolipedeDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (Twilight Masquerade 117)"
 	line "OG illustrator: (Shiburingaru)"
-	done
-CentipedeName:
-	text "Centipede"
 	done	
 MagikarpName:
 	text "Magikarp"
@@ -725,12 +670,7 @@ GyaradosDescription:
 	line "OG Set: (Gym Challenge 13)"
 	line "OG illustrator: (Ken Sugimori)"	
 	done
-AtrociusName:
-	text "Atrocious"
-	done	
-SwordName:
-	text "Sword"
-	done	
+
 HonedgeName:
 	text "Honedge"
 	done	
@@ -784,9 +724,7 @@ SteelixDescription:
 	line "OG Set: (Stormfront 28)"
 	line "OG illustrator: (Naoyo Kimura)"
 	done		
-SnakeName:
-	text "Snake"
-	done
+
 MareepName:
 	text "Mareep"
 	done
@@ -794,9 +732,6 @@ MareepDescription:
 	text "Booster Pack: (EVOLUTION)"
 	line "OG Set: (Lost Thunder 76)"
 	line "OG illustrator: (0313)"
-	done
-WoolName:
-	text "Wool"
 	done
 FlaaffyName:
 	text "Flaaffy"
@@ -830,9 +765,6 @@ GolisopodDescription:
 	line "OG Set: (Paradox Rift 50)"
 	line "OG illustrator: (N-DESIGN Inc.)"
 	done			
-HexNutName:
-	text "Hex Nut"
-	done
 MeltanName:
 	text "Meltan"
 	done
@@ -892,9 +824,7 @@ BronzongDescription:
 	line "OG Set: (Rebel Clash 130)"
 	line "OG illustrator: (MAHOU)"
 	done	
-BronzeName:	
-	text "Bronze"
-	done	
+	
 ClobbopusName:
 	text "Clobbopus"
 	done
@@ -911,9 +841,7 @@ GrapploctDescription:
 	line "OG Set: (Vivid Voltage 101)"
 	line "OG illustrator: (Hitoshi Ariga)"
 	done			
-JujitsuName:
-	text "Jujitsu"
-	done	
+
 CharmanderName:
 	text "Charmander"
 	done
@@ -954,9 +882,6 @@ GourgeistDescription:
 	line "OG Set: (Evolving Skies 77)"
 	line "OG illustrator: (Megumi Higuchi)"
 	done
-PumpkinName:
-	text "Pumpkin"
-	done
 GolettName:
 	text "Golett"
 	done
@@ -972,10 +897,7 @@ GolurkDescription:
 	text "Booster Pack: (LOST ISLE)"
 	line "OG Set: (Chilling Reign 66)"
 	line "OG illustrator: (Teeziro)"
-	done
-AutomatonName:
-	text "Automaton"
-	done		
+	done	
 GrookeyName:
 	text "Grookey"
 	done
@@ -1023,9 +945,6 @@ FroslassDescription:
 	text "Booster Pack: (LOST ISLE)"
 	line "OG Set: (Twilight Masquerade 53)"
 	line "OG illustrator: (Makura Tami)"
-	done
-SaltName:
-	text "Salt"
 	done
 NacliName:
 	text "Nacli"
@@ -1130,9 +1049,6 @@ GothitelleDescription:
 	line "OG Set: (Darkness Ablaze 75)"
 	line "OG illustrator: (Eri Yamaki)"
 	done				
-AstralName:
-	text "Astral"
-	done	
 
 SkarmoryName:
 	text "Skarmory"
@@ -1150,9 +1066,6 @@ JirachiDescription:
 	line "OG Set: (Roaring Skies 42)"
 	line "OG illustrator: (Sanosuke Sakuma)"
 	done		
-WishName:
-	text "Wish"
-	done	
 JoltikName:
 	text "Joltik"
 	done
@@ -1169,9 +1082,6 @@ GalvantulaDescription:
 	line "OG Set: (Steam Siege 42)"
 	line "OG illustrator: (match)"
 	done		
-EleSpiderName:
-	text "Ele-Spider"
-	done
 RegielekiName:
 	text "Regieleki"
 	done
@@ -1219,10 +1129,7 @@ RegigigasDescription:
 	text "Booster Pack: (PROMO)"
 	line "OG Set: (Prismatic Evolutions 86)"
 	line "OG illustrator: (chibi)"
-	done							
-ColosalName:
-	text "Colosal"
-	done	
+	done								
 PetalSpikeName:
 	text "Petal Spike"
 	done

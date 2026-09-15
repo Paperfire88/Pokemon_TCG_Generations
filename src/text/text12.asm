@@ -84,7 +84,7 @@ NuzzleDescription:
 RainbowBurnDescription:
 	text "Does +10 damage for each different"
 	line "type of Energy attached to this PKMN"
-	line "(<WATER><FIRE><GRASS><LIGHTNING><FIGHTING><PSYCHIC><DARKNESS><METAL>)."
+	line "[<WATER><FIRE><GRASS><LIGHTNING><FIGHTING><PSYCHIC><DARKNESS><METAL>]."
 	done		
 
 EnergyCrushDescription:
@@ -98,9 +98,9 @@ BurstinginfernoName:
 	done
 
 BurstinginfernoDescription:
-	text "Discard any number of <FIRE> energy from"
-	line "this PKMN (Min 1).this does +20 damage"
-	line "for each <FIRE> energy Discarded. "
+	text "Discard any number of [<FIRE>] energy"
+	line "from this PKMN (Min 1). this does"
+	line "+20 damage for each energy Discarded"
 	done
 
 Choose1BasicEnergyCardFromHandText:
@@ -193,8 +193,8 @@ PoisonBoostName:
 	done
 
 PoisonBoostDescription:
-	text "this does +30 damage if the Defending"
-	line "PKMN is <POISONED> Poisoned."
+	text "If the Defending PKMN is <POISONED> Poisoned,"
+	line "this does +30 damage."
 	done
 
 DigDrainName:
@@ -223,9 +223,9 @@ HazardousClawsDescription:
 
 LiquidationDescription:
 	text "The Defending PKMN Retreat cost is 1"
-	line "<COLORLESS> More until the end of the next"
+	line "[<COLORLESS>] More until the end of the next"
 	line "turn. Then, this attack does +10"
-	line "damage for each <COLORLESS> on it."
+	line "damage for each [<COLORLESS>] on it."
 	done
 
 HydroDrainName:
@@ -233,12 +233,12 @@ HydroDrainName:
 	done
 
 HydroDrainDescription:
-	text "This attack does +10 damage for each"
-	line "extra <WATER> energy attached to this"
-	line "PKMN (in addition to its attack cost"
-	line "and up to +30 damage)."
-	line "Heal damage from this PKMN equal to"
-	line "half the damage done (rounded up)."
+	text "Heal this PKMN for half the damage"
+	line "done (rounded up)."
+	line "This attack does +10 damage for each"
+	line "extra [<WATER>] energy attached to this"
+	line "PKMN in addition to its attack cost."
+	line "(up to +30 damage)."
 	done
 
 CornerName:
@@ -254,7 +254,7 @@ CornerDescription:
 
 StickyWebDescription:
 	text "The Defending PKMN Retreat cost is 1"
-	line "<COLORLESS> More until the end of the"
+	line "[<COLORLESS>] More. Until the end of the"
 	line "next turn."
 	done	
 
@@ -308,7 +308,7 @@ BattleBlastName:
 	done	
 
 BattleBlastDescription:
-	text "Does +10 damage for each <FIGHTING> Energy"
+	text "Does +10 damage for each [<FIGHTING>] Energy"
 	line "attached to this PKMN."
 	done	
 
@@ -394,79 +394,7 @@ OrbeetleTradeCardName:
 
 EruptionName:
 	text "Eruption"
-	done				
-
-BlastTurtleName:
-	text "Blast Turtle"
 	done					
-
-BubbleFrogName:
-	text "Bubble Frog"
-	done		
-
-NinjaName:
-	text "Ninja"
-	done
-
-CaveName:
-	text "Cave"
-	done
-
-SeaWeaselName:
-	text "Sea Weasel"
-	done
-
-MockKelpName:
-	text "Mock Kelp"
-	done
-
-VibrationName:
-	text "Vibration"
-	done	
-
-SeagullName:
-	text "Seagull"
-	done
-
-WaterBirdName:
-	text "Water Bird"
-	done	
-
-HowlitzerName:
-	text "Howitzer"
-	done	
-
-HostileName:
-	text "Hostile"
-	done
-
-BigFishName:
-	text "Big Fish"
-	done
-
-WaterBubbleName:
-	text "Water Bubble"
-	done	
-
-SharpClawName:
-	text "Sharp Claw"
-	done		
-
-SnappingName:
-	text "Snapping"
-	done			
-
-LongevityName:
-	text "Longevity"
-	done	
-
-AuroraName:
-	text "Aurora"
-	done		
-
-ElectrifiedName:
-	text "Electrified"
-	done		
 
 ElectroCannonName:
 	text "Electro Cannon"
@@ -480,291 +408,19 @@ ElectroCannonDescription:
 ChooseAndDiscard3EnergyCardsText:
 	text "Choose and Discard"
 	line "3 Energy cards."
-	done
-
-GeneratorName:
-	text "Generator"
 	done	
-
-SeaUrchinName:
-	text "Sea Urchin"
-	done	
-
-FlashName:
-	text "Flash"
-	done		
-
-GleamEyesName:
-	text "Gleam Eyes"
-	done	
-
-SkySquirrelName:
-	text "Sky Squirrel"
-	done		
-
-BabyName:
-	text "Baby"
-	done		
-
-PunkName:
-	text "Punk"
-	done			
-
-BatteryName:
-	text "Battery"
-	done				
-
-ThunderclapName:
-	text "Thunderclap"
-	done		
-
-EleFishName:
-	text "EleFish"
-	done				
-
-VikingName:
-	text "Viking"
-	done	
-
-SandSnakeName:
-	text "Sand Snake"
-	done	
-
-ToxicMouthName:
-	text "Toxic Mouth"
-	done
-
-DesertCrocName:
-	text "Desert Croc"
-	done
 
 IntimidationName:
 	text "Intimidation"
-	done
-
-AntPitName:
-	text "Ant Pit"
-	done	
-
-MysticName:
-	text "Mystic"
-	done
-
-WrestlingName:
-	text "Wrestling"
-	done	
-
-RockSkinName:
-	text "Rock Skin"
-	done		
-
-HardShellName:
-	text "Hard Shell"
-	done
-
-ArmorName:
-	text "Armor"
 	done				
-
-CopperdermName:
-	text "Copperderm"
-	done		
-
-DespotName:
-	text "Despot"
-	done	
-
-IrateName:
-	text "Irate"
-	done		
-
-BrutalName:
-	text "Brutal"
-	done	
 
 GnashTeethName:
 	text "Gnash Teeth"
-	done
-
-RevolvingName:
-	text "Revolving"
-	done	
-
-OverturningName:
-	text "Overturning"
-	done		
-
-RequiemName:
-	text "Requiem"
-	done	
-
-BeckonName:
-	text "Beckon"
-	done				
-
-GripperName:
-	text "Gripper"
-	done					
-
-ScreechName:
-	text "Screech"
-	done		
-
-MagicalName:
-	text "Magical"
-	done	
-
-BigBossName:
-	text "Big Boss"
-	done		
-
-ForbiddenName:
-	text "Forbidden"
-	done			
-
-SunName:
-	text "Sun"
-	done	
-
-MoonlightName:
-	text "Moonlight"
-	done			
-
-RadomeName:
-	text "Radome"
-	done	
-
-SevenSpotName:
-	text "Seven Spot"
-	done				
-
-DisguiseName:
-	text "Disguise"
-	done					
-
-LunarName:
-	text "Lunar"
-	done	
-
-RavenName:
-	text "Raven"
-	done		
-
-TinyRacconName:
-	text "Tiny Raccoon"
-	done			
-
-RushingName:
-	text "Rushing"
-	done				
-
-SpikeBallName:
-	text "Spike Ball"
-	done
-
-HappinessName:
-	text "Happiness"
-	done	
-
-JubileeName:
-	text "Jubilee"
-	done							
-
-FlailingName:
-	text "Flailing"
-	done			
-
-StrongArmName:
-	text "Strong Arm"
-	done		
-
-PlumpMouseName:
-	text "Plump Mouse"
-	done
-
-BeaverName:
-	text "Beaver"
-	done
-
-HearingName:
-	text "Hearing"
-	done	
-
-EagletName:
-	text "Eaglet"
-	done	
-
-ValiantName:
-	text "Valiant"
-	done		
-
-PlacidName:
-	text "Placid"
-	done	
-
-SageName:
-	text "Sage"
-	done			
-
-MusicNoteName:
-	text "Music Note"
-	done	
-
-BigHornName:
-	text "Big Horn"
-	done			
-
-MountName:
-	text "Mount"
-	done				
-
-SoftTissueName:
-	text "Soft Tissue"
-	done	
-
-IronSnakeName:
-	text "Iron Snake"
-	done	
-
-IronBallName:
-	text "Iron Ball"
-	done		
-
-IronClawName:
-	text "Iron Claw"
-	done			
-
-IronLegName:
-	text "Iron Leg"
-	done		
-
-RockHeadName:
-	text "Rock Head"
-	done	
-
-EnduranceName:
-	text "Endurance"
-	done		
-
-WolfName:
-	text "Wolf"
-	done		
-
-ElectronName:
-	text "Electron"
-	done		
+	done																										
 
 LiveCoalName:
 	text "Live Coal"
-	done			
-
-RainbowName:
-	text "Rainbow"
-	done		
-
-DrowsingName:
-	text "Drowsing"
-	done	
+	done				
 
 TangrowthName:
 	text "Tangrowth"
@@ -787,7 +443,7 @@ StickandAbsorbName:
 StickandAbsorbDescription:
 	text "The Defending PKMN can't retreat" 
 	line "during your opponent's next turn. If"
-	line "this PKMN has 4 or more <GRASS> energy"
+	line "this PKMN has 4 or more [<GRASS>] energy"
 	line "attached, and it deals damage, heal"
 	line "30 damage from it."
 	done		
@@ -797,7 +453,7 @@ DarknessEnergyName:
 	done	
 
 DarknessEnergyDescription:
-	text "Provides 1 <DARKNESS> Energy."	
+	text "Provides 1 [<DARKNESS>] Energy."	
 	done
 
 BasicPokemonText:
@@ -1346,8 +1002,8 @@ TidalClashName:
 
 TidalClashDescription:
 	text "Return up to 6 Energies from your"
-	line "discard pile into your Deck. this does"
-	line "+10 damage for each card returned."
+	line "discard pile into your Deck. this"
+	line "does +10 damage for each returned."
 	done
 
 PawniardName:
@@ -1378,9 +1034,9 @@ ShareLootDescription:
 	done
 
 ColorlessCallForFamilyDescription:
-	text "If your Bench isn't full:Search your"
-	line "deck for a <COLORLESS> Basic PKMN and put it"
-	line "onto your Bench. Shuffle your deck."
+	text "Search your deck for a [<COLORLESS>] Basic"
+	line "PKMN and put it onto your Bench."
+	line "Shuffle your deck."
 	done
 
 ChooseBasicColorlessPokemonText:
@@ -1399,19 +1055,19 @@ YesNoText:
 	done
 
 do10ifDiscardDescription:
-	text "You can Discard 1 <FIRE> Energy card"
+	text "You can Discard 1 [<FIRE>] Energy card"
 	line "attached to This PKMN; this attack" 
 	line "does +10 damage."
 	done
 
 do20ifDiscardDescription:
-	text "You can Discard 1 <FIRE> Energy card"
+	text "You can Discard 1 [<FIRE>] Energy card"
 	line "attached to This PKMN; this attack" 
 	line "does +20 damage."
 	done
 
 do30ifDiscardDescription:
-	text "You can Discard 1 <FIRE> Energy card"
+	text "You can Discard 1 [<FIRE>] Energy card"
 	line "attached to This PKMN; this attack" 
 	line "does +30 damage."
 	done
@@ -1589,7 +1245,7 @@ SunshineCallName:
 	done
 
 SunshineCallDescription:
-	text "Search your deck for a <GRASS> PKMN and"
+	text "Search your deck for a [<GRASS>] PKMN and"
 	line "put it into your hand. Then, shuffle"
 	line "your deck."
 	done
@@ -1597,10 +1253,10 @@ GreenForceName:
 	text "Sun Absorb"
 	done
 GreenForceDescription:
-	text "Heal damage from this PKMN equal to"
-	line "half the damage done (Rounded Up)."
-	line "If this PKMN has 4 or more<GRASS> energy"
-	line "attached, Draw a card."
+	text "Heal this PKMN for half the damage"
+	line "done (rounded up)."
+	line "If this PKMN has 4 or more [<GRASS>]"
+	line "energy attached, Draw a card."
 	done
 AstonishName:
 	text "Astonish"
@@ -1651,12 +1307,12 @@ PlasmaName:
 	done
 
 PlasmaDescription:
-	text "Attach 1 <LIGHTNING> Energy card from your"
+	text "Attach 1 [<LIGHTNING>] Energy card from your"
 	line "discard pile to 1 of your PKMN."
 	done
 
 LiveCoalDescription:
-	text "Attach 1 <FIRE> Energy card from your"
+	text "Attach 1 [<FIRE>] Energy card from your"
 	line "discard pile to 1 of your PKMN."
 	done	
 

@@ -21,7 +21,7 @@ DisplayPlayerNamingScreen:
 	jr nz, .got_name
 
 	ld a, EVENT_PLAYER_GENDER
-	farcall GetEventValue
+	call GetEventValue
 	or a
 	ld hl, .default_name_male
 	jr z, .got_name

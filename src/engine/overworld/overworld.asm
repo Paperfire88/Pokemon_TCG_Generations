@@ -1,5 +1,26 @@
 LoadMap::
-	bank1call LoadMap_1
+	call DisableLCD
+	call EnableSRAM
+	bank1call DiscardSavedDuelData
+	call DisableSRAM
+	ld a, GAME_EVENT_OVERWORLD
+	ld [wGameEvent], a
+	xor a
+	ld [wReloadOverworldCallbackPtr], a
+	ld [wReloadOverworldCallbackPtr + 1], a
+	ld [wMatchStartTheme], a
+	ld [wd317], a
+	call WhiteOutDMGPals
+	call ZeroObjectPositions
+	xor a
+	ld [wTileMapFill], a
+	call LoadSymbolsFont
+	call Set_OBJ_8x8
+	xor a
+	ld [wLineSeparation], a
+	xor a
+	ld [wd291], a
+
 .warp
 	farcall FadeScreenToWhite
 	call WhiteOutDMGPals
@@ -85,7 +106,7 @@ OverworldModePointers:
 	dw UpdateOverworldMap
 	dw HandlePlayerMoveMode
 	dw SetScriptData
-	dw EnterScript
+	dw EnterFarScript
 
 UpdateOverworldMap:
 	farcall OverworldMap_Update
@@ -123,21 +144,15 @@ SetScriptData:
 	ld a, [wScriptNPC]
 	ld [wLoadedNPCTempIndex], a
 	farcall SetNewScriptNPC
+	ld [wNextScriptBank], a
 	ld a, c
 	ld [wNextScript], a
 	ld a, b
 	ld [wNextScript + 1], a
 	ld a, OWMODE_SCRIPT
 	ld [wOverworldMode], a
-;	fallthrough
+	jp EnterFarScript
 
-
-EnterScript:
-	ld hl, wNextScript
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	jp hl
 ; redraws the background and removes textbox control
 CloseTextBox:
 	push hl
@@ -377,10 +392,13 @@ ReturnToOverworld:
 	res HIDE_ALL_NPC_SPRITES, [hl]
 	ld hl, wReloadOverworldCallbackPtr
 	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	or h
-	call nz, CallHL2 ; just in case, idk if this can cause an issue
+	or [hl]
+	jr z, .no_callback
+	ld a, [hld]
+	ld l, [hl]
+	ld h, a
+	call CallHL2
+.no_callback
 	farcall FadeScreenFromWhite
 	pop de
 	pop bc
@@ -655,7 +673,7 @@ xor a
 	jr nz, .got_anim
 
 	ld a, EVENT_PLAYER_GENDER
-	farcall GetEventValue
+	call GetEventValue
 	or a
 	ld b, SPRITE_ANIM_RED_NPC_UP
 	jr z, .got_anim
@@ -666,7 +684,7 @@ xor a
 
 	; load Player's sprite for overworld
 	ld a, EVENT_PLAYER_GENDER
-	farcall GetEventValue
+	call GetEventValue
 	or a
 	ld a, SPRITE_OW_PLAYER
 	jr z, .got_player_ow_sprite

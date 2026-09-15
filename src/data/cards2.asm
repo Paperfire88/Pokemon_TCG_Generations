@@ -43,7 +43,7 @@ RaltsCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx EmotionName ; category
+	tx Gen3Text ; category
 	db 151 ; Pokedex number
 	db 13 ; level
 	tx RaltsDescription ; description
@@ -93,7 +93,7 @@ KirliaCard:
 	dw +20 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx EmotionName ; category
+	tx Gen3Text ; category
 	db 151 ; Pokedex number
 	db 23 ; level
 	tx KirliaDescription ; description
@@ -143,7 +143,7 @@ GardevoirCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx EmotionName ; category
+	tx Gen3Text ; category
 	db 151 ; Pokedex number
 	db 55 ; level
 	tx GardevoirDescription ; description
@@ -193,7 +193,7 @@ DuskullCard:
 	dw +0 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx RequiemName ; category
+	tx Gen3Text ; category
 	db 158 ; Pokedex number
 	db 8 ; level
 	tx DuskullDescription ; description
@@ -243,7 +243,7 @@ DusclopsCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx BeckonName ; category
+	tx Gen3Text ; category
 	db 159 ; Pokedex number
 	db 37 ; level
 	tx DusclopsDescription ; description
@@ -293,7 +293,7 @@ DusknoirCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -30 ; resistance value (+/-)
-	tx GripperName ; category
+	tx Gen4Text ; category
 	db 160 ; Pokedex number
 	db 58 ; level
 	tx DusknoirDescription ; description
@@ -343,7 +343,7 @@ MisdreavusCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx ScreechName ; category
+	tx Gen2Text ; category
 	db 161 ; Pokedex number
 	db 27 ; level
 	tx MisdreavusDescription ; description
@@ -393,7 +393,7 @@ MismagiusCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx MagicalName ; category
+	tx Gen4Text ; category
 	db 162 ; Pokedex number
 	db 52 ; level
 	tx MismagiusDescription ; description
@@ -443,7 +443,7 @@ SpiritombCard:
 	dw +0 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx ForbiddenName ; category
+	tx Gen4Text ; category
 	db 165 ; Pokedex number
 	db 48 ; level
 	tx SpiritombDescription ; description
@@ -493,7 +493,7 @@ EspeonCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx SunName ; category
+	tx Gen2Text ; category
 	db 203 ; Pokedex number
 	db 53 ; level
 	tx EspeonDescription ; description
@@ -543,7 +543,7 @@ AbraCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx PsiName ; category
+	tx Gen1Text ; category
 	db 152 ; Pokedex number
 	db 15 ; level
 	tx AbraDescription ; description
@@ -593,7 +593,7 @@ KadabraCard:
 	dw +20 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx PsiName ; category
+	tx Gen1Text ; category
 	db 153 ; Pokedex number
 	db 38 ; level
 	tx KadabraDescription ; description
@@ -643,7 +643,7 @@ AlakazamCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx PsiName ; category
+	tx Gen1Text ; category
 	db 154 ; Pokedex number
 	db 62 ; level
 	tx AlakazamDescription ; description
@@ -693,7 +693,7 @@ RellorCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx RollingName ; category
+	tx Gen9Text ; category
 	db 43 ; Pokedex number
 	db 16 ; level
 	tx RellorDescription ; description
@@ -743,7 +743,7 @@ RabscaCard:
 	dw +20 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx RadomeName ; category
+	tx Gen9Text ; category
 	db 44 ; Pokedex number
 	db 41 ; level
 	tx RabscaDescription ; description
@@ -793,7 +793,7 @@ MewtwoCard:
 	dw +30 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx GeneticName ; category
+	tx Gen1Text ; category
 	db 150 ; Pokedex number
 	db 60 ; level
 	tx MewtwoLv60Description ; description
@@ -843,7 +843,7 @@ MimikyuCard:
 	dw +0 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx DisguiseName ; category
+	tx Gen7Text ; category
 	db 151 ; Pokedex number
 	db 8 ; level
 	tx MimikyuDescription ; description
@@ -893,7 +893,7 @@ MewLv23Card:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx NewSpeciesName ; category
+	tx Gen1Text ; category
 	db 151 ; Pokedex number
 	db 23 ; level
 	tx MimikyuDescription ; description
@@ -943,7 +943,7 @@ CarbinkCard:
 	dw +20 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx JewelName ; category
+	tx Gen6Text ; category
 	db 151 ; Pokedex number
 	db 23 ; level
 	tx CarbinkDescription ; description
@@ -993,11 +993,12 @@ MunnaCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx DreamEaterName ; category
+	tx Gen5Text ; category
 	db 172 ; Pokedex number
 	db 18 ; level
 	tx MunnaDescription ; description
 	db 16
+
 MusharnaCard:
 	db TYPE_PKMN_PSYCHIC ; type
 	gfx MusharnaCardGfx ; gfx
@@ -1042,7 +1043,7 @@ MusharnaCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx DrowsingName ; category
+	tx Gen5Text ; category
 	db 173 ; Pokedex number
 	db 36 ; level
 	tx MusharnaDescription ; description
@@ -1142,7 +1143,7 @@ DottlerCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx RadomeName ; category
+	tx Gen8Text ; category
 	db 44 ; Pokedex number
 	db 25 ; level
 	tx DottlerDescription ; description
@@ -1192,7 +1193,7 @@ OrbeetleCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -30 ; resistance value (+/-)
-	tx SevenSpotName ; category
+	tx Gen8Text ; category
 	db 45 ; Pokedex number
 	db 60 ; level
 	tx OrbeetleDescription ; description
@@ -1242,7 +1243,7 @@ CutieflyCard:
 	dw +10 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -10 ; resistance value (+/-)
-	tx BeeFlyName ; category
+	tx Gen7Text ; category
 	db 96 ; Pokedex number
 	db 7 ; level
 	tx CutieflyDescription ; description
@@ -1292,7 +1293,7 @@ RibombeeCard:
 	dw +20 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx BeeFlyName ; category
+	tx Gen7Text ; category
 	db 97 ; Pokedex number
 	db 48 ; level
 	tx RibombeeDescription ; description
@@ -1342,7 +1343,7 @@ CresseliaCard:
 	dw +30 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx LunarName ; category
+	tx Gen4Text ; category
 	db 150 ; Pokedex number
 	db 78 ; level
 	tx CresseliaDescription ; description
@@ -1392,7 +1393,7 @@ NatuCard:
 	dw +10 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -10 ; resistance value (+/-)
-	tx TinyBirdName ; category
+	tx Gen2Text ; category
 	db 96 ; Pokedex number
 	db 13 ; level
 	tx NatuDescription ; description
@@ -1442,7 +1443,7 @@ XatuCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx MysticName ; category
+	tx Gen2Text ; category
 	db 97 ; Pokedex number
 	db 44 ; level
 	tx XatuDescription ; description
@@ -1492,7 +1493,7 @@ PumpkabooCard:
 	dw +10 ; weakness value (+/-)
 	db WR_WATER ; resistance
 	dw -10 ; resistance value (+/-)
-	tx PumpkinName ; category
+	tx Gen6Text ; category
 	db 97 ; Pokedex number
 	db 52 ; level
 	tx PumpkabooDescription ; description
@@ -1542,7 +1543,7 @@ GourgeistCard:
 	dw +20 ; weakness value (+/-)
 	db WR_WATER ; resistance
 	dw -20 ; resistance value (+/-)
-	tx PumpkinName ; category
+	tx Gen6Text ; category
 	db 97 ; Pokedex number
 	db 52 ; level
 	tx GourgeistDescription ; description
@@ -1592,7 +1593,7 @@ GolettCard:
 	dw +10 ; weakness value (+/-)
 	db WR_LIGHTNING ; resistance
 	dw -10 ; resistance value (+/-)
-	tx AutomatonName ; category
+	tx Gen5Text ; category
 	db 96 ; Pokedex number
 	db 32 ; level
 	tx GolettDescription ; description
@@ -1642,7 +1643,7 @@ GolurkCard:
 	dw +20 ; weakness value (+/-)
 	db WR_LIGHTNING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx AutomatonName ; category
+	tx Gen5Text ; category
 	db 97 ; Pokedex number
 	db 66 ; level
 	tx GolurkDescription ; description
@@ -1692,7 +1693,7 @@ GothitaCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx AstralName ; category
+	tx Gen5Text ; category
 	db 43 ; Pokedex number
 	db 9 ; level
 	tx GothitaDescription ; description
@@ -1742,7 +1743,7 @@ GothoritaCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx AstralName ; category
+	tx Gen5Text ; category
 	db 44 ; Pokedex number
 	db 37 ; level
 	tx GothoritaDescription ; description
@@ -1792,11 +1793,12 @@ GothitelleCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx AstralName ; category
+	tx Gen5Text ; category
 	db 45 ; Pokedex number
 	db 63 ; level
 	tx GothitelleDescription ; description
 	db 0
+
 DreepyCard:
 	db TYPE_PKMN_PSYCHIC ; type
 	gfx DreepyCardGfx ; gfx
@@ -1841,7 +1843,7 @@ DreepyCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx StealthName ; category
+	tx Gen8Text ; category
 	db 43 ; Pokedex number
 	db 15 ; level
 	tx DreepyDescription ; description
@@ -1891,7 +1893,7 @@ DrakloakCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx StealthName ; category
+	tx Gen8Text ; category
 	db 44 ; Pokedex number
 	db 46 ; level
 	tx DrakloakDescription ; description
@@ -1941,7 +1943,7 @@ DragapultCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx StealthName ; category
+	tx Gen8Text ; category
 	db 45 ; Pokedex number
 	db 77 ; level
 	tx DragapultDescription ; description
@@ -1991,7 +1993,7 @@ AegislashShieldCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -30 ; resistance value (+/-)
-	tx SwordName ; category
+	tx Gen6Text ; category
 	db 154 ; Pokedex number
 	db 65 ; level
 	tx AegislashDescription ; description
@@ -2041,7 +2043,7 @@ XerneasCard:
 	dw +30 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx LifeName ; category
+	tx Gen6Text ; category
 	db 150 ; Pokedex number
 	db 84 ; level
 	tx XerneasDescription ; description
@@ -2091,7 +2093,7 @@ DeinoCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx IrateName ; category
+	tx Gen5Text ; category
 	db 152 ; Pokedex number
 	db 20 ; level
 	tx DeinoDescription ; description
@@ -2141,7 +2143,7 @@ ZweilousCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIRE ; resistance
 	dw -20 ; resistance value (+/-)
-	tx HostileName ; category
+	tx Gen5Text ; category
 	db 153 ; Pokedex number
 	db 58 ; level
 	tx ZweilousDescription ; description
@@ -2191,7 +2193,7 @@ HydreigonCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIRE ; resistance
 	dw -20 ; resistance value (+/-)
-	tx BrutalName ; category
+	tx Gen5Text ; category
 	db 154 ; Pokedex number
 	db 72 ; level
 	tx HydreigonDescription ; description
@@ -2291,7 +2293,7 @@ HonchkrowCard:
 	dw +20 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx BigBossName ; category
+	tx Gen4Text ; category
 	db 164 ; Pokedex number
 	db 56 ; level
 	tx HonchkrowDescription ; description
@@ -2341,7 +2343,7 @@ UmbreonCard:
 	dw +20 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx MoonlightName ; category
+	tx Gen2Text ; category
 	db 204 ; Pokedex number
 	db 53 ; level
 	tx UmbreonDescription ; description
@@ -2395,7 +2397,7 @@ CascoonCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SnakeName ; category
+	tx Gen3Text ; category
 	db 8 ; Pokedex number
 	db 21 ; level
 	tx EkansDescription ; description
@@ -2445,7 +2447,7 @@ DustoxCard:
 	dw +30 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -30 ; resistance value (+/-)
-	tx PoisonmothName; category
+	tx Gen3Text; category
 	db 9 ; Pokedex number
 	db 43 ; level
 	tx ArbokDescription ; description
@@ -2495,7 +2497,7 @@ SkrelpCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx MockKelpName ; category
+	tx Gen6Text ; category
 	db 80 ; Pokedex number
 	db 10 ; level
 	tx TentacoolDescription ; description
@@ -2545,7 +2547,7 @@ DragalgeCard:
 	dw +20 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx MockKelpName ; category
+	tx Gen6Text ; category
 	db 81 ; Pokedex number
 	db 47 ; level
 	tx TentacruelDescription ; description
@@ -2598,7 +2600,7 @@ SkorupiCard:
 	tx Gen4Text ; category
 	db 38 ; Pokedex number
 	db 28 ; level
-	tx MimikyuDescription ; description
+	tx SkorupiDescription ; description
 	db 16
 
 DrapionCard:
@@ -2648,7 +2650,7 @@ DrapionCard:
 	tx Gen4Text ; category
 	db 39 ; Pokedex number
 	db 52 ; level
-	tx MimikyuDescription ; description
+	tx DrapionDescription ; description
 	db 0		
 
 VenipedeCard:
@@ -2695,7 +2697,7 @@ VenipedeCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx CentipedeName ; category
+	tx Gen5Text ; category
 	db 16 ; Pokedex number
 	db 19 ; level
 	tx VenipedeDescription ; description
@@ -2745,7 +2747,7 @@ WhirlipedeCard:
 	dw +20 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx CentipedeName ; category
+	tx Gen5Text ; category
 	db 20 ; Pokedex number
 	db 27 ; level
 	tx WhirlipedeDescription ; description
@@ -2796,7 +2798,7 @@ ScolipedeCard:
 	dw +30 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -30 ; resistance value (+/-)
-	tx CentipedeName ; category
+	tx Gen5Text ; category
 	db 21 ; Pokedex number
 	db 49 ; level
 	tx ScolipedeDescription ; description
@@ -2846,7 +2848,7 @@ InkayCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx RevolvingName ; category
+	tx Gen6Text ; category
 	db 156 ; Pokedex number
 	db 18 ; level
 	tx InkayDescription ; description
@@ -2896,7 +2898,7 @@ MalamarCard:
 	dw +20 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx OverturningName ; category
+	tx Gen6Text ; category
 	db 157 ; Pokedex number
 	db 36 ; level
 	tx MalamarDescription ; description
@@ -2946,7 +2948,7 @@ ZubatCard:
 	dw +10 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -10 ; resistance value (+/-)
-	tx BatName ; category
+	tx Gen1Text ; category
 	db 16 ; Pokedex number
 	db 10 ; level
 	tx ZubatDescription ; description
@@ -2996,7 +2998,7 @@ GolbatCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx BatName ; category
+	tx Gen1Text ; category
 	db 20 ; Pokedex number
 	db 29 ; level
 	tx GolbatDescription ; description
@@ -3046,7 +3048,7 @@ CrobatCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx BatName ; category
+	tx Gen2Text ; category
 	db 21 ; Pokedex number
 	db 54 ; level
 	tx CrobatDescription ; description
@@ -3096,7 +3098,7 @@ CroagunkCard:
 	dw +10 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -10 ; resistance value (+/-)
-	tx ToxicMouthName ; category
+	tx Gen4Text ; category
 	db 130 ; Pokedex number
 	db 17 ; level
 	tx CroagunkDescription ; description
@@ -3146,7 +3148,7 @@ ToxicroakCard:
 	dw +20 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx ToxicMouthName ; category
+	tx Gen4Text ; category
 	db 131 ; Pokedex number
 	db 44 ; level
 	tx ToxicroakDescription ; description
@@ -3196,7 +3198,7 @@ SneaselCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SharpClawName ; category
+	tx Gen2Text ; category
 	db 95 ; Pokedex number
 	db 28 ; level
 	tx SneaselDescription ; description
@@ -3246,7 +3248,7 @@ WeavileCard:
 	dw +30 ; weakness value (+/-)
 	db WR_PSYCHIC; resistance
 	dw -20 ; resistance value (+/-)
-	tx SharpClawName ; category
+	tx Gen4Text ; category
 	db 96 ; Pokedex number
 	db 51 ; level
 	tx WeavileDescription ; description
@@ -3296,7 +3298,7 @@ ImpidimpCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx WilyName ; category
+	tx Gen8Text ; category
 	db 85 ; Pokedex number
 	db 18 ; level
 	tx ImpidimpDescription ; description
@@ -3346,7 +3348,7 @@ MorgremCard:
 	dw +20 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx DeviousName ; category
+	tx Gen8Text ; category
 	db 95 ; Pokedex number
 	db 34 ; level
 	tx MorgremDescription ; description
@@ -3396,7 +3398,7 @@ GrimmsnarlCard:
 	dw +30 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx BulkUpName ; category
+	tx Gen8Text ; category
 	db 95 ; Pokedex number
 	db 63 ; level
 	tx GrimmsnarlDescription ; description
@@ -3446,7 +3448,7 @@ GastlyCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx RequiemName ; category
+	tx Gen1Text ; category
 	db 95 ; Pokedex number
 	db 16 ; level
 	tx GastlyDescription ; description
@@ -3496,7 +3498,7 @@ HaunterCard:
 	dw +20 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx GasName ; category
+	tx Gen1Text ; category
 	db 95 ; Pokedex number
 	db 37 ; level
 	tx HaunterDescription ; description
@@ -3546,7 +3548,7 @@ GengarCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx ShadowName ; category
+	tx Gen1Text ; category
 	db 95 ; Pokedex number
 	db 65 ; level
 	tx GengarDescription ; description
@@ -3596,7 +3598,7 @@ NihilegoCard:
 	dw +20 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx ParasiteName ; category
+	tx Gen7Text ; category
 	db 95 ; Pokedex number
 	db 44 ; level
 	tx NihilegoDescription ; description
@@ -3646,7 +3648,7 @@ WooperCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx MudFishName ; category
+	tx Gen9Text ; category
 	db 95 ; Pokedex number
 	db 15 ; level
 	tx WooperDescription ; description
@@ -3696,7 +3698,7 @@ ClodsireCard:
 	dw +20 ; weakness value (+/-)
 	db WR_LIGHTNING ; resistance
 	dw -30 ; resistance value (+/-)
-	tx MudFishName ; category
+	tx Gen9Text ; category
 	db 95 ; Pokedex number
 	db 38 ; level
 	tx ClodsireDescription ; description
@@ -3845,7 +3847,7 @@ SeedotCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx AcornName ; category
+	tx Gen3Text ; category
 	db 85 ; Pokedex number
 	db 9 ; level
 	tx SeedotDescription ; description
@@ -3895,7 +3897,7 @@ NuzleafCard:
 	dw +20 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx WilyName ; category
+	tx Gen3Text ; category
 	db 95 ; Pokedex number
 	db 28 ; level
 	tx NuzleafDescription ; description
@@ -3945,7 +3947,7 @@ ShiftryCard:
 	dw +30 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -30 ; resistance value (+/-)
-	tx WickedName ; category
+	tx Gen3Text ; category
 	db 95 ; Pokedex number
 	db 55 ; level
 	tx ShiftryDescription ; description
@@ -3995,7 +3997,7 @@ DarkraiCard:
 	dw +30 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx PitchBlackName ; category
+	tx Gen4Text ; category
 	db 95 ; Pokedex number
 	db 78 ; level
 	tx DarkaiDescription ; description
@@ -4045,7 +4047,7 @@ NymbleCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx GrasshopperName ; category
+	tx Gen9Text ; category
 	db 130 ; Pokedex number
 	db 9 ; level
 	tx NymbleDescription ; description
@@ -4095,7 +4097,7 @@ LokixCard:
 	dw +20 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx GrasshopperName ; category
+	tx Gen9Text ; category
 	db 131 ; Pokedex number
 	db 41 ; level
 	tx LokixDescription ; description
@@ -4145,7 +4147,7 @@ ZoruaCard:
 	dw +10 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -10 ; resistance value (+/-)
-	tx IllusionName ; category
+	tx Gen5Text ; category
 	db 130 ; Pokedex number
 	db 22 ; level
 	tx ZoruaDescription ; description
@@ -4195,7 +4197,7 @@ ZoroarkCard:
 	dw +30 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx IllusionName ; category
+	tx Gen5Text ; category
 	db 131 ; Pokedex number
 	db 57 ; level
 	tx ZoroarkDescription ; description
@@ -4245,11 +4247,12 @@ YveltalCard:
 	dw +30 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx DestructionName ; category
+	tx Gen6Text ; category
 	db 95 ; Pokedex number
 	db 84 ; level
 	tx YveltalDescription ; description
 	db 0
+
 MoonStoneCard:
 	db TYPE_TRAINER ; type
 	gfx MoonStoneCardGfx ; gfx
@@ -4320,7 +4323,7 @@ RayquazaCard:
 	dw +0 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SkyHighName ; category
+	tx Gen3Text ; category
 	db 195 ; Pokedex number
 	db 95 ; level
 	tx RayquazaDescription ; description
@@ -4370,7 +4373,7 @@ OnixCard:
 	dw +20 ; weakness value (+/-)
 	db WR_LIGHTNING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx RockSnakeName ; category
+	tx Gen1Text ; category
 	db 144 ; Pokedex number
 	db 28 ; level
 	tx OnixDescription ; description
@@ -4420,7 +4423,7 @@ SteelixCard:
 	dw +30 ; weakness value (+/-)
 	db WR_LIGHTNING ; resistance
 	dw -30 ; resistance value (+/-)
-	tx IronSnakeName ; category
+	tx Gen2Text ; category
 	db 145 ; Pokedex number
 	db 63 ; level
 	tx SteelixDescription ; description
@@ -4670,7 +4673,7 @@ MeowthCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx ScratchCatName ; category
+	tx Gen8Text ; category
 	db 126 ; Pokedex number
 	db 12 ; level
 	tx MeowthDescription ; description
@@ -4719,7 +4722,7 @@ PerrserkerCard:
 	dw +30 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx VikingName ; category
+	tx Gen8Text ; category
 	db 127 ; Pokedex number
 	db 33 ; level
 	tx PerrserkerDescription ; description
@@ -4769,7 +4772,7 @@ CufantCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx CopperdermName ; category
+	tx Gen8Text ; category
 	db 144 ; Pokedex number
 	db 18 ; level
 	tx RhyhornDescription ; description
@@ -4819,7 +4822,7 @@ CopperajahCard:
 	dw +20 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx CopperdermName ; category
+	tx Gen8Text ; category
 	db 145 ; Pokedex number
 	db 48 ; level
 	tx RhydonDescription ; description
@@ -4869,7 +4872,7 @@ BeldumCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx IronBallName ; category
+	tx Gen3Text ; category
 	db 169 ; Pokedex number
 	db 16 ; level
 	tx BeldumDescription ; description
@@ -4919,7 +4922,7 @@ MetangCard:
 	dw +20 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx IronClawName ; category
+	tx Gen3Text ; category
 	db 170 ; Pokedex number
 	db 38 ; level
 	tx MetangDescription ; description
@@ -4969,7 +4972,7 @@ MetagrossCard:
 	dw +30 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx IronLegName ; category
+	tx Gen3Text ; category
 	db 171 ; Pokedex number
 	db 68 ; level
 	tx MetagrossDescription ; description
@@ -5019,7 +5022,7 @@ PawniardCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SharpClawName ; category
+	tx Gen5Text ; category
 	db 95 ; Pokedex number
 	db 24 ; level
 	tx PawniardDescription ; description
@@ -5069,7 +5072,7 @@ BisharpCard:
 	dw +20 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx SharpClawName ; category
+	tx Gen5Text ; category
 	db 95 ; Pokedex number
 	db 52 ; level
 	tx BisharpDescription ; description
@@ -5119,7 +5122,7 @@ TinkatinkCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx MetalSmithName ; category
+	tx Gen9Text ; category
 	db 152 ; Pokedex number
 	db 21 ; level
 	tx TinkatinkDescription ; description
@@ -5169,7 +5172,7 @@ TinkatuffCard:
 	dw +20 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx MetalSmithName ; category
+	tx Gen9Text ; category
 	db 153 ; Pokedex number
 	db 37 ; level
 	tx TinkatuffDescription ; description
@@ -5219,7 +5222,7 @@ TinkatonCard:
 	dw +30 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx MetalSmithName ; category
+	tx Gen9Text ; category
 	db 154 ; Pokedex number
 	db 55 ; level
 	tx TinkatonDescription ; description
@@ -5269,7 +5272,7 @@ ScizorCard:
 	dw +30 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -30 ; resistance value (+/-)
-	tx StagbeetleName ; category
+	tx Gen2Text ; category
 	db 127 ; Pokedex number
 	db 45 ; level
 	tx ScizorDescription ; description
@@ -5319,7 +5322,7 @@ HonedgeCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SwordName ; category
+	tx Gen6Text ; category
 	db 152 ; Pokedex number
 	db 21 ; level
 	tx HonedgeDescription ; description
@@ -5369,7 +5372,7 @@ DoubladeCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx SwordName ; category
+	tx Gen6Text ; category
 	db 153 ; Pokedex number
 	db 43 ; level
 	tx DoubladeDescription ; description
@@ -5419,7 +5422,7 @@ AegislashCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx SwordName ; category
+	tx Gen6Text ; category
 	db 154 ; Pokedex number
 	db 65 ; level
 	tx AegislashDescription ; description
@@ -5469,7 +5472,7 @@ MeltanCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx HexNutName ; category
+	tx Gen7Text ; category
 	db 144 ; Pokedex number
 	db 11 ; level
 	tx MeltanDescription ; description
@@ -5519,7 +5522,7 @@ MelmetalCard:
 	dw +30 ; weakness value (+/-)
 	db WR_GRASS ; resistance
 	dw -30 ; resistance value (+/-)
-	tx HexNutName ; category
+	tx Gen7Text ; category
 	db 145 ; Pokedex number
 	db 88 ; level
 	tx MelmetalDescription ; description
@@ -5569,7 +5572,7 @@ AronCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx ArmorName ; category
+	tx Gen3Text ; category
 	db 152 ; Pokedex number
 	db 15 ; level
 	tx AronDescription ; description
@@ -5619,7 +5622,7 @@ LaironCard:
 	dw +20 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx ArmorName ; category
+	tx Gen3Text ; category
 	db 153 ; Pokedex number
 	db 37 ; level
 	tx LaironDescription ; description
@@ -5669,7 +5672,7 @@ AggronCard:
 	dw +30 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -30 ; resistance value (+/-)
-	tx ArmorName ; category
+	tx Gen3Text ; category
 	db 154 ; Pokedex number
 	db 64 ; level
 	tx AggronDescription ; description
@@ -5719,7 +5722,7 @@ BronzorCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx BronzeName ; category
+	tx Gen4Text ; category
 	db 144 ; Pokedex number
 	db 17 ; level
 	tx BronzorDescription ; description
@@ -5769,7 +5772,7 @@ BronzongCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIRE ; resistance
 	dw -20 ; resistance value (+/-)
-	tx BronzeName ; category
+	tx Gen4Text ; category
 	db 145 ; Pokedex number
 	db 42 ; level
 	tx BronzongDescription ; description
@@ -5819,10 +5822,10 @@ SandshrewCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx MouseName ; category
+	tx Gen7Text ; category
 	db 126 ; Pokedex number
 	db 13 ; level
-	tx MeowthDescription ; description
+	tx SandshrewDescription ; description
 	db 16
 
 SandslashCard:
@@ -5869,7 +5872,7 @@ SandslashCard:
 	dw +20 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -30 ; resistance value (+/-)
-	tx MouseName ; category
+	tx Gen7Text ; category
 	db 127 ; Pokedex number
 	db 48 ; level
 	tx SandslashDescription ; description
@@ -5919,7 +5922,7 @@ GimmighoulCard:
 	dw +10 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -10 ; resistance value (+/-)
-	tx CoinName ; category
+	tx Gen9Text ; category
 	db 126 ; Pokedex number
 	db 20 ; level
 	tx GimmighoulDescription ; description
@@ -5969,7 +5972,7 @@ GholdengoCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx CoinName ; category
+	tx Gen9Text ; category
 	db 127 ; Pokedex number
 	db 50 ; level
 	tx GholdengoDescription ; description
@@ -6019,7 +6022,7 @@ SkarmoryCard:
 	dw +20 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx ArmorName ; category
+	tx Gen2Text ; category
 	db 126 ; Pokedex number
 	db 38 ; level
 	tx SkarmoryDescription ; description
@@ -6069,7 +6072,7 @@ KlinkCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx GearName ; category
+	tx Gen5Text ; category
 	db 152 ; Pokedex number
 	db 17 ; level
 	tx KlinkDescription ; description
@@ -6119,7 +6122,7 @@ KlangCard:
 	dw +20 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx GearName ; category
+	tx Gen5Text ; category
 	db 153 ; Pokedex number
 	db 42 ; level
 	tx KlangDescription ; description
@@ -6169,7 +6172,7 @@ KlinklangCard:
 	dw +30 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -30 ; resistance value (+/-)
-	tx GearName ; category
+	tx Gen5Text ; category
 	db 154 ; Pokedex number
 	db 73 ; level
 	tx KlinklangDescription ; description
@@ -6219,7 +6222,7 @@ JirachiCard:
 	dw +20 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx WishName ; category
+	tx Gen3Text ; category
 	db 126 ; Pokedex number
 	db 53 ; level
 	tx JirachiDescription ; description
@@ -6269,7 +6272,7 @@ RegisteelCard:
 	dw +30 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx ArmorName ; category
+	tx Gen3Text ; category
 	db 126 ; Pokedex number
 	db 80 ; level
 	tx RegisteelDescription ; description
@@ -6320,7 +6323,7 @@ RookideeCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx TinyBirdName ; category
+	tx Gen8Text ; category
 	db 174 ; Pokedex number
 	db 18 ; level
 	tx RookideeDescription ; description
@@ -6370,7 +6373,7 @@ CorvisquireCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx RavenName ; category
+	tx Gen8Text ; category
 	db 175 ; Pokedex number
 	db 36 ; level
 	tx CorvisquireDescription ; description
@@ -6420,7 +6423,7 @@ CorviknightCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx RavenName ; category
+	tx Gen8Text ; category
 	db 176 ; Pokedex number
 	db 58 ; level
 	tx CorviknightDescription ; description
@@ -6470,7 +6473,7 @@ ZigzagoonCard:
 	dw +10 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -10 ; resistance value (+/-)
-	tx RacoonName ; category
+	tx Gen3Text ; category
 	db 177 ; Pokedex number
 	db 12 ; level
 	tx RattataDescription ; description
@@ -6520,7 +6523,7 @@ LinooneCard:
 	dw +20 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx RushingName ; category
+	tx Gen3Text ; category
 	db 178 ; Pokedex number
 	db 41 ; level
 	tx RaticateDescription ; description
@@ -6570,7 +6573,7 @@ TailowCard:
 	dw +10 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -10 ; resistance value (+/-)
-	tx TinyBirdName ; category
+	tx Gen3Text ; category
 	db 179 ; Pokedex number
 	db 13 ; level
 	tx TailowDescription ; description
@@ -6620,7 +6623,7 @@ SwellowCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx SwellowName ; category
+	tx Gen3Text ; category
 	db 180 ; Pokedex number
 	db 37 ; level
 	tx FearowDescription ; description
@@ -6670,7 +6673,7 @@ TogepiCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SpikeBallName ; category
+	tx Gen2Text ; category
 	db 181 ; Pokedex number
 	db 14 ; level
 	tx TogepiDescription ; description
@@ -6720,7 +6723,7 @@ TogeticCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx HappinessName ; category
+	tx Gen2Text ; category
 	db 182 ; Pokedex number
 	db 34 ; level
 	tx TogeticDescription ; description
@@ -6770,7 +6773,7 @@ TogekissCard:
 	dw +30 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -30 ; resistance value (+/-)
-	tx JubileeName ; category
+	tx Gen4Text ; category
 	db 183 ; Pokedex number
 	db 52 ; level
 	tx TogekissDescription ; description
@@ -6820,7 +6823,7 @@ CyclizarCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIRE ; resistance
 	dw -20 ; resistance value (+/-)
-	tx MountName ; category
+	tx Gen9Text ; category
 	db 205 ; Pokedex number
 	db 32 ; level
 	tx CyclizarDescription ; description
@@ -6870,7 +6873,7 @@ StuffulName:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx FlailingName ; category
+	tx Gen7Text ; category
 	db 184 ; Pokedex number
 	db 14 ; level
 	tx StuffulDescription ; description
@@ -6920,7 +6923,7 @@ BewearCard:
 	dw +20 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx StrongArmName ; category
+	tx Gen7Text ; category
 	db 185 ; Pokedex number
 	db 36 ; level
 	tx WigglytuffDescription ; description
@@ -6970,7 +6973,7 @@ BidoofCard:
 	dw +10 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -10 ; resistance value (+/-)
-	tx PlumpMouseName ; category
+	tx Gen4Text ; category
 	db 186 ; Pokedex number
 	db 15 ; level
 	tx MeowthLv15Description ; description
@@ -7020,7 +7023,7 @@ BibarelCard:
 	dw +20 ; weakness value (+/-)
 	db WR_WATER ; resistance
 	dw -20 ; resistance value (+/-)
-	tx BeaverName ; category
+	tx Gen4Text ; category
 	db 187 ; Pokedex number
 	db 25 ; level
 	tx PersianDescription ; description
@@ -7070,7 +7073,7 @@ RuffletCard:
 	dw +10 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -10 ; resistance value (+/-)
-	tx EagletName ; category
+	tx Gen5Text ; category
 	db 192 ; Pokedex number
 	db 40 ; level
 	tx DoduoDescription ; description
@@ -7120,7 +7123,7 @@ BraviaryCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
-	tx ValiantName ; category
+	tx Gen5Text ; category
 	db 193 ; Pokedex number
 	db 68 ; level
 	tx DodrioDescription ; description
@@ -7170,7 +7173,7 @@ DrampaCard:
 	dw +20 ; weakness value (+/-)
 	db WR_FIRE ; resistance
 	dw -20 ; resistance value (+/-)
-	tx PlacidName ; category
+	tx Gen7Text ; category
 	db 194 ; Pokedex number
 	db 46 ; level
 	tx LickitungDescription ; description
@@ -7220,7 +7223,7 @@ ChatotCard:
 	dw +20 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx MusicNoteName ; category
+	tx Gen4Text ; category
 	db 196 ; Pokedex number
 	db 40 ; level
 	tx ChatotDescription ; description
@@ -7270,7 +7273,7 @@ StantlerCard:
 	dw +20 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx BigHornName ; category
+	tx Gen2Text ; category
 	db 197 ; Pokedex number
 	db 32 ; level
 	tx TaurosDescription ; description
@@ -7320,7 +7323,7 @@ DittoCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx TransformName ; category
+	tx Gen1Text ; category
 	db 198 ; Pokedex number
 	db 16 ; level
 	tx DittoDescription ; description
@@ -7370,7 +7373,7 @@ EeveeCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx EvolutionName ; category
+	tx Gen1Text ; category
 	db 199 ; Pokedex number
 	db 12 ; level
 	tx EeveeDescription ; description
@@ -7420,7 +7423,7 @@ SylveonCard:
 	dw +20 ; weakness value (+/-)
 	db WR_DARKNESS ; resistance
 	dw -20 ; resistance value (+/-)
-	tx InterwiningName ; category
+	tx Gen6Text ; category
 	db 95 ; Pokedex number
 	db 47 ; level
 	tx SylveonDescription ; description
@@ -7470,7 +7473,7 @@ PorygonCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx VirtualName ; category
+	tx Gen1Text ; category
 	db 137 ; Pokedex number
 	db 12 ; level
 	tx PorygonDescription ; description
@@ -7520,7 +7523,7 @@ Porygon2Card:
 	dw +20 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx VirtualName ; category
+	tx Gen2Text ; category
 	db 137 ; Pokedex number
 	db 28 ; level
 	tx Porygon2Description ; description
@@ -7570,7 +7573,7 @@ PorygonZCard:
 	dw +30 ; weakness value (+/-)
 	db WR_PSYCHIC ; resistance
 	dw -20 ; resistance value (+/-)
-	tx VirtualName ; category
+	tx Gen4Text ; category
 	db 137 ; Pokedex number
 	db 66 ; level
 	tx PorygonZDescription ; description
@@ -7620,7 +7623,7 @@ GoomyCard:
 	dw +0 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SoftTissueName ; category
+	tx Gen6Text ; category
 	db 207 ; Pokedex number
 	db 10 ; level
 	tx DratiniDescription ; description
@@ -7670,7 +7673,7 @@ SliggooCard:
 	dw +0 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SoftTissueName ; category
+	tx Gen6Text ; category
 	db 208 ; Pokedex number
 	db 40 ; level
 	tx DragonairDescription ; description
@@ -7720,7 +7723,7 @@ GoodraCard:
 	dw +0 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx DragonName ; category
+	tx Gen6Text ; category
 	db 209 ; Pokedex number
 	db 75 ; level
 	tx LugiaDescription ; description
@@ -7770,7 +7773,7 @@ LugiaCard:
 	dw +0 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SkillDiveName ; category
+	tx Gen2Text ; category
 	db 210 ; Pokedex number
 	db 91 ; level
 	tx LugiaLv41Description ; description
@@ -7820,7 +7823,7 @@ RegidragoCard:
 	dw +0 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx DragonName ; category
+	tx Gen8Text ; category
 	db 210 ; Pokedex number
 	db 80 ; level
 	tx RegidragoDescription ; description
@@ -7870,11 +7873,12 @@ RegigigasCard:
 	dw +30 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx ColosalName ; category
+	tx Gen4Text ; category
 	db 210 ; Pokedex number
 	db 90 ; level
 	tx RegigigasDescription ; description
 	db 0
+
 DunsparceCard:
 	db TYPE_PKMN_COLORLESS ; type
 	gfx DunsparceCardGfx ; gfx
@@ -7920,7 +7924,7 @@ DunsparceCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SnakeName ; category
+	tx Gen2Text ; category
 	db 147 ; Pokedex number
 	db 10 ; level
 	tx DunsparceDescription ; description
@@ -7970,7 +7974,7 @@ MunchlaxCard:
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx BigEaterName ; category
+	tx Gen4Text ; category
 	db 192 ; Pokedex number
 	db 15 ; level
 	tx MunchlaxDescription ; description
@@ -8020,7 +8024,7 @@ SnorlaxCard:
 	dw +30 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx SleepingName ; category
+	tx Gen1Text ; category
 	db 193 ; Pokedex number
 	db 71 ; level
 	tx SnorlaxDescription ; description
@@ -8070,7 +8074,7 @@ ArceusCard:
 	dw +0 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
-	tx AlphaName ; category
+	tx Gen1Text ; category
 	db 195 ; Pokedex number
 	db 99 ; level
 	tx ArceusDescription ; description
@@ -8606,6 +8610,7 @@ MetalEnergyCard:
 	dw MetalEnergyEffectCommands ; effect commands
 	tx MetalEnergyDescription ; description
 	dw NONE ; description (cont)
+
 DoubleColorlessEnergyCard:
 	db TYPE_ENERGY_DOUBLE_COLORLESS ; type
 	gfx DoubleColorlessEnergyCardGfx ; gfx
@@ -8616,6 +8621,7 @@ DoubleColorlessEnergyCard:
 	dw DoubleColorlessEnergyEffectCommands ; effect commands
 	tx DoubleColorlessEnergyDescription ; description
 	dw NONE ; description (cont)
+
 RecycleEnergyCard:
 	db TYPE_ENERGY_DOUBLE_COLORLESS ; type
 	gfx RecycleEnergyCardGfx ; gfx
@@ -8626,6 +8632,7 @@ RecycleEnergyCard:
 	dw DoubleColorlessEnergyEffectCommands ; effect commands
 	tx RecycleEnergyDescription ; description
 	dw NONE ; description (cont)
+
 MemoryEnergyCard:
 	db TYPE_ENERGY_DOUBLE_COLORLESS ; type
 	gfx MemoryEnergyCardGfx ; gfx

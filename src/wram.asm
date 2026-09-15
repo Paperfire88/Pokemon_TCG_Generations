@@ -1778,6 +1778,9 @@ wNPCDuelistDirection:: ; d0c5
 wNextScript:: ; d0c6
 	ds $2
 
+wNextScriptBank::
+	ds $1
+
 wCurrentNPCNameTx:: ; d0c8
 	ds $2
 
@@ -2098,6 +2101,9 @@ wLoadedNPCs:: ; d34a
 wLoadedNPCTempIndex:: ; d3aa
 	ds $1
 
+wMapScriptBank::
+	ds $1
+
 wTempNPC:: ; d3ab
 	ds $1
 
@@ -2123,7 +2129,7 @@ wNPCAnimFlags:: ; d3b2
 wNPCSpriteID:: ; d3b3
 	ds $1
 
-	ds $2
+	ds $1
 
 ; ID of the NPC being interacted with in Script
 wScriptNPC:: ; d3b6

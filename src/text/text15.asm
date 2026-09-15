@@ -90,8 +90,8 @@ ShelmetDescription:
 
 AccelgorDescription:
 	text "Booster Pack: (COLOSSEUM)"
-	line "OG Set: (Darkness Ablaze 10)"
-	line "OG illustrator: (Shigenori Negishi)"
+	line "OG Set: (Ruler of the Skies 14)"
+	line "OG illustrator: (Hasuno)"
 	done
 
 IllumiseDescription:

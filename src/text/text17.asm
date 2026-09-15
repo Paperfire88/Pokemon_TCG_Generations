@@ -39,9 +39,6 @@ MunchlaxDescription:
 	line "OG Set: (Movie VS Pack 8 - 08)"
 	line "OG illustrator: (Kouki Saitou)"
 	done
-BigEaterName:
-	text "Big Eater"
-	done
 SnackSearchName:
 	text "Snack Search"
 	done
@@ -213,9 +210,7 @@ SeedotDescription:
 	line "OG Set: (BREAKpoint 4)"
 	line "OG illustrator: (Kanako Eo)"
 	done
-AcornName:
-	text "Acorn"
-	done
+
 NuzleafName:
 	text "Nuzleaf"
 	done
@@ -231,9 +226,6 @@ ShiftryDescription:
 	text "Booster Pack: (LOST ISLE)"
 	line "OG Set: (Temporal Forces 5)"
 	line "OG illustrator: (Souichirou Gunjima)"
-	done
-WickedName:
-	text "Wicked"
 	done
 FanActionName:
 	text "Fan Action"
@@ -265,8 +257,8 @@ SweetSpikeName:
 	text "Sweet Spike"
 	done
 SweetSpikeDescription:
-	text "Heal 10 damage from this PKMN. [if"
-	line "this is an Evolved PKMN, Heal 30"
+	text "Heal 10 damage from this PKMN."
+	line "if this is an Evolved PKMN, Heal 30"
 	line "damage from 1 of your PKMN instead."
 	done
 RandomPrizeText:
@@ -571,9 +563,6 @@ HeatranDescription:
 	line "OG Set: (Diamond & Pearl Promos 31)"
 	line "OG illustrator: (Shizurow)"
 	done
-LavaDomeName:
-	text "Lava Dome"
-	done
 GroudonName:
 	text "Groudon"
 	done
@@ -581,9 +570,6 @@ GroudonDescription:
 	text "Booster Pack: (PROMO)"
 	line "OG Set: (Paradox Rift 093)"
 	line "OG illustrator: (Uta)"
-	done
-ContinentName:
-	text "Continent"
 	done
 KyogreName:
 	text "Kyogre"
@@ -593,9 +579,6 @@ KyogreDescription:
 	line "OG Set: (Mega Evolution 034)"
 	line "OG illustrator: (Nisota Niso)"
 	done
-SeaBasinName:
-	text "Sea Basin"
-	done
 MiraidonName:
 	text "Miraidon"
 	done
@@ -603,9 +586,6 @@ MiraidonDescription:
 	text "Booster Pack: (PROMO)"
 	line "OG Set: (Scarlet & Violet Promos 28)"
 	line "OG illustrator: (5ban Graphics)"
-	done
-ParadoxName:
-	text "Paradox"
 	done
 KoraidonName:
 	text "Koraidon"
@@ -623,9 +603,7 @@ XerneasDescription:
 	line "OG Set: (Scarlet & Violet Promo 179)"
 	line "OG illustrator: (PLANETA Igarashi)"
 	done
-LifeName:
-	text "Life"
-	done
+
 YveltalName:
 	text "Yveltal"
 	done
@@ -634,9 +612,7 @@ YveltalDescription:
 	line "OG Set: (Shrouded Fable 35)"
 	line "OG illustrator: (SIE NANAHARA)"
 	done
-DestructionName:
-	text "Destruction"
-	done
+
 ArceusName:
 	text "Arceus"
 	done
@@ -645,9 +621,7 @@ ArceusDescription:
 	line "OG Set: (Triumphant Light 71)"
 	line "OG illustrator: (PLANETA CG Works)"
 	done
-AlphaName:
-	text "Alpha"
-	done
+
 MissingNoName:
 	text "MissingNo."
 	done
@@ -894,4 +868,10 @@ ResistanceMinText:
 	done
 AbilityText2:
 	text "Ability:"
+	done
+
+DrapionDescription:
+	text "Booster Pack: (LABORATORY)"
+	line "OG Set: (Platinum 123/P-PROMO)"
+	line "OG illustrator: (Ryo Ueda)"
 	done

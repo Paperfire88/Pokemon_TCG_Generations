@@ -33,15 +33,6 @@ NightmareName:
 	text "Nightmare"
 	done
 
-DreamEaterName:
-	text "Dream Eater"
-	done
-
-DreamEaterDescription:
-	text "If the Defending PKMN is not Asleep,"
-	line "this attack fails."
-	done
-
 DusknoirName:
 	text "Dusknoir"
 	done
@@ -65,10 +56,6 @@ PhantomPainDescription:
 	text "Put <HP_NOK> damage counters on 1 of your"
 	line "Opponent's PKMN for each <HP_NOK> damage"
 	line "counter on this PKMN."
-	done
-
-ShadowName:
-	text "Shadow"
 	done
 
 MurkrowName:
@@ -146,7 +133,7 @@ DoubleAttackX10Description:
 	done
 
 JynxsMeditateDescription:
-	text "Does +10 damage for each <HP_NOK> damage"
+	text "Does +10 damage for each [<HP_NOK>] damage"
 	line "counter on the Defending PKMN."
 	done
 
@@ -163,12 +150,8 @@ PsychicName:
 	done
 
 PsychicDescription:
-	text "Does +10 damage for each Energy"
+	text "It Does +10 damage for each Energy"
 	line "attached on the Defending PKMN."
-	done
-
-GeneticName:
-	text "Genetic"
 	done
 
 EnergyAbsorptionName:
@@ -195,10 +178,6 @@ DummyDollName:
 NeutralizingShieldDescription:
 	text "this PKMN is unaffected by attacks"
 	line "from your opponent's evolved PKMN."
-	done
-
-NewSpeciesName:
-	text "New Species"
 	done
 
 MysteryAttackName:
@@ -234,10 +213,6 @@ DevolutionBeamDescription:
 
 RookideeName:
 	text "Rookidee"
-	done
-
-TinyBirdName:
-	text "Tiny Bird"
 	done
 
 CorvisquireName:
@@ -278,10 +253,6 @@ HurricaneDescription:
 
 ZigzagoonName:
 	text "Zigzagoon"
-	done
-
-RacoonName:
-	text "Racoon"
 	done
 
 LinooneName:
@@ -360,7 +331,7 @@ DoubleEdgeName:
 	done
 
 JigglypuffsDoubleEdgeDescription:
-	text "Does 20 damage to itself."
+	text "Take 20 recoil damage."
 	done
 
 BalloonName:
@@ -410,10 +381,6 @@ CatPunchDescription:
 	text "Do 20 damage to 1 of your"
 	line "opponent's PKMN chosen at random."
 	line "(Don't apply Weakness/Resistance.)" 
-	done
-
-ScratchCatName:
-	text "Scratch Cat"
 	done
 
 PayDayName:
@@ -548,11 +515,6 @@ MorphDescription:
 	line "Random Basic PKMN from your deck."
 	line "(Except DITTO.)"
 	done
-
-TransformName:
-	text "Transform"
-	done
-
 TailWagName:
 	text "Tail Wag"
 	done
@@ -563,10 +525,6 @@ TailWagDescription:
 	line "your opponent's next turn. (Benching"
 	line "or evolving either PKMN ends this"
 	line "effect.)"
-	done
-
-EvolutionName:
-	text "Evolution"
 	done
 
 PorygonName:
@@ -594,10 +552,6 @@ Conversion2Description:
 	line "Colorless."
 	done
 
-VirtualName:
-	text "Virtual"
-	done
-
 KilowattrelName:
 	text "Kilowattrel"
 	done
@@ -614,10 +568,6 @@ ThickSkinnedDescription:
 
 BodySlamName:
 	text "Body Slam"
-	done
-
-SleepingName:
-	text "Sleeping"
 	done
 
 GoomyName:
@@ -1258,8 +1208,8 @@ PsychicFangsName:
 PsychicFangsDescription:
 	text "Don't apply Weakness/Resistance for"
 	line "this attack. If the defending PKMN"
-	line "has a <PSYCHIC> Weakness, this attack does"
-	line "+30 damage."
+	line "has a [<PSYCHIC>] Weakness, this attack"
+	line "does +30 damage."
 	done
 
 DarkRevivalName:
@@ -1291,11 +1241,10 @@ AquaJetName:
 	done			
 
 AquaJetDescription:
-	text "Bounce 1 <WATER> Energy card attached to"
+	text "Bounce 1 [<WATER>] Energy attached to"
 	line "this PKMN to your hand; do 10 damage"
 	line "to each of your opponent's Benched"
-	line "PKMN (Don't apply Weakness or"
-	line "Resistance)."
+	line "PKMN (Don't apply WK or Rs)."
 	done
 
 ShadowBallName:
@@ -1507,9 +1456,9 @@ FlareCommandName:
 	done
 
 FlareCommandDescription:
-	text "Once per turn,you may discard a <FIRE> "
-	line "Energy from your Active PKMN, then,"
-	line "Switch in 1 of your opponent's"
+	text "Once per turn, you may discard a "
+	line "[<FIRE>] Energy from your Active PKMN,"
+	line "then, Switch in 1 of your opponent's"
 	line "Benched PKMN to the Active Spot."
 	done
 
@@ -1518,12 +1467,11 @@ HuntingArrowName:
 	done
 
 HuntingArrowDescription:
-	text "If the Defending PKMN has any <HP_NOK> "
+	text "If the Defending PKMN has any [<HP_NOK>]"
 	line "damage counters on it, this attack"
 	line "does +20 damage. If your opponent"
 	line "has any Benched PKMN, choose 1 of"
-	line "them and this attack also does 20"
-	line "damage to it." 
+	line "them and do 20 damage to it." 
 	done
 
 PunkRockName:
@@ -1576,7 +1524,7 @@ LastRespectsDescription:
 	done
 
 LowKickDescription:
-	text "Does +10 damage for each <COLORLESS> in the"
+	text "Does +10 damage for each [<COLORLESS>] in the"
 	line "Defending PKMN Retreat Cost."
 	done	
 
@@ -1607,7 +1555,7 @@ NinjaTornadoName:
 NinjaTornadoDescription:
 	text "You may switch this PKMN with 1 of"
 	line "your Benched PKMN. [If this PKMN was"
-	line "Switched in this turn, Discard an"
+	line "Switched-in this turn, Discard an"
 	line "Energy from the Defending PKMN.]"
 	done
 
@@ -1627,10 +1575,10 @@ ViseBiteName:
 	done		
 
 ViseBiteDescription:
-	text "Does +10 damage for each <COLORLESS> in the"
-	line "Defending PKMN Retreat Cost. If it"
-	line "has a Retreat cost of 2 or more <COLORLESS>,"
-	line "draw 2 cards."
+	text "Does +10 damage for each [<COLORLESS>] in"
+	line "the Defending PKMN Retreat Cost. If"
+	line "it has a Retreat cost of 2 or more"
+	line "[<COLORLESS>], draw 2 cards."
 	done
 
 ThunderFangName:
@@ -1654,15 +1602,15 @@ ElectricalRendName:
 	done
 
 HexDescription:	
-	text "this does +20 damage if the Defending"
-	line "PKMN is Affected By a Status"
-	line "Condition."
+	text "If the Defending PKMN is Affected By"
+	line "a Status Condition, this attack does"
+	line "+20 damage."
 	done	
 
 ElectricalRendDescription:	
-	text "this does +30 damage if the Defending"
-	line "PKMN is Affected By a Status"
-	line "Condition."
+	text "If the Defending PKMN is Affected By"
+	line "a Status Condition, this attack does"
+	line "+30 damage."
 	done	
 
 SandPitName:

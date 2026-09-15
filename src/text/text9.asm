@@ -1183,7 +1183,7 @@ GrassEnergyName:
 	done
 
 GrassEnergyDescription:
-	text "Provides 1 <GRASS> Energy."
+	text "Provides 1 [<GRASS>] Energy."
 	done
 
 FireEnergyName:
@@ -1191,7 +1191,7 @@ FireEnergyName:
 	done
 
 FireEnergyDescription:
-	text "Provides 1 <FIRE> Energy."
+	text "Provides 1 [<FIRE>] Energy."
 	done
 
 WaterEnergyName:
@@ -1199,7 +1199,7 @@ WaterEnergyName:
 	done
 
 WaterEnergyDescription:
-	text "Provides 1 <WATER> Energy."
+	text "Provides 1 [<WATER>] Energy."
 	done
 
 LightningEnergyName:
@@ -1207,7 +1207,7 @@ LightningEnergyName:
 	done
 
 LightningEnergyDescription:
-	text "Provides 1 <LIGHTNING> Energy."
+	text "Provides 1 [<LIGHTNING>] Energy."
 	done
 
 FightingEnergyName:
@@ -1215,7 +1215,7 @@ FightingEnergyName:
 	done
 
 FightingEnergyDescription:
-	text "Provides 1 <FIGHTING> Energy."
+	text "Provides 1 [<FIGHTING>] Energy."
 	done
 
 PsychicEnergyName:
@@ -1223,7 +1223,7 @@ PsychicEnergyName:
 	done
 
 PsychicEnergyDescription:
-	text "Provides 1 <PSYCHIC> Energy."
+	text "Provides 1 [<PSYCHIC>] Energy."
 	done
 
 DoubleColorlessEnergyName:
@@ -1231,8 +1231,8 @@ DoubleColorlessEnergyName:
 	done
 
 DoubleColorlessEnergyDescription:
-	text "[Special Energy Card]"
-	line "Provides 2 <COLORLESS><COLORLESS> Energy."
+	text "      -[Special Energy Card]-"
+	line "Provides 2 [<COLORLESS><COLORLESS>] Energy."
 	done
 
 ChikoritaName:
@@ -1269,9 +1269,8 @@ SolarPowerName:
 	done
 
 SolarPowerDescription:
-	text "Once per turn, you may use this PKMN"
-	line "Power. Both Active PKMN recover from"
-	line "all Special Conditions."
+	text "Once per turn, Both Active PKMN"
+	line "recover from all Special Conditions."
 	done
 
 MegaDrainName:
@@ -1287,9 +1286,9 @@ EnergyTransName:
 	done
 
 EnergyTransDescription:
-	text "During your turn, You may move 1"
-	line "<GRASS> Energy card attached to 1 of your"
-	line "PKMN to another of your own."
+	text "As often as you like on your turn,"
+	line "you may move a [<GRASS>] Energy from your"
+	line "PKMN to your other PKMN."
 	done
 
 SolarBeamName:
@@ -1337,8 +1336,8 @@ WhirlwindDescription:
 	done
 
 ButterfreesMegaDrainDescription:
-	text "Heal damage from this PKMN equal to"
-	line "half the damage done (rounded up)."
+	text "Heal this PKMN for half the damage"
+	line "done (rounded up)."
 	done
 RowletName:
 	text "Rowlet"
@@ -1513,10 +1512,6 @@ TackleName:
 MagikarpsFlailDescription:
 	text "Does 10 damage for each damage"
 	line "counter on This PKMN."
-	done
-
-FishName:
-	text "Fish"
 	done
 
 TransportName:
