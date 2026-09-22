@@ -1739,6 +1739,7 @@ LoadOverworld:
 	get_event_value EVENT_MASON_LAB_STATE
 	or a
 	ret nz
+	ld a, BANK(Script_BeginGame)
 	ld bc, Script_BeginGame
 	jp SetNextScript
 
