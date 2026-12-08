@@ -102,7 +102,7 @@ UnnamedDeck:
 	card_item ENERGY_REMOVAL,          2
 	card_item ENERGY_RETRIEVAL,        2
 	card_item ENERGY_SEARCH,           2
-	card_item RARE_CANDY,         2
+	card_item WALLY,         2
 	card_item IMPOSTER_PROFESSOR_OAK,  2
 	card_item SCOOP_UP,                1
 	card_item DEVOLUTION_SPRAY,        1
@@ -123,7 +123,7 @@ UnnamedDeck:
 	card_item CELEBI,    4
 	card_item CHIKORITA,        4
 	card_item BAYLEEF,          4
-	card_item RARE_CANDY,  4
+	card_item WALLY,  4
 	deck_list_end
 
 	deck_list_start
@@ -138,11 +138,11 @@ UnnamedDeck:
 	card_item COPYCAT,                 2
 	card_item ITEM_FINDER,             2
 	card_item IMPOSTER_PROFESSOR_OAK,  2
-	card_item RARE_CANDY,         2
+	card_item WALLY,         2
 	card_item SCOOP_UP,                2
 	card_item POTION,                  1
 	card_item SUPER_POTION,            1
-	card_item RARE_CANDY,         4
+	card_item WALLY,         4
 	; this deck list has 66 cards
 	;deck_list_end
 	db 0 ; end
@@ -162,7 +162,7 @@ UnnamedDeck:
 	card_item CORVISQUIRE,       4
 	card_item CORVIKNIGHT,    4
 	card_item CYCLIZAR, 4
-	card_item RARE_CANDY, 4
+	card_item WALLY, 4
 	deck_list_end
 
 	deck_list_start
@@ -185,7 +185,7 @@ UnnamedDeck:
 	card_item SLIGGOO,         3
 	card_item LUGIA,    2
 	card_item PROFESSOR_OAK,     1
-	card_item RARE_CANDY,   2
+	card_item WALLY,   2
 	card_item BILL,              2
 	deck_list_end
 
@@ -201,7 +201,7 @@ UnnamedDeck:
 	card_item MISDREAVUS,       4
 	card_item DUSCLOPS,      4
 	card_item DUSKNOIR,            4
-	card_item RARE_CANDY,   4
+	card_item WALLY,   4
 	deck_list_end
 
 	deck_list_start
@@ -213,7 +213,7 @@ UnnamedDeck:
 	card_item DUSCLOPS,     4
 	card_item ZIGZAGOON,          4
 	card_item LINOONE,         4
-	card_item RARE_CANDY,  4
+	card_item WALLY,  4
 	card_item SCOOP_UP,         2
 	card_item POTION,           1
 	card_item SUPER_POTION,     1
@@ -230,7 +230,7 @@ UnnamedDeck:
 	card_item DUSCLOPS,     4
 	card_item DUSKNOIR,           4
 	card_item MEW,         4
-	card_item RARE_CANDY,  4
+	card_item WALLY,  4
 	deck_list_end
 
 	deck_list_start
@@ -255,7 +255,7 @@ UnnamedDeck:
 	card_item HONCHKROW,            4
 	card_item ZIGZAGOON,          4
 	card_item PORYGON,          4
-	card_item RARE_CANDY,  4
+	card_item WALLY,  4
 	card_item SCOOP_UP,         2
 	card_item POTION,           1
 	card_item SUPER_POTION,     1
@@ -269,7 +269,7 @@ UnnamedDeck:
 	card_item MISDREAVUS,      4
 	card_item DUSCLOPS,     4
 	card_item ZIGZAGOON,          4
-	card_item RARE_CANDY,  4
+	card_item WALLY,  4
 	card_item DEFENDER,         2
 	card_item BOSS_ORDERS,     2
 	card_item SCOOP_UP,         2
@@ -323,7 +323,7 @@ UnnamedDeck2:
 	card_item TEPIG,               4
 	card_item PIGNITE,               3
 	card_item EMBOAR,                2
-	card_item RARE_CANDY,          2
+	card_item WALLY,          2
 	card_item STANTLER,                  2
 	card_item ENERGY_RETRIEVAL,         2
 	card_item PROFESSOR_OAK,            2
@@ -343,7 +343,7 @@ UnnamedDeck2:
 	card_item TEPIG,               4
 	card_item PIGNITE,               3
 	card_item EMBOAR,                2
-	card_item RARE_CANDY,          3
+	card_item WALLY,          3
 	card_item POKEMON_COMMUNICATION,           3
 	card_item ENERGY_RETRIEVAL,         2
 	card_item PROFESSOR_OAK,            2
@@ -366,7 +366,7 @@ UnnamedDeck2:
 	card_item CORVISQUIRE,       4
 	card_item CORVIKNIGHT,    4
 	card_item CYCLIZAR, 4
-	card_item RARE_CANDY, 4
+	card_item WALLY, 4
 	deck_list_end
 
 	deck_list_start
@@ -395,7 +395,7 @@ UnnamedDeck2:
 	card_item CELEBI,    4
 	card_item CHIKORITA,        4
 	card_item BAYLEEF,          4
-	card_item RARE_CANDY,  4
+	card_item WALLY,  4
 	deck_list_end
 
 	deck_list_start
@@ -408,14 +408,14 @@ UnnamedDeck2:
 	card_item HOUNDOUR,           4
 	card_item SUICUNE,    4
 	card_item DREDNAW,    4
-	card_item RARE_CANDY,  4
+	card_item WALLY,  4
 	deck_list_end
 
 	deck_list_start
 	card_item GRASS_ENERGY,      20
 	card_item WURMPLE,           4
 	card_item MYSTERIOUS_FOSSIL,  4
-	card_item RARE_CANDY,    4
+	card_item WALLY,    4
 	card_item BUIZEL,            4
 	card_item STUFFUL,    4
 	card_item ROWLET,             4
@@ -448,7 +448,7 @@ UnnamedDeck2:
 	card_item MYSTERIOUS_FOSSIL,  4
 	card_item SKRELP,          4
 	card_item TYRANTRUM,         4
-	card_item RARE_CANDY,    4
+	card_item WALLY,    4
 	deck_list_end
 
 	deck_list_start
@@ -500,8 +500,8 @@ UnnamedDeck2:
 	card_item MAGNEZONE,  4
 	card_item WATER_ENERGY,  24
 	card_item BASCULEGION,        4
-	card_item OMASTAR,        4
-	card_item OMANYTE,        4
+	card_item GARCHOMP,        4
+	card_item GABITE,        4
 	card_item FROGADIER,      4
 	card_item GRENINJA,      4
 	card_item WEAVILE,       4
@@ -559,7 +559,7 @@ PracticePlayerDeck:
 	card_item HONCHKROW,          1
 	card_item WATER_ENERGY,   1
 	card_item PSYCHIC_ENERGY, 1
-	card_item SEEL,           1
+	card_item SNOM,           1
 	card_item PSYCHIC_ENERGY, 1
 	card_item ZWEILOUS,        1
 	card_item POTION,         1
@@ -568,8 +568,8 @@ PracticePlayerDeck:
 	card_item PSYCHIC_ENERGY, 1
 	card_item ZIGZAGOON,        1
 	card_item DUNSPARCE,       1
-	card_item SEEL,           1
-	card_item DEWGONG,        1
+	card_item SNOM,           1
+	card_item FROSMOTH,        1
 	card_item DUNSPARCE,       1
 	card_item DEWPIDER,         1
 	card_item CHEWTLE,         1
@@ -692,9 +692,9 @@ FroakieAndFriendsDeck:
 	card_item FROAKIE,        3
 	card_item FROGADIER,          2
 	card_item GRENINJA,    1
-	card_item SEEL,         2
+	card_item SNOM,         2
 	card_item CHEWTLE,         2
-	card_item SEEL,         2
+	card_item SNOM,         2
 	card_item BUIZEL,     1
 	card_item HORSEA,     2
 	card_item ZIGZAGOON,             2
@@ -808,8 +808,8 @@ WaterAndFightingDeck:
 	card_item TYMPOLE,                  2
 	card_item PALPITOAD,                1
 	card_item SEISMITOAD,                1
-	card_item SEEL,                     2
-	card_item DEWGONG,                  1
+	card_item SNOM,                     2
+	card_item FROSMOTH,                  1
 	card_item BASCULIN,                  2
 	card_item BASCULEGION,                  1
 	card_item DEWPIDER,                   2
@@ -899,8 +899,8 @@ LegendaryRaikouDeck:
 LegendarySuicuneDeck:
 	deck_list_start
 	card_item WATER_ENERGY,     18
-	card_item SEEL,            4
-	card_item DEWGONG,     3
+	card_item SNOM,            4
+	card_item FROSMOTH,     3
 	card_item SUICUNE,     3
 	card_item EEVEE,             4
 	card_item GLACEON, 2
@@ -931,7 +931,7 @@ LegendaryLugiaDeck:
 	card_item LUGIA,           4
 	card_item PROFESSOR_OAK,            4
 	card_item BILL,            4
-	card_item RARE_CANDY,          3
+	card_item WALLY,          3
 	card_item ENERGY_SEARCH,            3
 	card_item POKE_BALL, 3
 	card_item ENERGY_REMOVAL,           4
@@ -950,7 +950,7 @@ FirstStrikeDeck:
 	card_item KOMMO_O,             3
 	card_item BILL,             4
     card_item PROFESSOR_OAK,           3
-    card_item RARE_CANDY,    3
+    card_item WALLY,    3
     card_item ENERGY_REMOVAL,    2
     card_item SWITCH,            2
     card_item PLUSPOWER,        3
@@ -981,7 +981,7 @@ RockCrusherDeck:
 	card_item FULL_HEAL, 1
 	card_item DEFENDER,                 2
 	card_item BOSS_ORDERS,                  2
-	card_item RARE_CANDY, 3
+	card_item WALLY, 3
 	deck_list_end
 	tx RockCrusherDeckName
 
@@ -996,7 +996,7 @@ GoGoRainDanceDeck:
 	card_item KINGDRA,                 3
 	card_item WINGULL,                2
 	card_item PROFESSOR_OAK,          3
-	card_item RARE_CANDY,         3
+	card_item WALLY,         3
 	card_item ENERGY_SEARCH,            3
 	card_item ENERGY_RETRIEVAL,        2
 	card_item ENERGY_REMOVAL,          3
@@ -1018,7 +1018,7 @@ ZappingSelfdestructDeck:
 	card_item ELECTIVIRE, 2
 	card_item PROFESSOR_OAK,            4
 	card_item BILL,                     4
-	card_item RARE_CANDY,                     3
+	card_item WALLY,                     3
 	card_item ENERGY_RETRIEVAL,                   1
 	card_item ENERGY_SEARCH,                     3
 	card_item POKEMON_COMMUNICATION, 2
@@ -1038,7 +1038,7 @@ FlowerPowerDeck:
 	card_item TANGROWTH,         4
 	card_item PROFESSOR_OAK,     3
 	card_item BILL,              4
-	card_item RARE_CANDY,   3
+	card_item WALLY,   3
 	card_item ENERGY_RETRIEVAL,  1
 	card_item ENERGY_SEARCH,     4
 	card_item ENERGY_REMOVAL,    3
@@ -1086,7 +1086,7 @@ WondersofScienceDeck:
 	card_item POTION,     1
 	card_item FULL_HEAL,     1
 	card_item ENERGY_REMOVAL,    3
-	card_item RARE_CANDY,         4
+	card_item WALLY,         4
 	card_item PLUSPOWER,         1
 	card_item BOSS_ORDERS,         1
 	card_item COPYCAT,         1
@@ -1107,7 +1107,7 @@ FireChargeDeck:
 	card_item BILL,              4
 	card_item ENERGY_RETRIEVAL,  1
 	card_item SUPER_ENERGY_RETRIEVAL, 1
-	card_item RARE_CANDY, 3
+	card_item WALLY, 3
 	card_item ENERGY_SEARCH,     3
 	card_item ENERGY_REMOVAL,    3
 	card_item PLUSPOWER,         2
@@ -1297,7 +1297,7 @@ ExcavationDeck:
 	card_item FLYGON,			   3
 	card_item PROFESSOR_OAK,       3
 	card_item BILL,                4
-	card_item RARE_CANDY,     3
+	card_item WALLY,     3
 	card_item DEFENDER,   2
 	card_item POTION, 2
 	card_item FULL_HEAL, 1
@@ -1396,8 +1396,8 @@ LonelyFriendsDeck:
 SoundoftheWavesDeck:
 	deck_list_start
 	card_item WATER_ENERGY,   16
-	card_item SEEL,            4
-	card_item DEWGONG,         3
+	card_item SNOM,            4
+	card_item FROSMOTH,         3
 	card_item WINGULL,        3
 	card_item PELIPPER,        2
 	card_item HORSEA,            4
@@ -1487,7 +1487,7 @@ EtceteraDeck:
 	card_item DECIDUEYE, 4
 	card_item SHELMET, 4
 	card_item BILL,             3
-	card_item RARE_CANDY, 3
+	card_item WALLY, 3
 	card_item ENERGY_RETRIEVAL, 2
 	card_item ENERGY_SEARCH,    4
 	card_item POKE_BALL,        4
@@ -1512,7 +1512,7 @@ FlowerGardenDeck:
 	card_item BILL, 3
 	card_item PROFESSOR_OAK, 3
 	card_item POKEMON_COMMUNICATION,    3
-	card_item RARE_CANDY,          3
+	card_item WALLY,          3
 	card_item ENERGY_SEARCH,            3
 	card_item SWITCH,                   2
 	card_item POTION,                   2
@@ -1556,7 +1556,7 @@ GhostDeck:
 	card_item BELDUM, 4
 	card_item PROFESSOR_OAK,            3
 	card_item BILL,                     3
-	card_item RARE_CANDY,          2
+	card_item WALLY,          2
 	card_item BOSS_ORDERS,             1
 	card_item POTION,                   2
 	card_item POKEMON_FLUTE, 3
@@ -1956,7 +1956,7 @@ FroakieAndFriendsDeckLC:
     card_item FROAKIE,        4
     card_item DEWPIDER,         3
     card_item CHEWTLE,         2
-    card_item SEEL,         2
+    card_item SNOM,         2
     card_item BUIZEL,     2
     card_item HORSEA,     2
     card_item ZIGZAGOON,             2

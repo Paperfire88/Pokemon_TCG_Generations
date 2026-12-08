@@ -21,8 +21,8 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_04, BILL,                   AIDecide_Bill,                           AIPlay_Bill
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, ENERGY_REMOVAL,         AIDecide_EnergyRemoval,                  AIPlay_EnergyRemoval
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, QUICK_BALL,   AIDecide_SuperEnergyRemoval,             AIPlay_SuperEnergyRemoval
-	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_03, RARE_CANDY,        AIDecide_RareCandy,                 AIPlay_RareCandy	
-	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_07, RARE_CANDY,        AIDecide_RareCandy,                 AIPlay_RareCandy
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_03, WALLY,        AIDecide_Wally,                 AIPlay_Wally	
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_07, WALLY,        AIDecide_Wally,                 AIPlay_Wally
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_15, PROFESSOR_OAK,          AIDecide_ProfessorOak,                   AIPlay_ProfessorOak
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_10, ENERGY_RETRIEVAL,       AIDecide_EnergyRetrieval,                AIPlay_EnergyRetrieval
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_11, SUPER_ENERGY_RETRIEVAL, AIDecide_SuperEnergyRetrieval,           AIPlay_SuperEnergyRetrieval
@@ -45,7 +45,7 @@ AITrainerCardLogic:
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_05, MYSTERIOUS_FOSSIL,      AIDecide_ClefairyDollOrMysteriousFossil, AIPlay_ClefairyDollOrMysteriousFossil
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, POKE_BALL,              AIDecide_Pokeball,                       AIPlay_Pokeball
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, HEAVY_BALL,              AIDecide_Heavyball,                       AIPlay_EnergyRetrieval
-	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, COMPUTER_SEARCH,        AIDecide_ComputerSearch,                 AIPlay_ComputerSearch
+	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_02, RED,        AIDecide_Red,                 AIPlay_Red
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_03, POKEMON_COMMUNICATION,         AIDecide_PokemonTrader,                  AIPlay_PokemonTrader
 	ai_trainer_card_logic AI_TRAINER_CARD_PHASE_08, POKEMON_COMMUNICATION,         AIDecide_PokemonTrader,                  AIPlay_PokemonTrader
 	db $ff

@@ -10,6 +10,9 @@
 	const DOUBLE_COLORLESS_ENERGY     ; $07
 	const RECYCLE_ENERGY
 	const MEMORY_ENERGY
+	const POTION_ENERGY
+	const FULLHEAL_ENERGY
+	const RAINBOW_ENERGY
 	const CHIKORITA                   ; $08
 	const BAYLEEF                     ; $09
 	const MEGANIUM               ; $0b
@@ -22,8 +25,6 @@
 	const DECIDUEYE                    ; $11
 	const SHELMET                    ; $14
 	const ACCELGOR                    ; $15
-	const KARRABLAST                    ; $17
-	const ESCAVALIER                    ; $18
 	const ILLUMISE                   ; $16
 	const VOLBEAT                    ; $19
 	const APPLIN                      ; $1c
@@ -40,8 +41,6 @@
 	const TREVENANT                         ; $27
 	const SNOVER                   ; $28
 	const ABOMASNOW                   ; $29
-	const FERROSEED                     ; $2a
-	const FERROTHORN                     ; $2b
 	const TANGELA                 ; $2c
 	const TANGROWTH                ; $2d
 	const SCYTHER                     ; $2e
@@ -51,6 +50,12 @@
 	const BUDEW
 	const ROSELIA
 	const ROSERADE
+	const SPRIGATITO
+	const FLORAGATO
+	const MEOWSCARADA
+	const SEWADDLE
+	const SWADLOON
+	const LEAVANNY
 	const LEAFEON                     ; $2e
 	const SHAYMIN
 	const TEPIG                  ; $30
@@ -75,6 +80,11 @@
 	const MAGBY
 	const MAGMAR                 ; $3b
 	const MAGMORTAR                 ; $3c
+	const CHIMCHAR
+	const MONFERNO
+	const INFERNAPE
+	const GROWLITHE
+	const ARCANINE
 	const FLAREON                ; $3e
 	const TORTUNATOR                ; $3f
 	const FUECOCO                ; $3e
@@ -87,7 +97,10 @@
 	const BAGON                ; $3e
 	const SHELGON                ; $3f
 	const SALAMENCE                ; $40
-	const DRUDDIGON
+	const CHARCADET
+	const Armarouge
+	const SLUGMA
+	const MACARGO
 	const CHARMANDER
 	const CHARMELEON
 	const CHARIZARD
@@ -100,11 +113,14 @@
 	const BRUXISH                ; $91
 	const BUIZEL                     ; $44
 	const FLOATZEL                     ; $45
-	const SEEL                        ; $4b
-	const DEWGONG                     ; $4c
+	const SNOM                        ; $4b
+	const FROSMOTH                     ; $4c
 	const SNORUNT
 	const GLALIE
 	const FROSLASS
+	const PIPLUP
+	const PRINPLUP
+	const EMPOLEON
 	const TYMPOLE                     ; $46
 	const PALPITOAD                   ; $47
 	const SEISMITOAD                   ; $48
@@ -134,8 +150,6 @@
 	const SWINUB
 	const PILOSWINE
 	const MAMOSWINE
-	const OMANYTE                     ; $5c
-	const OMASTAR                     ; $5d
 	const REGICE
 	const SUICUNE               ; $
 	const KYOGRE
@@ -158,6 +172,9 @@
 	const ELEKID
 	const ELECTABUZZ             ; $71
 	const ELECTIVIRE             ; $71
+	const PAWMI
+	const PAWMO
+	const PAWMOT
 	const PINCURCHIN            ; $63
 	const GRUBBIN                ; $2d
 	const CHARJABUG              ; $6a
@@ -184,8 +201,6 @@
 	const KROOKODILE                     ; $7f
 	const CLOBBOPUS
 	const GRAPPLOCT
-	const MEOWTH                   ; $77
-	const PERRSERKER                   ; $78
 	const SILICOBRA                     ; $79
 	const SANDACONDA                     ; $7a
 	const MANKEY
@@ -209,14 +224,15 @@
 	const HITMONLEE                   ; $87
 	const HITMONCHAN                  ; $88
 	const HITMONTOP
-	const CUFANT                     ; $89
-	const COPPERAJAH                      ; $8a
+	const GLIGAR
+	const GLISCOR
+	const GIBLE
+	const GABITE                     ; $5c
+	const GARCHOMP                     ; $5d
 	const JANGMO_O
 	const HAKAMO_O
 	const KOMMO_O
 	const HAWLUCHA                        ; $83
-	const KABUTO                      ; $8b
-	const KABUTOPS                    ; $8c
 	const TYRUNT
 	const TYRANTRUM                  ; $8d
 	const SCIZOR                      ; $2f
@@ -227,8 +243,6 @@
 	const RALTS
 	const KIRLIA
 	const GARDEVOIR
-	const INKAY               ; $92
-	const MALAMAR                     ; $93
 	const DUSKULL                  ; $94
 	const DUSCLOPS                ; $96
 	const DUSKNOIR                      ; $98
@@ -254,12 +268,12 @@
 	const RIBOMBEE
 	const NATU
 	const XATU
+	const FLABEBE
+	const FLOETTE
+	const FLORGES
 	const GOTHITA
 	const GOTHORITA
 	const GOTHITELLE
-	const BELDUM
-	const METANG
-	const METAGROSS
 	const PUMPKABOO
 	const GOURGEIST
 	const GOLETT
@@ -276,6 +290,8 @@
 	const DEINO                        ; $8e
 	const ZWEILOUS                     ; $8f
 	const HYDREIGON                    ; $90
+	const POOCHYENA
+	const MIGHTYENA
 	const MURKROW                     ; $99
 	const HONCHKROW                       ; $9a
 	const SKRELP                   ; $49
@@ -292,6 +308,9 @@
 	const VENIPEDE
 	const WHIRLIPEDE
 	const SCOLIPEDE
+	const INKAY               ; $92
+	const MALAMAR                     ; $93
+	const SABLEYE
 	const CROAGUNK                      ; $7b
 	const TOXICROAK                    ; $7c
 	; const CORPHISH
@@ -306,8 +325,6 @@
 	const SEEDOT
 	const NUZLEAF
 	const SHIFTRY
-	const PAWNIARD
-	const BISHARP
 	const GASTLY
 	const HAUNTER
 	const GENGAR
@@ -321,8 +338,15 @@
 	const ARON
 	const LAIRON
 	const AGGRON
+	const PINECO
+	const FORRETRESS
+	const KARRABLAST                    ; $17
+	const ESCAVALIER                    ; $18
+	const FERROSEED                     ; $2a
+	const FERROTHORN                     ; $2b
 	const BRONZOR
 	const BRONZONG
+	const DURANT
 	const ONIX
 	const STEELIX
 	const GIMMIGHOUL
@@ -332,12 +356,23 @@
 	const KLINK
 	const KLANG
 	const KLINKLANG
+	const MEOWTH                   ; $77
+	const PERRSERKER                   ; $78
+	const CUFANT                     ; $89
+	const COPPERAJAH                      ; $8a
+	const SHIELDON                      ; $8b
+	const BASTIODON                    ; $8c
+	const PAWNIARD
+	const BISHARP
 	const SKARMORY
 	const HONEDGE
 	const DOUBLADE
 	const AEGISLASH
 	const MELTAN
 	const MELMETAL
+	const BELDUM
+	const METANG
+	const METAGROSS
 	const JIRACHI
 	const REGISTEEL
 	const ROOKIDEE                      ; $a3
@@ -348,6 +383,7 @@
 	const TAILOW                     ; $a9
 	const SWELLOW                      ; $aa
 	const CYCLIZAR             ; $ae
+	const ZANGOOSE
 	const TOGEPI                    ; $ab
 	const TOGETIC                    ; $ac
 	const TOGEKISS             ; $ad
@@ -369,6 +405,8 @@
 	const DRAMPA                   ; $b7
 	const MUNCHLAX
 	const SNORLAX
+	const NOIBAT
+	const NOIVERN
 	const GOOMY                     ; $bf
 	const SLIGGOO                   ; $c0
 	const GOODRA              ; $c2
@@ -386,6 +424,7 @@
 	const MR_FUJI                     ; $c6
 	const MARNIE                        ; $c7
 	const IMAKUNI_CARD                ; $c8
+	const ROXIE
 	const POKEMON_CENTER              ; $d3
 	const COPYCAT                     ; $e3
 	const ROSEANNES_RESEARCH
@@ -397,6 +436,7 @@
 	const MOON_STONE
 	const POKEMON_COMMUNICATION              ; $c9
 	const ACRO_BIKE
+	const ENERGY_SWITCH
 	const ENERGY_RETRIEVAL            ; $cd
 	const SUPER_ENERGY_RETRIEVAL      ; $ce
 	const ENERGY_REMOVAL              ; $d0
@@ -412,15 +452,17 @@
 	const FULL_HEAL                   ; $df
 	const DEVOLUTION_SPRAY            ; $dc
 	const REVIVE                      ; $e0
-	const RARE_CANDY             ; $ca
+	const WALLY             ; $ca
 	const PLUSPOWER                   ; $d8
 	const DEFENDER                    ; $d9
+	const EXPSHARE
 	const RECYCLE                     ; $e4
 	const POKEMON_FLUTE               ; $e2
 	const SUPER_ROD
 	const SCOOP_UP                    ; $d5
 	const SWITCH                      ; $d2
+	const SWITCHING_CUPS
 	const POKEDEX                     ; $d7
 	const ITEM_FINDER                 ; $da
-	const COMPUTER_SEARCH             ; $d6
+	const RED             ; $d6
 DEF NUM_CARDS EQU const_value - 1

@@ -237,6 +237,10 @@ SECTION "Custom Gfx12", ROMX
 INCLUDE "custom/gfx12.asm"
 SECTION "Custom Gfx13", ROMX
 INCLUDE "custom/gfx13.asm"
+SECTION "Custom Gfx14", ROMX
+INCLUDE "custom/gfx14.asm"
+SECTION "Custom Gfx15", ROMX
+INCLUDE "custom/gfx15.asm"
 SECTION "Gfx", ROMX
 INCLUDE "engine/gfx/gfx_table_pointers.asm"
 INCLUDE "engine/gfx/tilemaps.asm"

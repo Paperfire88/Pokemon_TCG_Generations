@@ -365,8 +365,8 @@ GrassClubLobbyObjects:
 
 	db NORTH, 24, 2
 	dab PrintInteractableObjectText
-	tx GrassPokemonRareCandyBookText
-	tx GrassPokemonRareCandyBookName
+	tx GrassPokemonWallyBookText
+	tx GrassPokemonWallyBookName
 
 	db NORTH, 2, 8
 	dab PCMenu

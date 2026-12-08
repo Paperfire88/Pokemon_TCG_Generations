@@ -492,7 +492,7 @@ AIDecideSpecialEvolutions:
 
 ; if there's no Muk, raise score
 .check_muk
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	jr c, .lower_score
 	ld a, 10
@@ -580,7 +580,7 @@ AIDecidePlayLegendaryBirds:
 
 .check_muk_and_snorlax
 	; checks for Muk in both Play Areas
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	jr c, .subtract
 
@@ -601,7 +601,7 @@ AIDecidePlayLegendaryBirds:
 
 .zapdos
 	; checks for Muk in both Play Areas
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	jr c, .subtract
 	ret

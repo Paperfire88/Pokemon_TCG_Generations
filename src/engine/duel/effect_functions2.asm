@@ -1444,9 +1444,7 @@ CreateStage2PokemonCardListFromDiscardPile:
 .set_carry
 	jp SetCarryEF
 EvolutionaryLighEffect:
-	ldh a, [hTemp_ffa0]
-	call RemoveCardFromHand
-	call ReturnCardToDeck
+	call ReturCardFromHandToDeck2
 	; falltrough
 FindEvolution:
 	farcall CreateDeckCardList
@@ -2050,6 +2048,8 @@ CreateNoTrainerCardListFromDiscardPile:
 	cp TYPE_TRAINER
 	jr z, .next_card
 	cp TYPE_SUPPORTER
+	jr z, .next_card
+	cp TYPE_TOOL
 	jr z, .next_card
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
 	jr z, .next_card
@@ -2818,6 +2818,7 @@ ApplyExtraWaterEnergyDamageBonus2:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ld e, a
 	call GetPlayAreaCardAttachedEnergies
+	call HandleEnergyBurn
 	pop bc
 
 	ld hl, wAttachedEnergies + WATER
@@ -4022,7 +4023,291 @@ FindBudew:
     ret
 .found
     ; card ID was found in the Arena
-    retscf	
+    retscf
+
+GeneticMemoryAttack_UseAttackEffect: ; 2ec82 (b:6c82)
+	call GeneticMemoryAttack_PlayerSelectEffect
+	ld a, 3 ; energy cost of this attack
+	ret c
+	call HandlePlayerGeneticMemoryAttackEffect
+	ret
+.ai
+	;call GeneticMemoryAttack_AIEffect
+	or a
+	ret
+; returns carry of Player cancelled selection.
+; otherwise, output in hTemp_ffa0 which Play Area
+; was selected ($0 = own Play Area, $1 = opp. Play Area)
+; and in hTempPlayAreaLocation_ffa1 selected card.
+GeneticMemoryAttack_PlayerSelectEffect: ; 2dc64 (b:5c64)
+
+.start
+	bank1call DrawDuelMainScene
+	ldtx hl, PleaseSelectThePlayAreaText
+	call TwoItemHorizontalMenu
+	ldh a, [hKeysHeld]
+	and B_BUTTON
+	jr nz, .set_carry
+
+; a Play Area was selected
+	ldh a, [hCurMenuItem]
+	or a
+	jr nz, .opp_chosen
+
+; player chosen
+	xor a
+	ld [wGeneticMemoryDuelistSide], a
+	farcall HandleCardSelection
+	jr c, .start
+
+	xor a
+.store_selection
+	ld hl, hTemp_ffa0
+	ld [hli], a ; store which Duelist Play Area selected
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld [hl], a ; store which card selected
+	or a
+	ret
+
+.opp_chosen
+	ld a, 1
+	ld [wGeneticMemoryDuelistSide], a
+	call SwapTurn
+	farcall HandleCardSelection
+	call SwapTurn
+	jr c, .start
+	ld a, $01
+	jr .store_selection
+
+.set_carry
+	scf
+	ret
+; handles Metronome selection, and validates
+; whether it can use the selected attack.
+; if unsuccessful, returns carry.
+; input:
+;	a = amount of colorless energy needed for Metronome
+HandlePlayerGeneticMemoryAttackEffect: ; 2ed18 (b:6d18)
+	ld [wMetronomeEnergyCost], a
+	ldtx hl, ProfessorBirchDescription
+	call DrawWideTextBox_WaitForInput
+
+	call HandleGeneticMemoryAttackSelection
+	ret c ; return if operation cancelled
+
+; store this attack as selected attack to use
+	ld hl, wMetronomeSelectedAttack
+	ld [hl], d
+	inc hl
+	ld [hl], e
+
+; compare selected attack's name with
+; the attack that is loaded, which is Metronome.
+; if equal, then cannot select it.
+; (i.e. cannot use Metronome with Metronome.)
+	ld hl, wLoadedAttackName
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
+
+	ld a, [wGeneticMemoryDuelistSide]
+	or a
+	jr z, .playerside
+	or a
+	call SwapTurn
+	call CopyAttackDataAndDamage_FromDeckIndex
+	call SwapTurn
+	jr .cont
+
+.playerside
+	call CopyAttackDataAndDamage_FromDeckIndex
+
+.cont
+	pop de
+	ld hl, wLoadedAttackName
+	ld a, e
+	cp [hl]
+	jr nz, .try_use
+	inc hl
+	ld a, d
+	cp [hl]
+	jr nz, .try_use
+	; cannot select Metronome
+	ldtx hl, UnableToSelectText
+.failed
+	call DrawWideTextBox_WaitForInput
+.set_carry
+	scf
+	ret
+
+.try_use
+; run the attack checks to determine
+; whether it can be used.
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
+	call TryExecuteEffectCommandFunction
+	jr c, .failed
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
+	call TryExecuteEffectCommandFunction
+	jr c, .set_carry
+	; successful
+
+	ldh a, [hTempCardIndex_ff9f]
+	ld [wPlayerAttackingCardIndex], a
+	ld a, [wSelectedAttack]
+	ld [wPlayerAttackingAttackIndex], a
+	ld a, [wTempCardID_ccc2]
+	ld [wPlayerAttackingCardID], a
+	or a
+	ret
+; handles the Player selection of attack
+; to use, i.e. Amnesia or Metronome on.
+; returns carry if none selected.
+; outputs:
+;	d = card index of defending card
+;	e = attack index selected
+HandleGeneticMemoryAttackSelection: ; 2c391 (b:4391)
+	bank1call DrawDuelMainScene
+	ld a, [wGeneticMemoryDuelistSide]
+	or a
+	jr z, .playerside
+	cp $ff
+	ret z
+
+.opponentsside
+	call SwapTurn
+	xor a
+	ldh [hCurSelectionItem], a
+
+.start
+	bank1call PrintAndLoadAttacksToDuelTempListFromSelectedPokemon
+	push af
+	ldh a, [hCurSelectionItem]
+	ld hl, .menu_parameters
+	call InitializeMenuParameters
+	pop af
+
+	ld [wNumMenuItems], a
+	call EnableLCD
+.loop_input
+	call DoFrame
+	ldh a, [hKeysPressed]
+	bit B_BUTTON_F, a
+	jr nz, .set_carry
+	and START
+	jr nz, .open_atk_page
+	call HandleMenuInput
+	jr nc, .loop_input
+	cp -1
+	jr z, .loop_input
+
+; an attack was selected
+	ldh a, [hCurMenuItem]
+	add a
+	ld e, a
+	ld d, $00
+	ld hl, wDuelTempList
+	add hl, de
+	ld d, [hl]
+	inc hl
+	ld e, [hl]
+	call SwapTurn
+	or a
+	ret
+
+.set_carry
+	call SwapTurn
+	scf
+	ret
+
+.open_atk_page
+	ldh a, [hCurMenuItem]
+	ldh [hCurSelectionItem], a
+;	ld a, DUELVARS_ARENA_CARD
+
+	ld a, [hTempPlayAreaLocation_ffa1]
+
+	call GetTurnDuelistVariable
+	call LoadCardDataToBuffer1_FromDeckIndex
+	bank1call OpenAttackPage
+	call SwapTurn
+	bank1call DrawDuelMainScene
+	call SwapTurn
+	jr .start
+
+.menu_parameters
+	db 1, 13 ; cursor x, cursor y
+	db 2 ; y displacement between items
+	db 2 ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
+
+.playerside
+	xor a
+	ldh [hCurSelectionItem], a
+
+.start_player
+	bank1call PrintAndLoadAttacksToDuelTempListFromSelectedPokemon
+	push af
+	ldh a, [hCurSelectionItem]
+	ld hl, .menu_parameters_player
+	call InitializeMenuParameters
+	pop af
+
+	ld [wNumMenuItems], a
+	call EnableLCD
+.loop_input_player
+	call DoFrame
+	ldh a, [hKeysPressed]
+	bit B_BUTTON_F, a
+	jr nz, .set_carry_player
+	and START
+	jr nz, .open_atk_page_player
+	call HandleMenuInput
+	jr nc, .loop_input_player
+	cp -1
+	jr z, .loop_input_player
+
+; an attack was selected
+	ldh a, [hCurMenuItem]
+	add a
+	ld e, a
+	ld d, $00
+	ld hl, wDuelTempList
+	add hl, de
+	ld d, [hl]
+	inc hl
+	ld e, [hl]
+	or a
+	ret
+
+.set_carry_player
+	scf
+	ret
+
+.open_atk_page_player
+	ldh a, [hCurMenuItem]
+	ldh [hCurSelectionItem], a
+	ld a, [hTempPlayAreaLocation_ffa1]
+	call GetTurnDuelistVariable
+	call LoadCardDataToBuffer1_FromDeckIndex
+	bank1call OpenAttackPage
+	bank1call DrawDuelMainScene
+	jr .start_player
+
+.menu_parameters_player
+	db 1, 13 ; cursor x, cursor y
+	db 2 ; y displacement between items
+	db 2 ; number of items
+	db SYM_CURSOR_R ; cursor tile number
+	db SYM_SPACE ; tile behind cursor
+	dw NULL ; function pointer if non-0
+
+GeneticMemoryAttack_AIEffect:
+	farcall GeneticMemoryAttack_AIEffectCont
+	ret
+
 ; handles the Player selection of attack
 ; to use, i.e. Amnesia or Metronome on.
 ; returns carry if none selected.
@@ -4141,7 +4426,7 @@ SelectUpto3AtachedEn_PlayerSelectEffect:
 	ret	
 SelectUpto3AtachedEn_AISelectEffect:
 	xor a ; PLAY_AREA_ARENA
-	call CreateArenaOrBenchEnergyCardList
+	farcall CreateArenaOrBenchEnergyCardList
 	ld hl, wDuelTempList
 	ld a, [hli]
 	ldh [hTempList], a
@@ -4156,6 +4441,7 @@ DeckCheck2:
 AbilityAndDeckCheck:
 	call DeckCheck2
 	ret c
+CheckPokemonPowerCanBeUsed2:
 	farcall CheckPokemonPowerCanBeUsed
 	ret
 EnergyDrawEffect:
@@ -4223,6 +4509,8 @@ PokemonCollectorResearchEffect:
 	cp TYPE_TRAINER
 	jr z, .play_sfx
 	cp TYPE_SUPPORTER
+	jr z, .play_sfx
+	cp TYPE_TOOL
 	jr z, .play_sfx
 	cp TYPE_ENERGY
 	jr z, .play_sfx
@@ -4292,6 +4580,8 @@ Research_PlayerSelection:
 	cp TYPE_SUPPORTER
 	jr z, .play_sfx
 	cp TYPE_ENERGY_DOUBLE_COLORLESS
+	jr z, .play_sfx
+	cp TYPE_TOOL
 	jr z, .play_sfx
 	ld a, [wLoadedCard2Stage]
 	cp STAGE1
@@ -4439,13 +4729,9 @@ FossilResearch_PlayerSelection:
 	call GetCardIDFromDeckIndex
 	cp16 MYSTERIOUS_FOSSIL
 	jr z, .store_selected_card
-	cp16 KABUTO
+	cp16 SHIELDON
 	jr z, .store_selected_card
-	cp16 KABUTOPS
-	jr z, .store_selected_card
-	cp16 OMANYTE
-	jr z, .store_selected_card
-	cp16 OMASTAR
+	cp16 BASTIODON
 	jr z, .store_selected_card
 	cp16 TYRUNT
 	jr z, .store_selected_card
@@ -4675,6 +4961,7 @@ ImpersonateEffect:
 	ldh a, [hTemp_ffa0]
 	call PlayTrainerCardb
 	ret
+
 AllYouCanGrabEffect:
 	ld a, DECK_SIZE
 	ld hl, wPlayerNumberOfCardsNotInDeck
@@ -4731,3 +5018,473 @@ Put1DamageCounterOnTarget2:
 	pop de
 	pop hl
 	ret
+HandleActivePokemonAndBasicEnergySelectionScreen:
+	farcall CreateEnergyCardListFromActive
+	ld a, b
+	or a
+	jr z, .no_energy
+	bank1call DisplayCardList
+	jr c, .no_energy
+	ldh [hTemp_ffa0], a
+	jr HandlePokemonAndBasicEnergySelectionScreen.Selected
+.no_energy
+	ldtx hl, NoEnergyCardsText
+	call DrawWideTextBox_WaitForInput
+	retscf
+; handles Player selection for Pokemon in Play Area,
+; then opens screen to choose one of the Basic energy cards
+; attached to that selected Pokemon.
+; outputs the selection in:
+;	[hTemp_ffa0] = play area location
+;	[hTempPlayAreaLocation_ffa1] = index of energy card
+HandlePokemonAndBasicEnergySelectionScreen:
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	ret c ; exit if B is pressed
+	ld e, a
+	call HandleAttachedBasicEnergySelectionScreen
+	jr c, .maybe_no_energy
+.Selected
+	; ldh a, [hTempCardIndex_ff98]
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTemp_ffa0], a
+	ret
+
+.maybe_no_energy
+	jr nz, .no_energy
+	ret  ; cancelled selection
+
+.no_energy
+	ldtx hl, NoEnergyCardsText
+	call DrawWideTextBox_WaitForInput
+	jr HandlePokemonAndBasicEnergySelectionScreen ; loop back to start
+
+
+; input:
+;   e: PLAY_AREA_* of selected card
+; output:
+;   a: deck index of selected card | $ff
+;   [hTempCardIndex_ff98]: deck index of selected card | $ff
+;   carry: set if no Basic Energy cards or B pressed
+;   nz: set if no Basic Energy cards
+HandleAttachedBasicEnergySelectionScreen:
+	call GetPlayAreaCardAttachedEnergies
+	ld a, [wTotalAttachedEnergies]
+	or a
+	jr z, .no_energy
+	ld e, a
+	ld a, [wAttachedEnergies + COLORLESS]
+	cp e
+	jr nz, .has_energy
+; only has colorless energy
+.no_energy
+	ld a, $ff
+	or a
+	scf
+	ret
+
+.has_energy
+	ldh a, [hCurMenuItem]
+	farcall CreateArenaOrBenchEnergyCardList
+	ld c, DOUBLE_COLORLESS_ENERGY
+	call RemoveCardIDFromCardList
+	ld c, MEMORY_ENERGY
+	call RemoveCardIDFromCardList
+	ldh a, [hCurMenuItem]
+	bank1call DisplayEnergyDiscardScreen
+	bank1call HandleEnergyDiscardMenuInput
+	; ldh a, [hTempCardIndex_ff98]
+	ret
+
+; removes cards with ID given in bc from wDuelTempList
+; input:
+;   wDuelTempList: must be built
+;   c: ID of card to remove
+;   b: ID of card to remove (2-byte ID)
+RemoveCardIDFromCardList:
+  ld b, $0  ; FIXME for 2-byte ID
+  ld hl, wDuelTempList
+  ld de, wDuelTempList
+.loop
+  ld a, [hli]
+  ld [de], a
+  cp $ff  ; terminating byte
+  ret z
+  push de
+  call GetCardIDFromDeckIndex
+; only advance de if the current card is not the given ID
+  ld a, e
+  cp c  ; same as input?
+  jr nz, .next
+  ld a, d
+  cp b  ; same as input?
+  jr nz, .next
+  pop de
+  jr .loop
+.next
+  pop de
+  inc de
+  jr .loop
+
+FullHealEnergyEffect:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a
+	ret nz ; nothing to do on Bench
+	ld a, ATK_ANIM_FULL_HEAL
+	farcall Func_2fea9
+
+	; clear any status and redraw HUDs
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	get_turn_duelist_var
+	ld [hl], NO_STATUS
+	bank1call DrawDuelHUDs
+	ret
+
+PotionEnergyEffect:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld e, a
+	call GetCardDamageAndMaxHP
+	or a
+	ret z ; no damage
+	ld a, 10
+; input:
+; - a = amount of HP to heal
+HealPlayAreaPokemon:
+	ld e, a
+	ld d, 0
+
+	; play healing animation in Play Area
+	push de
+	ld a, ATK_ANIM_HEALING_WIND_PLAY_AREA
+	ld [wLoadedAttackAnimation], a
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld b, a
+	ld c, $01
+	ldh a, [hWhoseTurn]
+	ld h, a
+	farcall PlayAttackAnimation
+	farcall WaitAttackAnimation
+	pop hl
+
+	; load amount to heal as text
+	push hl
+	call LoadTxRam3
+	ld hl, NULL
+	call LoadTxRam2
+
+	; load Pokémon's name
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD
+	get_turn_duelist_var
+	call LoadCardDataToBuffer1_FromDeckIndex
+	ld a, 18
+	call CopyCardNameAndLevel
+	ld [hl], TX_END
+
+	; display text
+	ldtx hl, PokemonHealedDamageText
+	call DrawWideTextBox_WaitForInput
+	pop de
+
+	; actually add amount to heal
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD_HP
+	get_turn_duelist_var
+	add e
+	ld [hl], a
+	ret
+
+Fire_CheckEnergy2:
+	farcall Fire_CheckEnergy
+	ret
+Fireball_DiscardEffect:
+	; if result was heads, discard card
+	ldh a, [hTemp_ffa0]
+	or a
+	jr z, .not_successful
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	farcall DiscardCard
+	ret
+.not_successful
+	; else set 0 damage and unsuccessful flag
+	xor a
+	ld [wLoadedAttackAnimation], a
+	call SetDefiniteDamage ; 0 damage
+	farcall SetWasUnsuccessful
+	ret
+
+ContinuousFireball_PlayerMultiplierEffect:
+	ld hl, 40
+	call LoadTxRam3
+	ld e, PLAY_AREA_ARENA
+	farcall CheckIfyouhaveanFireEnergyEffect
+	ld hl, 40
+	ldtx de, DamageCheckIfHeadsXDamageText
+	farcall TossCoinATimes
+	ld a, [wCoinTossNumHeads]
+	jr z, .fail ; no heads
+	ldh [hTemp_ffa0], a
+	or a
+	ld e, a
+	add e
+	add a
+	call ATimes10
+	farcall SetDefiniteDamage
+	ldh a, [hTemp_ffa0]
+	; select Fire energies to discard
+	; start at hTempList + 1
+	farcall HandlePlayerSelection_EnergiesToDiscard
+	ret
+.fail
+	xor a
+	ld [wLoadedAttackAnimation], a
+	xor a
+	call SetDefiniteDamage ; 0 damage
+	farcall SetWasUnsuccessful
+	ret
+ContinuousFireball_DiscardEffect:
+	ld hl, hTempList
+	ld a, [hli]
+	call DiscardCard
+	ld a, [hli]
+	call DiscardCard
+	ret
+
+Firegiver_AddToHandEffect2:
+; fill wDuelTempList with all Fire Energy card
+; deck indices that are in the Deck.
+	ld a, DUELVARS_CARD_LOCATIONS
+	get_turn_duelist_var
+	ld de, wDuelTempList
+	ld c, 0
+.loop_cards
+	ld a, [hl]
+	cp CARD_LOCATION_DECK
+	jr nz, .next
+	push hl
+	push de
+	ld a, l
+	call GetCardIDFromDeckIndex
+	call GetCardType
+	pop de
+	pop hl
+	cp TYPE_ENERGY_FIRE
+	jr nz, .next
+	ld a, l
+	ld [de], a
+	inc de
+	inc c
+.next
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .loop_cards
+	ld a, $ff
+	ld [de], a
+
+; check how many were found
+	ld a, c
+	or a
+	jr nz, .found
+	; return if none found
+	ldtx hl, ThereWasNoFireEnergyText
+	call DrawWideTextBox_WaitForInput
+	jp Func_2c0bd
+
+.found
+; pick a random number between 1 and 4,
+; up to the maximum number of Fire Energy
+; cards that were found.
+	ld a, 4
+	call Random
+	inc a
+	cp c
+	jr c, .ok
+	ld a, c
+
+.ok
+	ldh [hCurSelectionItem], a
+; load correct attack animation depending
+; on what side the effect is from.
+	ld d, ATK_ANIM_FIREGIVER_PLAYER
+	ld a, [wDuelistType]
+	cp DUELIST_TYPE_PLAYER
+	jr z, .player_1
+; opponent
+	ld d, ATK_ANIM_FIREGIVER_OPP
+.player_1
+	ld a, d
+	ld [wLoadedAttackAnimation], a
+
+; start loop for adding Energy cards to hand
+	ldh a, [hCurSelectionItem]
+	ld c, a
+	ld hl, wDuelTempList
+.loop_energy
+	push hl
+	push bc
+	lb bc, PLAY_AREA_ARENA, $0
+	ldh a, [hWhoseTurn]
+	ld h, a
+	bank1call PlayAttackAnimation
+	bank1call WaitAttackAnimation
+
+; load correct coordinates to update the number of cards
+; in hand and deck during animation.
+	lb bc, 18, 7 ; x, y for hand number
+	ld e, 3 ; y for deck number
+	ld a, [wLoadedAttackAnimation]
+	cp ATK_ANIM_FIREGIVER_PLAYER
+	jr z, .player_2
+	lb bc, 4, 5 ; x, y for hand number
+	ld e, 10 ; y for deck number
+
+.player_2
+; update and print number of cards in hand
+	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
+	get_turn_duelist_var
+	inc a
+	bank1call WriteTwoDigitNumberInTxSymbolFormat
+; update and print number of cards in deck
+	ld a, DUELVARS_NUMBER_OF_CARDS_NOT_IN_DECK
+	get_turn_duelist_var
+	ld a, DECK_SIZE - 1
+	sub [hl]
+	ld c, e
+	bank1call WriteTwoDigitNumberInTxSymbolFormat
+	pop bc
+	pop hl
+
+; load Fire Energy card index and add to hand
+	ld a, [hli]
+	call SearchCardInDeckAndAddToHand
+	call AddCardToHand
+	dec c
+	jr nz, .loop_energy
+
+; load the number of cards added to hand and print text
+	ldh a, [hCurSelectionItem]
+	ld l, a
+	ld h, $00
+	call LoadTxRam3
+	ldtx hl, DrewFireEnergyFromTheHandText
+	call DrawWideTextBox_WaitForInput
+	farcall Func_2c0bd
+	ret
+
+SetDefiniteDamageTo0_2:	
+	farcall SetDefiniteDamageTo0
+	ret
+GenericReturnCardtoDeck_PlayerHandSelection2:
+	farcall GenericReturnCardtoDeck_PlayerHandSelection
+	ret
+SprintHandCheck2:
+	farcall SprintHandCheck
+	ret
+ReturCardFromHandToDeck2:
+	ld a, [hli]
+	farcall RemoveCardFromHand
+	farcall ReturnCardToDeck
+	ret
+Gigashock_AISelectEffect_1:
+; if Bench has 3 Pokemon or less, no need for selection,
+; since AI will choose them all.
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	cp MAX_PLAY_AREA_POKEMON - 1
+	jr nc, .start_selection
+
+; select them all
+	ld hl, hTempList
+	ld b, PLAY_AREA_ARENA
+	jr .next_bench
+.select_bench
+	ld [hl], b
+	inc hl
+.next_bench
+	inc b
+	dec a
+	jr nz, .select_bench
+	ld [hl], $ff ; terminating byte
+	ret
+
+.start_selection
+; has more than 3 Bench cards, proceed to sort them
+; by lowest remaining HP to highest, and pick first 3.
+	call SwapTurn
+	dec a
+	ld c, a
+	ld b, PLAY_AREA_BENCH_1
+
+; first select all of the Bench Pokemon and write to list
+	ld hl, hTempList
+.loop_all
+	ld [hl], b
+	inc hl
+	inc b
+	dec c
+	jr nz, .loop_all
+	ld [hl], $00 ; end list with $00
+
+; then check each of the Bench Pokemon HP
+; sort them from lowest remaining HP to highest.
+	ld de, hTempList
+.loop_outer
+	ld a, [de]
+	add DUELVARS_ARENA_CARD_HP
+	get_turn_duelist_var
+	ld c, a
+	ld l, e
+	ld h, d
+	inc hl
+
+.loop_inner
+	ld a, [hli]
+	or a
+	jr z, .next ; reaching $00 means its end of list
+
+	push hl
+	add DUELVARS_ARENA_CARD_HP
+	get_turn_duelist_var
+	pop hl
+	cp c
+	jr c, .loop_inner
+	; a Bench Pokemon was found with less HP
+	ld c, a ; store its HP
+
+; switch the two
+	dec hl
+	ld b, [hl]
+	ld a, [de]
+	ld [hli], a
+	ld a, b
+	ld [de], a
+	jr .loop_inner
+
+.next
+	inc de
+	ld a, [de]
+	or a
+	jr nz, .loop_outer
+
+; done
+	ld a, $ff ; terminating byte
+	ldh [hTempList + 3], a
+	jp SwapTurn
+
+Gigashock_BenchDamageEffect:
+	call SwapTurn
+	ld hl, hTempList
+.loop_selection
+	ld a, [hli]
+	cp $ff
+	jr z, .done
+	push hl
+	ld b, a
+	ld de, 10
+	call DealDamageToPlayAreaPokemon_RegularAnim
+	pop hl
+	jr .loop_selection
+.done
+	jp SwapTurn

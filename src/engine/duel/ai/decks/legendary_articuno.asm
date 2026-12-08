@@ -28,25 +28,25 @@ AIActionTable_LegendarySuicune:
 
 .list_arena
 	dw HORSEA
-	dw SEEL
+	dw SNOM
 	dw EEVEE
 	dw NULL
 
 .list_bench
 	dw EEVEE
 	dw HORSEA
-	dw SEEL
+	dw SNOM
 	dw NULL
 
 .list_retreat
-	ai_retreat DEWGONG,  -3
+	ai_retreat FROSMOTH,  -3
 	ai_retreat SUICUNE, -3
 	dw NULL
 
 .list_energy
 	ai_energy HORSEA,          2, +1
-	ai_energy SEEL,          1, +0
-	ai_energy DEWGONG,       2, +1
+	ai_energy SNOM,          1, +0
+	ai_energy FROSMOTH,       2, +1
 	ai_energy EEVEE,        2, +0
 	ai_energy GLACEON, 3, +1
 	ai_energy VAPOREON, 3, +2
@@ -93,7 +93,7 @@ ScoreLegendarySuicuneCards:
 	ld de, RELICANTH
 	call CheckForBenchIDAtHalfHPAndCanUseSecondAttack
 	jr c, .lapras
-	ld de, DEWGONG
+	ld de, FROSMOTH
 	call CheckForBenchIDAtHalfHPAndCanUseSecondAttack
 	jr c, .lapras
 	jr .articuno
@@ -124,19 +124,19 @@ ScoreLegendarySuicuneCards:
 	jp RaiseAIScoreToAllMatchingIDsInBench
 
 .dewgong
-	ld de, DEWGONG
+	ld de, FROSMOTH
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
 	jr nc, .seel
-	ld bc, DEWGONG
+	ld bc, FROSMOTH
 	jp RaiseAIScoreToAllMatchingIDsInBench
 
 .seel
-	ld de, SEEL
+	ld de, SNOM
 	ld b, PLAY_AREA_BENCH_1
 	call LookForCardIDInPlayArea_Bank5
 	ret nc
-	ld bc, SEEL
+	ld bc, SNOM
 	jp RaiseAIScoreToAllMatchingIDsInBench
 
 AIDoTurn_LegendarySuicune:

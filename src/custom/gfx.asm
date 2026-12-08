@@ -62,10 +62,10 @@ WattrelCardGfx:
 	INCBIN "gfx/cards/wattrel.pal"	    
 	INCBIN "gfx/cards/wattrel.attrmap"	
 	INCBIN "gfx/cards/wattrel.2bpp"
-DruddigonCardGfx:
-	INCBIN "gfx/cards/druddigon.pal"	
-	INCBIN "gfx/cards/druddigon.attrmap"
-	INCBIN "gfx/cards/druddigon.2bpp"	
+ArmarougeCardGfx:
+	INCBIN "gfx/cards/armarouge.pal"	
+	INCBIN "gfx/cards/armarouge.attrmap"
+	INCBIN "gfx/cards/armarouge.2bpp"	
 HoohCardGfx:
 	INCBIN "gfx/cards/ho-oh.pal"
 	INCBIN "gfx/cards/ho-oh.attrmap"

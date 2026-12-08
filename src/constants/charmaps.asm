@@ -99,7 +99,7 @@
 	charmap "¦", $7c
 	charmap "}", $7d
 	charmap "|", $7e
-	charmap "‾", $7f
+	charmap "●", $7f
 
 MACRO fwcharmap
 	charmap STRCAT("FW{x:\1}_", \2), \3
@@ -476,4 +476,4 @@ ENDM
 	txsymbol BURNED     ; $30
 	txsymbol ATK_DESCR  ; $31
 	txsymbol HAND_CARDS ; $32
-	txsymbol DECK		; $33
+	txsymbol RAINBOW	; $33

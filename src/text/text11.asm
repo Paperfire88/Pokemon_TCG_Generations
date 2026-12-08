@@ -150,8 +150,9 @@ PsychicName:
 	done
 
 PsychicDescription:
-	text "It Does +10 damage for each Energy"
-	line "attached on the Defending PKMN."
+	text "This attack does +10 damage for"
+	line "each Energy card attached on the"
+	line "Defending PKMN."
 	done
 
 EnergyAbsorptionName:
@@ -685,20 +686,6 @@ PokemonTraderDescription:
 	line "it to your hand. Shuffle your deck."
 	done
 
-RareCandyName:
-	text "Rare Candy"
-	done
-
-RareCandyDescription:
-	text "Choose 1 Stage 2 PKMN from your hand"
-	line "that evolves from 1 of your Basic"
-	line "PKMN in play, put it on that Basic"
-	line "PKMN and Put 2 <HP_NOK> damage counters"
-	line "on that played PKMN. You can only" 
-	line "use this card if you are allowed" 
-	line "evolve it this turn."
-	done
-
 SubstituteDollName:
 	text "Substitute Doll"
 	done
@@ -749,15 +736,14 @@ EnergySearchDescription:
 	done
 
 EnergyRemovalName:
-	text "Energy Removal"
+	text "The Rocket's Scheme"
 	done
 
 EnergyRemovalDescription:
-	text "Flip a coin. If heads, discard an" 
-	line "Energy from 1 of your opponent PKMN."
-	line "[If your opponent has 3 or less"
-	line "Prizes remaining, You can use this"
-	line "card without flipping a coin]."
+	text "If your Opponent's active PKMN has 3"
+	line "or more energy cards attached to it,"
+	line "Discard an Energy from 1 of your"
+	line "opponent's PKMN."
 	done
 
 QuickBallName:
@@ -812,16 +798,15 @@ ScoopUpDescription:
 	line "attached to that card.)"
 	done
 
-ComputerSearchName:
-	text "Computer Search"
+RedName:
+	text "Red"
 	done
 
-ComputerSearchDescription:
+RedDescription:
 	text "Discard 2 cards from your hand;"
 	line "Search your deck for any card and"
 	line "put it into your hand. Shuffle your" 
-	line "deck afterward. (You can only use"
-	line "this effect once per Duel.)"
+	line "deck afterward."
 	done
 
 PokedexName:
@@ -838,11 +823,11 @@ PlusPowerName:
 	done
 
 PlusPowerDescription:
-	text "Attach this card to your Active PKMN" 
-	line "Discard this card at the end of your" 
-	line "turn. If this PKMN attacks, this does"
-	line "+10 damage to the Defending"
-	line "PKMN (before Weakness/Resistance)." 
+	text "Attach this card to 1 of your PKMN."
+	line "Attacks used by the PKMN this card"
+	line "is attached to do +10 more damage to"
+	line "the Defending PKMN (before Weakness"
+	line "and/or Resistance)."
 	done
 
 DefenderName:
@@ -850,11 +835,11 @@ DefenderName:
 	done
 
 DefenderDescription:
-	text "Attach this card to 1 of your PKMN"
-	line "Discard this card at the end of your" 
-	line "opponent's turn. the PKMN takes -20"
-	line "less damage from attacks."
-	line "(after Weakness/Resistance)"
+	text "Attach this card to 1 of your PKMN."
+	line "The PKMN this card is attached to"
+	line "takes -20 less damage from attacks"
+	line "from your opponent's PKMN (after"
+	line "Weakness and/or Resistance)."
 	done
 
 ItemFinderName:
@@ -1392,8 +1377,8 @@ WattrelName:
 	text "Wattrel"
 	done	
 
-DruddigonName:
-	text "Druddigon"
+ArmarougeName:
+	text "Armarouge"
 	done
 
 DragonClawName:
@@ -1467,7 +1452,7 @@ HuntingArrowName:
 	done
 
 HuntingArrowDescription:
-	text "If the Defending PKMN has any [<HP_NOK>]"
+	text "If the Defending PKMN has any[<HP_NOK>]"
 	line "damage counters on it, this attack"
 	line "does +20 damage. If your opponent"
 	line "has any Benched PKMN, choose 1 of"
@@ -1479,9 +1464,9 @@ PunkRockName:
 	done	
 
 PunkRockDescription:
-	text "Flip a Coin. If Heads, the Defending"
-	line "PKMN is Now Poisoned; If tails,"
-	line "it is now Paralyzed."
+	text "You can discard all <LIGHTNING> Energy"
+	line "card attached to This PKMN; this"
+	line "attack does +40 damage."
 	done
 
 AquaStreamName:
@@ -1519,8 +1504,8 @@ LastRespectsName:
 	done
 
 LastRespectsDescription:
-	text "Does +10 damage for each PKMN in"
-	line "your Discard Pile. (Up to 5)"
+	text "This attack does +10 damage for each"
+	line "PKMN in your Discard Pile. (Up to 5)"
 	done
 
 LowKickDescription:
@@ -1561,6 +1546,11 @@ NinjaTornadoDescription:
 
 DarkMistName:
 	text "Dark Mist"
+	done
+DarkMistDescription:
+	text "Flip a Coin. If Heads, the Defending"
+	line "PKMN is Now Poisoned; If tails,"
+	line "it is now Paralyzed."
 	done
 
 SonicboomDescription:
@@ -1669,7 +1659,7 @@ DarkImpulseName:
 DarkImpulseDescription:
 	text "Once per Turn, you may put 1 Damage"
 	line "counter on your active PKMN and" 
-	line "Attach a <DARKNESS> Energy From your" 
+	line "Attach a [<DARKNESS>] Energy From your" 
 	line "Discard pile to it."
 	done
 DisconnectName:
@@ -1721,7 +1711,7 @@ WrackdownDescription:
 	done
 
 CoordinatedShurikenName:
-	text "Coordinated Shuriken"
+	text "Water Shurikens"
 	done
 
 CoordinatedShurikenDescription:
@@ -1745,7 +1735,6 @@ MachPunchDescription:
 	text "Flip a Coin. If Heads, This Attack"
 	line "Does +10 damage."
 	done	
-
 FlipTurnName:
 	text "Flip Turn"
 	done

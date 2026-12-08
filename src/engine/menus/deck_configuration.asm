@@ -1634,6 +1634,11 @@ InitCardSelectionParams:
 	ld [wCheckMenuCursorBlinkCounter], a
 	ret
 
+HandleCardSelection:
+	bank1call HasAlivePokemonInPlayArea
+	bank1call OpenPlayAreaScreenForSelection
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ret
 HandleCardSelectionInput:
 	xor a ; FALSE
 	ld [wMenuInputSFX], a

@@ -206,6 +206,10 @@ ROMX $4c
 	"Custom Gfx12"
 ROMX $4d
 	"Custom Gfx13"
+ROMX $4e
+	"Custom Gfx14"
+ROMX $4f
+	"Custom Gfx15"
 WRAM0
 	"WRAM0"
 	"WRAM0 Duels 1"

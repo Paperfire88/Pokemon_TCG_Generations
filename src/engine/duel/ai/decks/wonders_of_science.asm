@@ -55,7 +55,7 @@ AIActionTable_WondersOfScience:
 
 .list_prize
 	dw GENGAR
-	dw RARE_CANDY
+	dw WALLY
 	dw NULL
 
 .store_list_pointers

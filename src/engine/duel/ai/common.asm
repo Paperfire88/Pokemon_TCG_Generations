@@ -237,6 +237,7 @@ PickAttachedEnergyCardToRemove:
 	call GetCardIDFromDeckIndex
 	cp16 DOUBLE_COLORLESS_ENERGY
 	pop hl
+	cp16 RAINBOW_ENERGY
 	jr z, .found
 	inc hl
 	jr .loop_1
@@ -754,6 +755,8 @@ RemoveFromListDifferentCardOfGivenType:
 	cp TYPE_ENERGY
 	jr c, .pkmn_card
 	cp TYPE_TRAINER
+	jr nz, .energy
+	cp TYPE_TOOL
 	jr nz, .energy
 	cp TYPE_SUPPORTER
 	jr nz, .energy

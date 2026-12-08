@@ -388,9 +388,11 @@ FindIceName:
 	done
 
 FindIceDescription:
-	text "Search your deck for up to 2 [<WATER>]"
-	line "Energy and put them into your hand."
-	line "Shuffle your deck afterward."
+	text "Once per turn, put a card from your"
+	line "hand into your deck. then, Search"
+	line "your deck for up to 2 <WATER> Energy and"
+	line "put them into your hand. Shuffle"
+	line "your deck afterward."
 	done
 
 JawLockName:
@@ -400,8 +402,8 @@ JawLockName:
 JawLockDescription:
 	text "During your opponent's next turn the"
 	line "Defending PKMN can't retreat. If it"
-	line "has a Retreat cost of 2 or more [<COLORLESS>]"
-	line "Discard an Energy (If any), from it."
+	line "has a Retreat cost of 2 or more"
+	line "[<COLORLESS>] Discard an Energy from it."
 	done
 
 FastEvolutionName:
@@ -919,8 +921,8 @@ SpikesName:
 SpikesDescription:
 	text "EACH TIME AN ACTIVE PKMN RETREATS or"
 	line "Switches out, THE NEW ACTIVE PKMN"
-	line "TAKES 10 DAMAGE. Only 1 [SPIKES] can"
-	line "be activated at the same time."
+	line "TAKES 10 DAMAGE. The effect of"
+	line "[SPIKES] doesn't stack."
 	done
 
 WorrySeedName:
@@ -1050,9 +1052,9 @@ EnergyDrawName:
 	done
 
 EnergyDrawDescription:
-	text "ONCE PER TURN, YOU MAY DISCARD 1"
-	line "basic ENERGY FROM YOUR HAND. and IF"
-	line "YOU DO, DRAW 3 CARDS."
+	text "Once per turn, you may discard 1"
+	line "basic energy from your hand. and if"
+	line "you do, draw 3 cards."
 	done
 
 MudslideName:
@@ -1075,9 +1077,8 @@ SwitchCurrentdescription:
 	text "If you Retreat a PKMN by paying its"
 	line "retreat cost: You can Attach 1 <LIGHTNING>"
 	line "Energy from your Discard pile to"
-	line "your Active PKMN."
-	line "Only 1 [Switch Current] can be"
-	line "activated at the same time."
+	line "your Active PKMN. The effect of"
+	line "[Switch Current] doesn't stack."
 	done
 
 SwitchCurrentActivatesText:
@@ -1091,8 +1092,8 @@ MagneticCircuitName:
 MagneticCircuitDescription:
 	text "Once per turn, if your active PKMN"
 	line "is a <LIGHTNING> PKMN,You can Attach 1 Basic"
-	line "Energy From your hand to 1 of your"
-	line "PKMN."
+	line "Energy card From your hand to 1 of"
+	line "your PKMN."
 	done
 
 MagneticBombName:
@@ -1352,7 +1353,8 @@ SleepDrainDescription:
 	text "If the Defending PKMN is Asleep,"
 	line "This Attack does +20 Damage and"
 	line "Heal this PKMN for half the damage"
-	line "done (rounded up)."
+	line "done (rounded up). This attack can"
+	line "be used even if this PKMN is Asleep."
 	done		
 
 FairyWindName:
@@ -1379,10 +1381,10 @@ NightSyndicateName:
 
 NightSyndicateDescription:
 	text "Once per turn, If your Bench isn't"
-	line "full: Search your deck for a <DARKNESS>"
+	line "full: Search your deck for a [<DARKNESS>]"
 	line "Basic PKMN and put it on your Bench."
-	line "then, Put 1 <HP_NOK> damage counter on it."
-	line "Shuffle your deck afterward."
+	line "then, Put 1 [<HP_NOK>] damage counter on"
+	line "it. Shuffle your deck afterward."
 	done
 
 FlockPeckName:
@@ -1390,10 +1392,9 @@ FlockPeckName:
 	done
 
 FlockPeckDescription:
-	text "If you have a benched [MURKROW] in"
-	line "play, Draw a Card. If you have a"
-	line "benched [HONCHKROW] in play, draw"
-	line "another one."
+	text "If there's 2 or more [MURKROW] in"
+	line "play, Draw a Card. If there's a"
+	line "a [HONCHKROW] in play, draw 1 more."
 	done
 
 ResentFulWingsName:
@@ -1401,7 +1402,7 @@ ResentFulWingsName:
 	done
 
 ResentFulWingsDescription:
-	text "If this PKMN has any <HP_NOK> damage"
+	text "If this PKMN has any [<HP_NOK>] damage"
 	line "counters on it, Your Opponent Can't"
 	line "play any trainer cards during their"
 	line "next turn."
@@ -1412,8 +1413,8 @@ BlackwingVengeanceName:
 	done
 
 BlackwingVengeanceDescription:
-	text "Does +20 damage for each [MURKROW]"
-	line "in your Bench."
+	text "This attack does 20 damage for each"
+	line "[MURKROW] in play."
 	done
 
 PoisonReefName:
@@ -1421,9 +1422,11 @@ PoisonReefName:
 	done
 
 PoisonReefDescription:
-	text "As long as this PKMN is in play,"
-	line "Your opponent's Poisoned PKMN can't"
-	line "retreat."
+	text "Once per turn, If the Defending PKMN"
+	line "is Poisoned, search your deck for a"
+	line "<DARKNESS> Energy and attach it to 1 of"
+	line "your PKMN. Put 2 <HP_NOK> damage counters"
+	line "on it. Shuffle your deck."
 	done
 
 DragonsVenomName:
@@ -1513,10 +1516,10 @@ MuddyHammerName:
 	done
 
 MuddyHammerDescription:
-	text "Discard the top card of your"
-	line "opponent's deck. If the defending"
-	line "PKMN is Poisoned, Discard the top 3"
-	line "cards instead."
+	text "Heal 10 damage from this PKMN."
+	line "If the defending PKMN is Poisoned,"
+	line "Discard the top 2 cards of your"
+	line "opponent's deck."
 	done
 DarkPulseName:
 	text "Dark Pulse"

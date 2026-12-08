@@ -2936,4 +2936,14 @@ wMusicChannelStackPointersBackup:: ; dead
 
 wMusicCh1StackBackup:: ; deb5
 	ds $c * 4
+wPreviousAIScoreGeneticMemory::
+	ds $1
+wAIScoreGeneticMemory::
+	ds $1
+wAIGeneticMemoryExpectedDamage::
+	ds $1
+wGeneticMemoryDuelistSide::
+	ds $1
+wAttachedRainbowEnergies:: ; cc1b
+    ds $1
 INCLUDE "sram.asm"

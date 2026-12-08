@@ -79,7 +79,7 @@ KirliaCard:
 	tx DrainingKissName ; name
 	tx ButterfreesMegaDrainDescription ; description
 	dw NONE ; description (cont)
-	db 40 ; damage
+	db 30 ; damage
 	db DAMAGE_NORMAL ; category
 	dw AbsorbEffectCommands ; effect commands
 	db NONE ; flags 1
@@ -175,7 +175,7 @@ DuskullCard:
 	db ATK_ANIM_HYPNOSIS ; animation
 
 	; attack 2
-	energy PSYCHIC, 1, ; energies
+	energy PSYCHIC, 1  ; energies
 	tx DarkRevivalName ; name
 	tx DarkRevivalDescription ; description
 	dw NONE ; description (cont)
@@ -656,14 +656,28 @@ RellorCard:
 	db CIRCLE ; rarity
 	db LOST_ISLE | NONE ; sets
 	dw RELLOR
-	db 50 ; hp
+	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
 
 	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx EnergyPresentName ; name
+	tx EnergyPresentDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw EnergyPresentEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 1
 	energy PSYCHIC, 1 ; energies
-	tx CallForFamilyName ; name
-	tx PsychicCallForFamilyDescription ; description
+	tx RollingRoundName ; name
+	tx RollingRoundDescription ; description
 	dw NONE ; description (cont)
 	db 0 ; damage
 	db RESIDUAL ; category
@@ -674,21 +688,7 @@ RellorCard:
 	db 0
 	db ATK_ANIM_GLOW_EFFECT ; animation
 
-	; attack 1
-	energy PSYCHIC, 1 ; energies
-	tx MysteriousPowderName ; name
-	tx MayInflictConfusionDescription ; description
-	dw NONE ; description (cont)
-	db 10 ; damage
-	db DAMAGE_NORMAL ; category
-	dw Confusion50PercentEffectCommands ; effect commands
-	db INFLICT_CONFUSION ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_POWDER_EFFECT_CHANCE ; animation
-
-	db 1 ; retreat cost
+	db 0 ; retreat cost
 	db WR_FIRE ; weakness
 	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
@@ -706,39 +706,39 @@ RabscaCard:
 	db DIAMOND ; rarity
 	db LOST_ISLE | NONE ; sets
 	dw RABSCA
-	db 70 ; hp
+	db 60 ; hp
 	db STAGE1 ; stage
 	tx RellorName ; pre-evo name
 
 	; attack 1
 	energy PSYCHIC, 1 ; energies
-	tx BugsRadarName ; name
-	tx ProphecyDescription ; description
+	tx RevivalBlessName ; name
+	tx RevivalBlessingDescription ; description
 	dw NONE ; description (cont)
-	db 10 ; damage
+	db 0 ; damage
 	db RESIDUAL ; category
-	dw HypnoProphecyEffectCommands ; effect commands
+	dw ReviveEffectCommands ; effect commands
 	db NONE ; flags 1
-	db FLAG_2_BIT_5 ; flags 2
-	db NONE ; flags 3
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
 	db 0
 	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	; attack 2
-	energy PSYCHIC, 1, COLORLESS, 1 ; energies
-	tx DisruptiveSignalName ; name
-	tx DisruptiveSignalDescription ; description
+	energy PSYCHIC, 3 ; energies
+	tx ScarabCycleName ; name
+	tx ScarabCycleDescription ; description
 	dw NONE ; description (cont)
-	db 20 ; damage
-	db DAMAGE_NORMAL ; category
+	db 0 ; damage
+	db RESIDUAL ; category
 	dw DisruptiveSignalEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
-	db NONE ; flags 3
+	db SPECIAL_AI_HANDLING ; flags 3
 	db 0
-	db ATK_ANIM_HYPER_BEAM ; animation	
+	db ATK_ANIM_GLOW_EFFECT ; animation	
 
-	db 1 ; retreat cost
+	db 0 ; retreat cost
 	db WR_FIRE ; weakness
 	dw +20 ; weakness value (+/-)
 	db WR_GRASS ; resistance
@@ -806,23 +806,23 @@ MimikyuCard:
 	db DIAMOND ; rarity
 	db MYSTERY | NONE ; sets
 	dw MIMIKYU
-	db 50 ; hp
+	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
 
 	; attack 1
-	energy 0 ; energies
-	tx DummyDollName ; name
-	tx NeutralizingShieldDescription ; description
-	tx PKMNBodyCondition ; description (cont)
+	energy COLORLESS, 1 ; energies
+	tx HauntName ; name
+	tx HauntDescription ; description
+	dw NONE ; description (cont)
 	db 0 ; damage
-	db POKEMON_POWER ; category
-	dw MewNeutralizingShieldEffectCommands ; effect commands
-	db NONE ; flags 1
+	db RESIDUAL ; category
+	dw HauntEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_PKMN_POWER_1 ; animation
+	db ATK_ANIM_HYPNOSIS ; animation
 
 	; attack 2
 	energy PSYCHIC, 1, COLORLESS, 1 ; energies
@@ -856,7 +856,7 @@ MewLv23Card:
 	db PROMOSTAR ; rarity
 	db PROMOTIONAL | PRO ; sets
 	dw MEW
-	db 50 ; hp
+	db 40 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
 
@@ -874,14 +874,15 @@ MewLv23Card:
 	db 0
 	db ATK_ANIM_PSYCHIC_HIT ; animation
 
+
 	; attack 2
-	energy PSYCHIC, 2 ; energies
-	tx DevolutionBeamName ; name
-	tx DevolutionBeamDescription ; description
+	energy PSYCHIC, 3 ; energies
+	tx RecreationName ; name
+	tx RecreationDescription ; description
 	dw NONE ; description (cont)
 	db 0 ; damage
 	db RESIDUAL ; category
-	dw MewDevolutionBeamEffectCommands ; effect commands
+	dw MewGeneticMemoryAttackEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db SPECIAL_AI_HANDLING ; flags 3
@@ -925,7 +926,7 @@ CarbinkCard:
 	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	; attack 2
-	energy COLORLESS, 1, PSYCHIC, 1 ; energies
+	energy PSYCHIC, 1, COLORLESS, 1 ; energies
 	tx PowerGemName ; name
 	dw NONE ; description
 	dw NONE ; description (cont)
@@ -961,32 +962,32 @@ MunnaCard:
 	dw NONE ; pre-evo name
 	
 	; attack 1
-	energy PSYCHIC, 1 ; energies
-	tx DreamyWishName ; name
-	tx DreamyWishDescription ; description
+	energy 0 ; energies
+	tx LongDistanceHypnosisName ; name
+	tx LongDistanceHypnosisDescription ; description
 	dw NONE ; description (cont)
 	db 0 ; damage
-	db RESIDUAL ; category
-	dw DreamyWishEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db SPECIAL_AI_HANDLING ; flags 3
-	db 0
-	db NONE ; animation
-
-	; attack 2
-	energy PSYCHIC, 2 ; energies
-	tx DreamSphereName ; name
-	tx InflictSleepDescription ; description
-	dw NONE ; description (cont)
-	db 20 ; damage
-	db DAMAGE_NORMAL ; category
-	dw SporeEffectCommands ; effect commands
+	db POKEMON_POWER ; category
+	dw DreamMistEffectCommands ; effect commands
 	db INFLICT_SLEEP ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
+	db 0 ; effect param
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx PrecognitiveDreamName ; name
+	tx PrecognitiveDreamDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw PrecognitiveDreamEffectCommands ; effect commands
+	db INFLICT_SLEEP|DRAW_CARD ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_HYPNOSIS ; animation
+	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	db 2 ; retreat cost
 	db WR_DARKNESS ; weakness
@@ -1006,23 +1007,23 @@ MusharnaCard:
 	db DIAMOND ; rarity
 	db COLOSSEUM | NONE ; sets
 	dw MUSHARNA
-	db 80 ; hp
+	db 90 ; hp
 	db STAGE1 ; stage
 	tx MunnaName ; pre-evo name
 
 	; attack 1
-	energy 0 ; energies
-	tx DreamMistName ; name
-	tx DreamMistDescription ; description
-	tx AbilityCondition ; description (cont)
+	energy PSYCHIC, 1 ; energies
+	tx SharingDreamsName ; name
+	tx SharingDreamsDescription ; description
+	dw NONE ; description (cont)
 	db 0 ; damage
-	db POKEMON_POWER ; category
-	dw DreamMistEffectCommands ; effect commands
-	db INFLICT_SLEEP ; flags 1
-	db NONE ; flags 2
+	db RESIDUAL ; category
+	dw SharingDreamsEffectCommands ; effect commands
+	db NONE ; flags 1
+	db FLAG_2_BIT_6 ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_PKMN_POWER_1 ; animation
+	db ATK_ANIM_NONE ; animation
 
 	; attack 1
 	energy PSYCHIC, 2 ; energies
@@ -1038,14 +1039,14 @@ MusharnaCard:
 	db 2
 	db ATK_ANIM_DRAIN ; animation
 
-	db 2 ; retreat cost
+	db 3 ; retreat cost
 	db WR_DARKNESS ; weakness
 	dw +20 ; weakness value (+/-)
 	db WR_FIGHTING ; resistance
 	dw -20 ; resistance value (+/-)
 	tx Gen5Text ; category
 	db 173 ; Pokedex number
-	db 36 ; level
+	db 46 ; level
 	tx MusharnaDescription ; description
 	db 0
 
@@ -1411,18 +1412,18 @@ XatuCard:
 	tx NatuName ; pre-evo name
 
 	; attack 1
-	energy PSYCHIC, 1 ; energies
-	tx LifeDrainName ; name
-	tx LifeDrainDescription ; description
-	dw NONE ; description (cont)
-	db 0 ; damage
-	db RESIDUAL ; category
-	dw LifeDrainEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 2
-	db NONE ; animation
+    energy 0 ; energies
+    tx SecondSightName ; name
+    tx SecondSightDescription ; description
+	tx AbilityCondition ; description (cont)
+    db 0 ; damage
+    db POKEMON_POWER ; category
+    dw SecondSightEffectCommands ; effect commands
+    db NONE ; flags 1
+    db NONE ; flags 2
+    db NONE ; flags 3
+    db 0
+    db ATK_ANIM_PKMN_POWER_1
 
 	; attack 2
 	energy PSYCHIC, 1, COLORLESS, 1 ; energies
@@ -1447,6 +1448,156 @@ XatuCard:
 	db 97 ; Pokedex number
 	db 44 ; level
 	tx XatuDescription ; description
+	db 0
+
+FlabebeCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx FlabebeCardGfx ; gfx
+	tx FlabebeName ; name
+	db CIRCLE ; rarity
+	db EVOLUTION | NONE ; sets
+	dw FLABEBE
+	db 30 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx HypnoticFragranceName ; name
+	tx HypnoticFragranceDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db COSTLESS ; category
+	dw HypnoticFragranceEffectCommands ; effect commands
+	db INFLICT_SLEEP ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy PSYCHIC, 1 ; energies
+	tx FairyWindName ; name
+	tx GrowlDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw GrowlEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WHIRLWIND ; animation
+
+	db 0 ; retreat cost
+	db WR_METAL ; weakness
+	dw +10 ; weakness value (+/-)
+	db NONE ; resistance
+	dw -0 ; resistance value (+/-)
+	tx Gen5Text ; category
+	db 43 ; Pokedex number
+	db 9 ; level
+	tx FlabebeDescription ; description
+	db 16
+
+FloetteCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx FloetteCardGfx ; gfx
+	tx FloetteName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw FLOETTE
+	db 60 ; hp
+	db STAGE1 ; stage
+	tx FlabebeName ; pre-evo name
+
+	; attack 1
+	energy PSYCHIC, 1 ; energies
+	tx MessengerName ; name
+	tx ComputingProwessDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw UltravisionEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_ATTACK ; animation
+
+	; attack 2
+	energy PSYCHIC, 1, COLORLESS, 1 ; energies
+	tx MagicalLeafName ; name
+	tx MagicalLeafDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw MagicalLeafEffectCommands ; effect commands
+	db NONE ; flags 1
+	db HEAL_USER ; flags 2
+	db NONE ; flags 3
+	db 20
+	db ATK_ANIM_HYPNOSIS ; animation	
+
+	db 0 ; retreat cost
+	db WR_METAL ; weakness
+	dw +20 ; weakness value (+/-)
+	db WR_FIGHTING ; resistance
+	dw -20 ; resistance value (+/-)
+	tx Gen5Text ; category
+	db 44 ; Pokedex number
+	db 37 ; level
+	tx FloetteDescription ; description
+	db 16
+
+FlorgesCard:
+	db TYPE_PKMN_PSYCHIC ; type
+	gfx FlorgesCardGfx ; gfx
+	tx FlorgesName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw FLORGES
+	db 100 ; hp
+	db STAGE2 ; stage
+	tx FloetteName ; pre-evo name
+
+	; attack 1
+    energy 0 ; energies
+    tx FloralBreezeName ; name
+    tx FloralBreezeDescription ; description
+	tx AbilityCondition ; description (cont)
+    db 0 ; damage
+    db POKEMON_POWER ; category
+    dw DeepSleepEffectCommands ; effect commands
+    db NONE ; flags 1
+    db NONE ; flags 2
+    db NONE ; flags 3
+    db 0
+    db ATK_ANIM_PKMN_POWER_1
+
+	; attack 1
+	energy PSYCHIC, 1, COLORLESS, 1 ; energies
+	tx AttractName ; name
+	tx AttractDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db RESIDUAL ; category
+	dw VictreebelLureEffectCommands ; effect commands
+	db NONE ; flags 1
+	db SWITCH_OPPONENT_POKEMON ; flags 2
+	db INFLICT_CONFUSION ; flags 3
+	db 0
+	db ATK_ANIM_LURE ; animation
+
+	db 2 ; retreat cost
+	db WR_METAL ; weakness
+	dw +30 ; weakness value (+/-)
+	db WR_FIGHTING ; resistance
+	dw -20 ; resistance value (+/-)
+	tx Gen5Text ; category
+	db 45 ; Pokedex number
+	db 63 ; level
+	tx FlorgesDescription ; description
 	db 0
 
 PumpkabooCard:
@@ -1485,7 +1636,7 @@ PumpkabooCard:
 	db NONE ; flags 1
 	db HEAL_USER ; flags 2
 	db NONE ; flags 3
-	db 0
+	db 10
 	db ATK_ANIM_CONFUSE_RAY ; animation
 
 	db 2 ; retreat cost
@@ -1661,13 +1812,13 @@ GothitaCard:
 	dw NONE ; pre-evo name
 
 	; attack 1
-	energy COLORLESS, 1, ; energies
-	tx TradeName ; name
-	tx TradeDescription ; description
+	energy COLORLESS, 1  ; energies
+	tx FutureFortuneName ; name
+	tx FutureFortuneDescription ; description
 	dw NONE ; description (cont)
 	db 0 ; damage
 	db RESIDUAL ; category
-	dw TradeEffectCommands ; effect commands
+	dw FutureFortuneEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
@@ -1711,32 +1862,32 @@ GothoritaCard:
 	tx GothitaName ; pre-evo name
 
 	; attack 1
-	energy PSYCHIC, 1 ; energies
-	tx MessengerName ; name
-	tx ComputingProwessDescription ; description
+	energy COLORLESS, 1 ; energies
+	tx FutureDangerName ; name
+	tx FutureDangerDescription ; description
 	dw NONE ; description (cont)
-	db 10 ; damage
-	db DAMAGE_NORMAL ; category
-	dw UltravisionEffectCommands ; effect commands
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw FutureDangerEffectCommands ; effect commands
+	db INFLICT_CONFUSION ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy PSYCHIC, 1, COLORLESS, 1 ; energies
+	tx PsychicName ; name
+	tx PsychicDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_PLUS ; category
+	dw MewtwoPsychicEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_GLOW_ATTACK ; animation
-
-	; attack 2
-	energy PSYCHIC, 1, COLORLESS, 1 ; energies
-	tx DreamSphereName ; name
-	tx InflictSleepDescription ; description
-	dw NONE ; description (cont)
-	db 20 ; damage
-	db DAMAGE_NORMAL ; category
-	dw SporeEffectCommands ; effect commands
-	db INFLICT_SLEEP ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_HYPNOSIS ; animation	
+	db ATK_ANIM_PSYCHIC_HIT ; animation	
 
 	db 1 ; retreat cost
 	db WR_DARKNESS ; weakness
@@ -1762,16 +1913,16 @@ GothitelleCard:
 
 	; attack 1
 	energy PSYCHIC, 1 ; energies
-	tx PsychicLockName ; name
-	tx PsychicLockDescription ; description
+	tx FutureAwareName ; name
+	tx FutureAwareDescription ; description
 	dw NONE ; description (cont)
 	db 20 ; damage
 	db DAMAGE_NORMAL ; category
-	dw PsychicLockEffectCommands ; effect commands
+	dw FutureAwareEffectCommands ; effect commands
 	db NONE ; flags 1
-	db FLAG_2_BIT_6 ; flags 2
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
 	db NONE ; flags 3
-	db 0
+	db 40
 	db ATK_ANIM_CONFUSE_RAY ; animation
 
 	; attack 2
@@ -2075,7 +2226,7 @@ DeinoCard:
 	db ATK_ANIM_PSYCHIC_HIT ; animation
 
 	; attack 1
-	energy COLORLESS, 1, DARKNESS, 1 ; energies
+	energy DARKNESS, 1, COLORLESS, 1 ; energies
 	tx TakeDownName ; name
 	tx ThunderJoltDescription ; description
 	dw NONE ; description (cont)
@@ -2199,6 +2350,106 @@ HydreigonCard:
 	tx HydreigonDescription ; description
 	db 0
 
+PoochyenaCard:
+	db TYPE_PKMN_DARKNESS ; type
+	gfx PoochyenaCardGfx ; gfx
+	tx PoochyenaName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw POOCHYENA
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx RoarName ; name
+	tx TerrorStrikeDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw ArbokTerrorStrikeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db SWITCH_OPPONENT_POKEMON ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy DARKNESS, 1, COLORLESS, 1 ; energies
+	tx EntrapName ; name
+	tx EntrapDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw EntrapCommands ; effect commands
+	db DRAW_CARD ; flags 1
+	db FLAG_2_BIT_6 ; flags 2
+	db NONE ; flags 3
+	db 1
+	db ATK_ANIM_NIGHTMARE ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	dw +10 ; weakness value (+/-)
+	db NONE ; resistance
+	dw -0 ; resistance value (+/-)
+	tx Gen3Text ; category
+	db 95 ; Pokedex number
+	db 28 ; level
+	tx PoochyenaDescription ; description
+	db 16
+
+MightyenaCard:
+	db TYPE_PKMN_DARKNESS ; type
+	gfx MightyenaCardGfx ; gfx
+	tx MightyenaName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw MIGHTYENA
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx PoochyenaName ; pre-evo name
+
+	; attack 1
+	energy DARKNESS, 1 ; energies
+	tx PackHuntingName ; name
+	tx PackHuntingDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw DarknessPkmnSearchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy DARKNESS, 2, COLORLESS, 1 ; energies
+	tx CrunchName ; name
+	tx CrunchDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CrunchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db FLAG_2_BIT_6 ; flags 2
+	db NONE ; flags 3
+	db 3
+	db ATK_ANIM_BIG_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	dw +30 ; weakness value (+/-)
+	db WR_PSYCHIC; resistance
+	dw -20 ; resistance value (+/-)
+	tx Gen3Text ; category
+	db 96 ; Pokedex number
+	db 51 ; level
+	tx MightyenaDescription ; description
+	db 0
+
 MurkrowCard:
 	db TYPE_PKMN_DARKNESS ; type
 	gfx MurkrowCardGfx ; gfx
@@ -2275,7 +2526,7 @@ HonchkrowCard:
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
-	energy DARKNESS, 3 ; energies
+	energy DARKNESS, 2, COLORLESS, 1 ; energies
 	tx BlackwingVengeanceName ; name
 	tx BlackwingVengeanceDescription ; description
 	dw NONE ; description (cont)
@@ -2379,7 +2630,7 @@ CascoonCard:
 	db ATK_ANIM_NONE ; animation
 
 	; attack 2
-	energy GRASS, 1, COLORLESS, 1 ; energies
+	energy DARKNESS, 1 ; energies
 	tx PoisonPowderName ; name
 	tx MayInflictPoisonDescription ; description
 	dw NONE ; description (cont)
@@ -2410,12 +2661,12 @@ DustoxCard:
 	db STAR ; rarity
 	db EVOLUTION | NONE ; sets
 	dw DUSTOX
-	db 80 ; hp
+	db 90 ; hp
 	db STAGE2 ; stage
 	tx CascoonName ; pre-evo name
 
 	; attack 1
-	energy GRASS, 1 ; energies
+	energy DARKNESS, 1 ; energies
 	tx SmogScreenName ; name
 	tx SmogScreenDescription ; description
 	dw NONE ; description (cont)
@@ -2429,7 +2680,7 @@ DustoxCard:
 	db ATK_ANIM_DARK_GAS ; animation
 
 	; attack 2
-	energy GRASS, 1, COLORLESS, 2 ; energies
+	energy DARKNESS, 1, COLORLESS, 2 ; energies
 	tx ChemicalScaleName ; name
 	tx ChemicalScaleDescription ; description
 	dw NONE ; description (cont)
@@ -2521,15 +2772,15 @@ DragalgeCard:
     dw NONE ; description (cont)
     db 0 ; damage
     db POKEMON_POWER ; category
-    dw DeepSleepEffectCommands ; effect commands
+    dw PoisonReefEffectCommands ; effect commands
     db NONE ; flags 1
     db NONE ; flags 2
     db NONE ; flags 3
     db 0
     db ATK_ANIM_PKMN_POWER_1
 
-	; attack 2
-	energy DARKNESS, 2 ; energies
+	; attack 1
+	energy DARKNESS, 1 ; energies
 	tx DragonsVenomName ; name
 	tx DragonsVenomDescription ; description
 	dw NONE ; description (cont)
@@ -2579,7 +2830,7 @@ SkorupiCard:
 	db NONE ; animation
 
 	; attack 2
-	energy COLORLESS, 1, DARKNESS, 1 ; energies
+	energy DARKNESS, 1, COLORLESS, 1 ; energies
 	tx DangerousClawName ; name
 	tx FoulGasDescription ; description
 	dw NONE ; description (cont)
@@ -2615,7 +2866,7 @@ DrapionCard:
 	tx SkorupiName ; pre-evo name
 
 	; attack 1
-	energy COLORLESS, 2, DARKNESS, 1, ; energies
+	energy DARKNESS, 1, COLORLESS, 2  ; energies
 	tx WrackdownName ; name
 	tx WrackdownDescription ; description
 	dw NONE ; description (cont)
@@ -2665,7 +2916,7 @@ VenipedeCard:
 	dw NONE ; pre-evo name
 
 	; attack 1
-	energy DARKNESS, 1, ; energies
+	energy DARKNESS, 1  ; energies
 	tx PoisonStingName ; name
 	tx MayInflictPoisonDescription ; description
 	dw NONE ; description (cont)
@@ -2904,6 +3155,56 @@ MalamarCard:
 	tx MalamarDescription ; description
 	db 0
 
+SableyeCard:
+	db TYPE_PKMN_DARKNESS ; type
+	gfx SableyeCardGfx ; gfx
+	tx SableyeName ; name
+	db CIRCLE ; rarity
+	db EVOLUTION | NONE ; sets
+	dw SABLEYE
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx LuckyFindName ; name
+	tx LuckyFindDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LuckyFindEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_GLOW_EFFECT ; animation
+
+	; attack 2
+	energy DARKNESS, 1, COLORLESS, 1 ; energies
+	tx CollectingProwessName ; name
+	tx CollectingProwessDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw CollectingProwessEffectCommands ; effect commands
+	db DRAW_CARD ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PUNCH ; animation
+
+	db 1 ; retreat cost
+	db WR_PSYCHIC ; weakness
+	dw +20 ; weakness value (+/-)
+	db WR_FIGHTING ; resistance
+	dw -20 ; resistance value (+/-)
+	tx Gen5Text ; category
+	db 16 ; Pokedex number
+	db 29 ; level
+	tx SableyeDescription ; description
+	db 16
+
 ZubatCard:
 	db TYPE_PKMN_DARKNESS ; type
 	gfx ZubatCardGfx ; gfx
@@ -2917,31 +3218,31 @@ ZubatCard:
 
 	; attack 1
 	energy COLORLESS, 1 ; energies
-	tx LeechLifeName ; name
-	tx LeechLifeDescription ; description
+	tx HauntName ; name
+	tx HauntDescription ; description
 	dw NONE ; description (cont)
-	db 10 ; damage
-	db DAMAGE_NORMAL ; category
-	dw LeechLifeEffectCommands ; effect commands
-	db NONE ; flags 1
-	db HEAL_USER ; flags 2
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw HauntEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
+	db NONE ; flags 2
 	db NONE ; flags 3
-	db 3
-	db ATK_ANIM_DRAIN ; animation
+	db 0
+	db ATK_ANIM_HYPNOSIS ; animation
 
 	; attack 2
 	energy DARKNESS, 1 ; energies
-	tx SkillDiveName ; name
-	tx SparkDescription ; description
+	tx PainAmplifierName ; name
+	tx PainAmplifierDescription ; description
 	dw NONE ; description (cont)
-	db 10 ; damage
-	db DAMAGE_NORMAL ; category
-	dw SparkEffectCommands ; effect commands
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw PainAmplifierEffectCommands ; effect commands
 	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 10
-	db ATK_ANIM_QUICK_ATTACK ; animation
+	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	db 0 ; retreat cost
 	db WR_PSYCHIC ; weakness
@@ -3066,7 +3367,7 @@ CroagunkCard:
 	dw NONE ; pre-evo name
 
 	; attack 1
-	energy DARKNESS, 1, ; energies
+	energy DARKNESS, 1  ; energies
 	tx PoisonStingName ; name
 	tx MayInflictPoisonDescription ; description
 	dw NONE ; description (cont)
@@ -3130,11 +3431,11 @@ ToxicroakCard:
 	db ATK_ANIM_TOXIC ; animation
 
 	; attack 2
-	energy COLORLESS, 1, DARKNESS, 2 ; energies
+	energy DARKNESS, 1, COLORLESS, 1 ; energies
 	tx PoisonBoostName ; name
 	tx PoisonBoostDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 20 ; damage
 	db DAMAGE_PLUS ; category
 	dw PoisonBoostEffectCommands ; effect commands
 	db NONE ; flags 1
@@ -3216,7 +3517,7 @@ WeavileCard:
 	tx SneaselName ; pre-evo name
 
 	; attack 1
-	energy DARKNESS, 1,; energies
+	energy DARKNESS, 1 ; energies
 	tx MercilessName ; name
 	tx MercilessDescription ; description
 	dw NONE ; description (cont)
@@ -3230,7 +3531,7 @@ WeavileCard:
 	db ATK_ANIM_QUICK_ATTACK ; animation
 
 	; attack 2
-	energy COLORLESS, 1, DARKNESS, 2 ; energies
+	energy DARKNESS, 2, COLORLESS, 1 ; energies
 	tx DarkPulseName ; name
 	tx DarkPulseDescription ; description
 	dw NONE ; description (cont)
@@ -3529,8 +3830,8 @@ GengarCard:
     db 0
     db ATK_ANIM_PKMN_POWER_1
 
-	; attack 3
-	energy DARKNESS, 2, COLORLESS, 1, ; energies
+	; attack 2
+	energy DARKNESS, 2, COLORLESS, 1  ; energies
 	tx PoltergeistName ; name
 	tx PoltergeistDescription ; description
 	dw NONE ; description (cont)
@@ -3680,15 +3981,15 @@ ClodsireCard:
 	db ATK_ANIM_TOXIC ; animation
 
 	; attack 2
-	energy DARKNESS, 1, COLORLESS, 2 ; energies
+	energy DARKNESS, 1, COLORLESS, 1 ; energies
 	tx MuddyHammerName; name
 	tx MuddyHammerDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 20 ; damage
 	db DAMAGE_NORMAL ; category
 	dw MuddyHammerEffectCommands ; effect commands
 	db NONE ; flags 1
-	db NONE ; flags 2
+	db HEAL_USER ; flags 2
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_BIG_HIT ; animation
@@ -4279,56 +4580,208 @@ SuperRodCard:
 	tx SuperRodDescription ; description
 	tx SuperRodDescription2 ; description (cont)
 
-RayquazaCard:
-	db TYPE_PKMN_COLORLESS ; type
-	gfx RayquazaCardGfx ; gfx
-	tx RayquazaName ; name
-	db PROMOSTAR ; rarity
-	db PROMOTIONAL | PRO ; sets
-	dw RAYQUAZA
-	db 80 ; hp
+;Metal
+
+AronCard:
+	db TYPE_PKMN_METAL ; type
+	gfx AronCardGfx ; gfx
+	tx AronName ; name
+	db CIRCLE ; rarity
+	db EVOLUTION | NONE ; sets
+	dw ARON
+	db 60 ; hp
 	db BASIC ; stage
 	dw NONE ; pre-evo name
 
 	; attack 1
 	energy COLORLESS, 1 ; energies
-	tx DragonPulseName ; name
-	tx DragonPulseDescription ; description
+	tx MountainEaterName ; name
+	tx MountainEaterDescription ; description
 	dw NONE ; description (cont)
-	db 10 ; damage
-	db DAMAGE_PLUS ; category
-	dw DragonPulseEffectCommands ; effect commands
-	db NONE ; flags 1
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw MountainEaterEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_QUICK_ATTACK ; animation
+	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	; attack 2
-	energy COLORLESS, 4 ; energies
-	tx EmeraldBreakName ; name
-	tx DoTheWaveDescription ; description
+	energy METAL, 1 ; energies
+	tx SteelTackleName ; name
+	tx SteelTackleDescription ; description
 	dw NONE ; description (cont)
 	db 10 ; damage
-	db DAMAGE_PLUS ; category
-	dw WigglytuffDoTheWaveEffectCommands ; effect commands
+	db DAMAGE_NORMAL ; category
+	dw SteelTackleEffectCommands ; effect commands
 	db NONE ; flags 1
-	db ATTACHED_ENERGY_BOOST_F ; flags 2
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_HIT ; animation
 
 	db 2 ; retreat cost
-	db NONE ; weakness
-	dw +0 ; weakness value (+/-)
+	db WR_FIGHTING ; weakness
+	dw +10 ; weakness value (+/-)
 	db NONE ; resistance
 	dw -0 ; resistance value (+/-)
 	tx Gen3Text ; category
-	db 195 ; Pokedex number
-	db 95 ; level
-	tx RayquazaDescription ; description
-	db 3
-;Metal
+	db 152 ; Pokedex number
+	db 15 ; level
+	tx AronDescription ; description
+	db 16
+
+LaironCard:
+	db TYPE_PKMN_METAL ; type
+	gfx LaironCardGfx ; gfx
+	tx LaironName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw LAIRON
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx AronName ; pre-evo name
+
+	; attack 1
+	energy METAL, 1, COLORLESS, 1 ; energies
+	tx SteelWingName ; name
+	tx SteelWingDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MinimizeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy METAL, 2, COLORLESS, 1 ; energies
+	tx MetallicStrikesName ; name
+	tx MetallicStrikesDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_X ; category
+	dw MetallicStrikesEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NEEDLES ; animation
+
+	db 3 ; retreat cost
+	db WR_FIGHTING ; weakness
+	dw +20 ; weakness value (+/-)
+	db WR_DARKNESS ; resistance
+	dw -20 ; resistance value (+/-)
+	tx Gen3Text ; category
+	db 153 ; Pokedex number
+	db 37 ; level
+	tx LaironDescription ; description
+	db 16
+
+AggronCard:
+	db TYPE_PKMN_METAL ; type
+	gfx AggronCardGfx ; gfx
+	tx AggronName ; name
+	db STAR ; rarity
+	db EVOLUTION | NONE ; sets
+	dw AGGRON
+	db 110 ; hp
+	db STAGE2 ; stage
+	tx LaironName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx IronWillName ; name
+	tx IronWillDescription ; description
+	tx AbilityCondition ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw FightingFuryEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	; attack 2
+	energy METAL, 2, COLORLESS, 2 ; energies
+	tx HeavySlamName ; name
+	tx HeavySlamDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_PLUS ; category
+	dw HeavySlamEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BIG_HIT ; animation
+
+	db 4 ; retreat cost
+	db WR_FIGHTING ; weakness
+	dw +30 ; weakness value (+/-)
+	db WR_DARKNESS ; resistance
+	dw -30 ; resistance value (+/-)
+	tx Gen3Text ; category
+	db 154 ; Pokedex number
+	db 64 ; level
+	tx AggronDescription ; description
+	db 0
+
+DurantCard:
+	db TYPE_PKMN_METAL ; type
+	gfx DurantCardGfx ; gfx
+	tx DurantName ; name
+	db DIAMOND ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw DURANT
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy METAL, 1 ; energies
+	tx IronGripName ; name
+	tx MayInflictParalysisDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw Paralysis50PercentEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT_EFFECT ; animation
+
+	; attack 2
+	energy METAL, 2 ; energies
+	tx DevourName ; name
+	tx DevourDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw DevourEffectEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH_F ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SMALL_FLAME ; animation
+
+	db 1 ; retreat cost
+	db WR_FIRE ; weakness
+	dw +20 ; weakness value (+/-)
+	db NONE ; resistance
+	dw -0 ; resistance value (+/-)
+	tx Gen5Text ; category
+	db 51 ; Pokedex number
+	db 28 ; level
+	tx DurantDescription ; description
+	db 16
+
 OnixCard:
 	db TYPE_PKMN_METAL ; type
 	gfx OnixCardGfx ; gfx
@@ -4405,7 +4858,7 @@ SteelixCard:
 	db ATK_ANIM_HIT ; animation
 
 	; attack 2
-	energy METAL, 2, COLORLESS, 2, ; energies
+	energy METAL, 2, COLORLESS, 2  ; energies
 	tx IronTailName ; name
 	tx IronTailDescription ; description
 	dw NONE ; description (cont)
@@ -4491,21 +4944,21 @@ EscavalierCard:
 	tx KarrablastName ; pre-evo name
 
 	; attack 1
-	energy METAL, 1, COLORLESS, 1 ; energies
-	tx TwineedleName ; name
-	tx TwineedleDescription ; description
+	energy METAL, 1 ; energies
+	tx DiscerningSpearName ; name
+	tx DiscerningSpearDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
-	db DAMAGE_X ; category
-	dw TwineedleEffectCommands ; effect commands
-	db INFLICT_POISON ; flags 1
+	db 40 ; damage
+	db DAMAGE_NORMAL ; category
+	dw DiscerningSpearEffectCommands ; effect commands
+	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_NEEDLES ; animation
 
 	; attack 2
-	energy COLORLESS, 1, METAL, 2 ; energies
+	energy METAL, 2, COLORLESS, 1 ; energies
 	tx IronTackleName ; name
 	tx IronTackleDescription ; description
 	dw NONE ; description (cont)
@@ -4555,7 +5008,7 @@ FerroseedCard:
 	db ATK_ANIM_HIT ; animation
 
 	; attack 2
-	energy METAL, 1, COLORLESS, 1, ; energies
+	energy METAL, 1, COLORLESS, 1  ; energies
 	tx PinMissileName ; name
 	tx TripleAttackX20Description ; description
 	dw NONE ; description (cont)
@@ -4597,7 +5050,7 @@ FerrothornCard:
 	tx AbilityCondition2 ; description (cont)
 	db 0 ; damage
 	db POKEMON_POWER ; category
-	dw OmanyteClairvoyanceEffectCommands ; effect commands
+	dw GabiteClairvoyanceEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
@@ -4704,7 +5157,8 @@ PerrserkerCard:
 	db 2
 	db ATK_ANIM_HIT ; animation
 
-	energy COLORLESS, 1, METAL, 2 ; energies
+	; attack 2
+	energy METAL, 2, COLORLESS, 1 ; energies
 	tx TreasureRushName ; name
 	tx TreasureRushNameDescription ; description
 	dw NONE ; description (cont)
@@ -4782,7 +5236,7 @@ CopperajahCard:
 	db TYPE_PKMN_METAL ; type
 	gfx CopperajahCardGfx ; gfx
 	tx CopperajahName ; name
-	db STAR ; rarity
+	db DIAMOND ; rarity
 	db LABORATORY | NONE ; sets
 	dw COPPERAJAH
 	db 100 ; hp
@@ -4854,7 +5308,7 @@ BeldumCard:
 	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	; attack 2
-	energy COLORLESS, 1, METAL, 1 ; energies
+	energy METAL, 1, COLORLESS, 1 ; energies
 	tx TakeDownName ; name
 	tx ThunderJoltDescription ; description
 	dw NONE ; description (cont)
@@ -4890,7 +5344,7 @@ MetangCard:
 	tx BeldumName ; pre-evo name
 
 	; attack 1
-	energy METAL, 1 ; energies
+	energy COLORLESS, 1 ; energies
 	tx ComputingProwessName ; name
 	tx ComputingProwessDescription ; description
 	dw NONE ; description (cont)
@@ -4904,11 +5358,11 @@ MetangCard:
 	db ATK_ANIM_GLOW_EFFECT	 ; animation
 	
 	; attack 2
-	energy METAL, 1, COLORLESS, 2 ; energies
+	energy METAL, 1, COLORLESS, 1 ; energies
 	tx PsychicName ; name
 	tx PsychicDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 20 ; damage
 	db DAMAGE_PLUS ; category
 	dw MewtwoPsychicEffectCommands ; effect commands
 	db NONE ; flags 1
@@ -4935,34 +5389,34 @@ MetagrossCard:
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
 	dw METAGROSS
-	db 120 ; hp
+	db 110 ; hp
 	db STAGE2 ; stage
 	tx MetangName ; pre-evo name
 
 	; attack 1
-	energy METAL, 1, COLORLESS, 1 ; energies
-	tx MetalReversalName ; name
-	tx MetalReversalDescription ; description
-	dw NONE ; description (cont)
-	db 30 ; damage
-	db DAMAGE_NORMAL ; category
-	dw BossOrdersEffectCommands ; effect commands
-	db NONE ; flags 1
+	energy 0 ; energies
+	tx TelepassName ; name
+	tx TelepassDescription ; description
+	tx AbilityCondition ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw TelepassEffectCommands ; effect commands
+	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_HIT ; animation
+	db ATK_ANIM_PKMN_POWER_1 ; animation
 	
 	; attack 2
-	energy METAL, 1, COLORLESS, 2, ; energies
-	tx MeteorMashName ; RequiemName
+	energy METAL, 2, COLORLESS, 1  ; energies
+	tx MeteorMashName ; name
 	tx MeteorMashDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 40 ; damage
 	db DAMAGE_PLUS ; category
 	dw MeteorMashEffectCommands ; effect commands
 	db NONE ; flags 1
-	db NONE ; flags 2
+	db INFLICT_CONFUSION ; flags 2
 	db NONE ; flags 3
 	db 0
 	db ATK_ANIM_PUNCH ; animation
@@ -5076,6 +5530,106 @@ BisharpCard:
 	db 95 ; Pokedex number
 	db 52 ; level
 	tx BisharpDescription ; description
+	db 0
+
+PinecoCard:
+	db TYPE_PKMN_METAL ; type
+	gfx PinecoCardGfx ; gfx
+	tx PinecoName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	dw PINECO
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx RecycleName ; name
+	tx RecycleDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw RecycleEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	; attack 2
+	energy COLORLESS, 3 ; energies
+	tx PinMissileName ; name
+	tx TripleAttackX20Description ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_X ; category
+	dw PerrserkerFurySwipesEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NEEDLES ; animation
+
+	db 2 ; retreat cost
+	db WR_FIRE ; weakness
+	dw +10 ; weakness value (+/-)
+	db NONE ; resistance
+	dw -0 ; resistance value (+/-)
+	tx Gen2Text ; category
+	db 95 ; Pokedex number
+	db 24 ; level
+	tx PinecoDescription ; description
+	db 16
+
+ForretressCard:
+	db TYPE_PKMN_METAL ; type
+	gfx ForretressCardGfx ; gfx
+	tx ForretressName ; name
+	db DIAMOND ; rarity
+	db LABORATORY | NONE ; sets
+	dw FORRETRESS
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx PinecoName ; pre-evo name
+
+	; attack 1
+	energy METAL, 1 ; energies
+	tx RapidSpinName ; name
+	tx TeleportDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db RESIDUAL ; category
+	dw ExeggutorTeleportEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_QUICK_ATTACK ; animation
+
+	; attack 2
+	energy METAL, 3, COLORLESS, 1 ; energies
+	tx SelfdestructName ; name
+	tx WeezingsSelfdestructDescription ; description
+	dw NONE ; description (cont)
+	db 80 ; damage
+	db DAMAGE_NORMAL ; category
+	dw Selfdestruct60DMGEffectCommands ; effect commands
+	db HIGH_RECOIL ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 80
+	db ATK_ANIM_SELFDESTRUCT ; animation
+
+	db 2 ; retreat cost
+	db WR_FIRE ; weakness
+	dw +20 ; weakness value (+/-)
+	db WR_PSYCHIC ; resistance
+	dw -20 ; resistance value (+/-)
+	tx Gen2Text ; category
+	db 95 ; Pokedex number
+	db 44 ; level
+	tx ForretressDescription ; description
 	db 0
 
 TinkatinkCard:
@@ -5240,7 +5794,7 @@ ScizorCard:
 	tx ScytherName ; pre-evo name
 
 	; attack 1
-	energy COLORLESS, 1, METAL, 1 ; energies
+	energy METAL, 1, COLORLESS, 1 ; energies
 	tx SteelWingName ; name
 	tx SteelWingDescription ; description
 	dw NONE ; description (cont)
@@ -5254,7 +5808,7 @@ ScizorCard:
 	db ATK_ANIM_HIT ; animation
 
 	; attack 2
-	energy COLORLESS, 2, GRASS, 1 ; energies
+	energy GRASS, 1, COLORLESS, 2 ; energies
 	tx XScissorName ; name
 	tx XScissorDescription ; description
 	dw NONE ; description (cont)
@@ -5354,7 +5908,7 @@ DoubladeCard:
 	db ATK_ANIM_DARK_MIND ; animation
 
 	; attack 2
-	energy COLORLESS, 2, METAL, 1 ; energies
+	energy METAL, 1, COLORLESS, 2 ; energies
 	tx DualBladesName ; name
 	tx TripleAttackX20Description ; description
 	dw NONE ; description (cont)
@@ -5491,30 +6045,30 @@ MelmetalCard:
 
 	; attack 1
 	energy METAL, 1, COLORLESS, 1 ; energies
-	tx DigDrainName ; name
-	tx ButterfreesMegaDrainDescription ; description
+	tx DoubleIronBashName ; name
+	tx DoubleIronBashDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
-	db DAMAGE_NORMAL ; category
-	dw AbsorbEffectCommands ; effect commands
+	db 20 ; damage
+	db DAMAGE_X ; category
+	dw DoubleIronBashEffectCommands ; effect commands
 	db NONE ; flags 1
-	db HEAL_USER ; flags 2
+	db NONE ; flags 2
 	db NONE ; flags 3
 	db 2
-	db ATK_ANIM_DRAIN ; animation
+	db ATK_ANIM_PUNCH ; animation
 
 	; attack 2
 	energy METAL, 2, COLORLESS, 2 ; energies
-	tx AdamantinePressName ; name
-	tx AdamantinePressDescription ; description
+	tx LiquidMetalName ; name
+	tx LiquidMetalDescription ; description
 	dw NONE ; description (cont)
-	db 60 ; damage
+	db 40 ; damage
 	db DAMAGE_NORMAL ; category
-	dw AdamantinePressEffectCommands ; effect commands
+	dw LiquidMetalEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
 	db NONE ; flags 3
-	db 30
+	db 40
 	db ATK_ANIM_HIT ; animation
 
 	db 4 ; retreat cost
@@ -5526,156 +6080,6 @@ MelmetalCard:
 	db 145 ; Pokedex number
 	db 88 ; level
 	tx MelmetalDescription ; description
-	db 0
-
-AronCard:
-	db TYPE_PKMN_METAL ; type
-	gfx AronCardGfx ; gfx
-	tx AronName ; name
-	db CIRCLE ; rarity
-	db EVOLUTION | NONE ; sets
-	dw ARON
-	db 60 ; hp
-	db BASIC ; stage
-	dw NONE ; pre-evo name
-
-	; attack 1
-	energy COLORLESS, 1 ; energies
-	tx MountainEaterName ; name
-	tx MountainEaterDescription ; description
-	dw NONE ; description (cont)
-	db 0 ; damage
-	db RESIDUAL ; category
-	dw MountainEaterEffectCommands ; effect commands
-	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_GLOW_EFFECT ; animation
-
-	; attack 2
-	energy METAL, 1 ; energies
-	tx SteelTackleName ; name
-	tx SteelTackleDescription ; description
-	dw NONE ; description (cont)
-	db 10 ; damage
-	db DAMAGE_NORMAL ; category
-	dw SteelTackleEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_HIT ; animation
-
-	db 2 ; retreat cost
-	db WR_FIGHTING ; weakness
-	dw +10 ; weakness value (+/-)
-	db NONE ; resistance
-	dw -0 ; resistance value (+/-)
-	tx Gen3Text ; category
-	db 152 ; Pokedex number
-	db 15 ; level
-	tx AronDescription ; description
-	db 16
-
-LaironCard:
-	db TYPE_PKMN_METAL ; type
-	gfx LaironCardGfx ; gfx
-	tx LaironName ; name
-	db DIAMOND ; rarity
-	db EVOLUTION | NONE ; sets
-	dw LAIRON
-	db 80 ; hp
-	db STAGE1 ; stage
-	tx AronName ; pre-evo name
-
-	; attack 1
-	energy COLORLESS, 1, METAL, 1 ; energies
-	tx SteelWingName ; name
-	tx SteelWingDescription ; description
-	dw NONE ; description (cont)
-	db 20 ; damage
-	db DAMAGE_NORMAL ; category
-	dw MinimizeEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
-	db NONE ; flags 3
-	db 10
-	db ATK_ANIM_HIT ; animation
-
-	; attack 2
-	energy METAL, 2, COLORLESS, 1 ; energies
-	tx MetallicStrikesName ; name
-	tx MetallicStrikesDescription ; description
-	dw NONE ; description (cont)
-	db 20 ; damage
-	db DAMAGE_X ; category
-	dw MetallicStrikesEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_NEEDLES ; animation
-
-	db 3 ; retreat cost
-	db WR_FIGHTING ; weakness
-	dw +20 ; weakness value (+/-)
-	db WR_DARKNESS ; resistance
-	dw -20 ; resistance value (+/-)
-	tx Gen3Text ; category
-	db 153 ; Pokedex number
-	db 37 ; level
-	tx LaironDescription ; description
-	db 16
-
-AggronCard:
-	db TYPE_PKMN_METAL ; type
-	gfx AggronCardGfx ; gfx
-	tx AggronName ; name
-	db STAR ; rarity
-	db EVOLUTION | NONE ; sets
-	dw AGGRON
-	db 110 ; hp
-	db STAGE2 ; stage
-	tx LaironName ; pre-evo name
-
-	; attack 1
-	energy 0 ; energies
-	tx IronWillName ; name
-	tx IronWillDescription ; description
-	tx AbilityCondition ; description (cont)
-	db 0 ; damage
-	db POKEMON_POWER ; category
-	dw DefenderSearchEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_PKMN_POWER_1 ; animation
-
-	; attack 2
-	energy METAL, 2, COLORLESS, 2 ; energies
-	tx HeavySlamName ; name
-	tx HeavySlamDescription ; description
-	dw NONE ; description (cont)
-	db 30 ; damage
-	db DAMAGE_PLUS ; category
-	dw HeavySlamEffectCommands ; effect commands
-	db NONE ; flags 1
-	db NONE ; flags 2
-	db NONE ; flags 3
-	db 0
-	db ATK_ANIM_BIG_HIT ; animation
-
-	db 4 ; retreat cost
-	db WR_FIGHTING ; weakness
-	dw +30 ; weakness value (+/-)
-	db WR_DARKNESS ; resistance
-	dw -30 ; resistance value (+/-)
-	tx Gen3Text ; category
-	db 154 ; Pokedex number
-	db 64 ; level
-	tx AggronDescription ; description
 	db 0
 
 BronzorCard:
@@ -5690,12 +6094,12 @@ BronzorCard:
 	dw NONE ; pre-evo name
 
 	; attack 1
-	energy COLORLESS, 1 ; energies
+	energy 0 ; energies
 	tx MirrorDrawName ; name
 	tx MirrorDrawDescription ; description
 	dw NONE ; description (cont)
 	db 0 ; damage
-	db RESIDUAL ; category
+	db COSTLESS ; category
 	dw MirrorDrawEffectCommands ; effect commands
 	db DAMAGE_TO_OPPONENT_BENCH ; flags 1
 	db NONE ; flags 2
@@ -5754,18 +6158,18 @@ BronzongCard:
 	db ATK_ANIM_PKMN_POWER_1 ; animation
 
 	; attack 2
-	energy METAL, 2, COLORLESS, 1 ; energies
-	tx GyroBallName ; name
-	tx GaleDescription ; description
+	energy METAL, 1, COLORLESS, 1 ; energies
+	tx AmnesiaName ; name
+	tx PoliwhirlsAmnesiaDescription ; description
 	dw NONE ; description (cont)
-	db 30 ; damage
+	db 20 ; damage
 	db DAMAGE_NORMAL ; category
-	dw PidgeotGaleEffectCommands ; effect commands
+	dw AmnesiaEffectCommands ; effect commands
 	db NONE ; flags 1
-	db SWITCH_OPPONENT_POKEMON | FLAG_2_BIT_7 ; flags 2
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
 	db NONE ; flags 3
 	db 0
-	db ATK_ANIM_GLOW_ATTACK ; animation
+	db ATK_ANIM_AMNESIA ; animation
 
 	db 3 ; retreat cost
 	db WR_PSYCHIC ; weakness
@@ -5854,13 +6258,13 @@ SandslashCard:
 	db ATK_ANIM_GLOW_EFFECT ; animation
 
 	; attack 1
-	energy METAL, 1, COLORLESS, 2 ; energies
+	energy METAL, 1, COLORLESS, 1 ; energies
 	tx SmashTurnName ; name
-	tx TeleportDescription ; description
+	tx SmashTurnDescription ; description
 	dw NONE ; description (cont)
-	db 40 ; damage
+	db 30 ; damage
 	db DAMAGE_NORMAL ; category
-	dw ExeggutorTeleportEffectCommands ; effect commands
+	dw SmashTurnEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
 	db NONE ; flags 3
@@ -5954,7 +6358,7 @@ GholdengoCard:
 	db ATK_ANIM_NONE ; animation
 
 	; attack 2
-	energy COLORLESS, 1, METAL, 2 ; energies
+	energy METAL, 2, COLORLESS, 1 ; energies
 	tx AllYouCanGrabName ; name
 	tx AllYouCanGrabDescription ; description
 	dw NONE ; description (cont)
@@ -5990,7 +6394,7 @@ SkarmoryCard:
 	dw NONE ; pre-evo name
 
 	; attack 1
-	energy COLORLESS, 1, ; energies
+	energy COLORLESS, 1  ; energies
 	tx TradeName ; name
 	tx TradeDescription ; description
 	dw NONE ; description (cont)
@@ -6176,6 +6580,106 @@ KlinklangCard:
 	db 154 ; Pokedex number
 	db 73 ; level
 	tx KlinklangDescription ; description
+	db 0
+
+ShieldonCard:
+	db TYPE_PKMN_METAL ; type
+	gfx ShieldonCardGfx ; gfx
+	tx ShieldonName ; name
+	db CIRCLE ; rarity
+	db LOST_ISLE | NONE ; sets
+	dw SHIELDON
+	db 60 ; hp
+	db STAGE1 ; stage
+	tx MysteriousFossilName ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx FastEvolutionName ; name
+	tx FastEvolutionDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw EvolutionPkmnSearchEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	; attack 2
+	energy FIGHTING, 2 ; energies
+	tx LeechLifeName ; name
+	tx LeechLifeDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw LeechLifeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db HEAL_USER ; flags 2
+	db NONE ; flags 3
+	db 3
+	db ATK_ANIM_DRAIN ; animation
+
+	db 1 ; retreat cost
+	db WR_GRASS ; weakness
+	dw +10 ; weakness value (+/-)
+	db WR_FIRE ; resistance
+	dw -10 ; resistance value (+/-)
+	tx Gen1Text ; category
+	db 146 ; Pokedex number
+	db 16 ; level
+	tx ShieldonDescription ; description
+	db 16
+
+BastiodonCard:
+	db TYPE_PKMN_METAL ; type
+	gfx BastiodonCardGfx ; gfx
+	tx BastiodonName ; name
+	db STAR ; rarity
+	db LOST_ISLE | NONE ; sets
+	dw BASTIODON
+	db 100 ; hp
+	db STAGE2 ; stage
+	tx ShieldonName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx PrimalAuraName ; name
+	tx PrimalAuraDesription ; description
+	tx AbilityCondition2 ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw MukToxicGasEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy FIGHTING, 2, COLORLESS, 1 ; energies
+	tx SharpSickleName ; name
+	tx SharpSickleDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_PLUS ; category
+	dw KabitopsEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 2
+	db ATK_ANIM_SLASH ; animation
+
+	db 4 ; retreat cost
+	db WR_FIGHTING ; weakness
+	dw +30 ; weakness value (+/-)
+	db WR_DARKNESS ; resistance
+	dw -20 ; resistance value (+/-)
+	tx Gen1Text ; category
+	db 147 ; Pokedex number
+	db 60 ; level
+	tx BastiodonDescription ; description
 	db 0
 
 JirachiCard:
@@ -6691,12 +7195,12 @@ TogeticCard:
 	tx TogepiName ; pre-evo name
 
 	; attack 1
-	energy COLORLESS, 1 ; energies
+	energy 0 ; energies
 	tx EnergyPresentName ; name
 	tx EnergyPresentDescription ; description
 	dw NONE ; description (cont)
 	db 0 ; damage
-	db RESIDUAL ; category
+	db COSTLESS ; category
 	dw EnergyPresentEffectCommands ; effect commands
 	db NONE ; flags 1
 	db NONE ; flags 2
@@ -6828,6 +7332,56 @@ CyclizarCard:
 	db 32 ; level
 	tx CyclizarDescription ; description
 	db 0
+
+ZangooseCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx ZangooseCardGfx ; gfx
+	tx ZangooseName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	dw ZANGOOSE
+	db 60 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx BeamName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_BEAM ; animation
+
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx DataRetrievalName ; name
+	tx EeeekDescription ; description
+	dw NONE ; description (cont)
+	db 0 ; damage
+	db RESIDUAL ; category
+	dw ShuffleHandThenDraw4EffectCommands ; effect commands
+	db DRAW_CARD ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+
+	db 1 ; retreat cost
+	db WR_FIGHTING ; weakness
+	dw +10 ; weakness value (+/-)
+	db NONE ; resistance
+	dw -0 ; resistance value (+/-)
+	tx Gen1Text ; category
+	db 137 ; Pokedex number
+	db 12 ; level
+	tx ZangooseDescription ; description
+	db 16
 
 StuffulName:
 	db TYPE_PKMN_COLORLESS ; type
@@ -7579,6 +8133,106 @@ PorygonZCard:
 	tx PorygonZDescription ; description
 	db 0
 
+NoibatCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx NoibatCardGfx ; gfx
+	tx NoibatName ; name
+	db CIRCLE ; rarity
+	db EVOLUTION | NONE ; sets
+	dw NOIBAT
+	db 40 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx FuryAttackName ; name
+	tx DoubleAttackX10Description ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_X ; category
+	dw DoduoFuryAttackEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_MULTIPLE_SLASH ; animation
+
+	; attack 2
+	energy COLORLESS, 2 ; energies
+	tx WhirlwindName ; name
+	tx WhirlwindDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw WhirlwindEffectCommands ; effect commands
+	db NONE ; flags 1
+	db SWITCH_OPPONENT_POKEMON ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_WHIRLWIND ; animation
+
+	db 0 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	dw +10 ; weakness value (+/-)
+	db WR_FIGHTING ; resistance
+	dw -10 ; resistance value (+/-)
+	tx Gen6Text ; category
+	db 192 ; Pokedex number
+	db 40 ; level
+	tx DoduoDescription ; description
+	db 16
+
+NoivernCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx NoivernCardGfx ; gfx
+	tx NoivernName ; name
+	db DIAMOND ; rarity
+	db EVOLUTION | NONE ; sets
+	dw NOIVERN
+	db 70 ; hp
+	db STAGE1 ; stage
+	tx NoibatName ; pre-evo name
+
+	; attack 1
+	energy 0 ; energies
+	tx RetreatAidName ; name
+	tx RetreatAidDescription ; description
+	tx AbilityCondition2 ; description (cont)
+	db 0 ; damage
+	db POKEMON_POWER ; category
+	dw DodrioRetreatAidEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_PKMN_POWER_1 ; animation
+
+	; attack 2
+	energy COLORLESS, 3 ; energies
+	tx SkyDropName ; name
+	tx SkyDropDescription ; description
+	dw NONE ; description (cont)
+	db 50 ; damage
+	db DAMAGE_MINUS ; category
+	dw SkyDropEffectCommands ; effect commands
+	db NONE ; flags 1
+	db FLAG_2_BIT_7 ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 1 ; retreat cost
+	db WR_LIGHTNING ; weakness
+	dw +20 ; weakness value (+/-)
+	db WR_FIGHTING ; resistance
+	dw -20 ; resistance value (+/-)
+	tx Gen6Text ; category
+	db 193 ; Pokedex number
+	db 68 ; level
+	tx DodrioDescription ; description
+	db 1
+
 GoomyCard:
 	db TYPE_PKMN_COLORLESS ; type
 	gfx GoomyCardGfx ; gfx
@@ -7705,7 +8359,7 @@ GoodraCard:
 	db ATK_ANIM_NONE ; animation
 
 	; attack 2
-	energy WATER, 2, COLORLESS,2, ; energies
+	energy WATER, 2, COLORLESS,2  ; energies
 	tx DoubleEdgeName ; name
 	tx DoubleEdgeDescription ; description
 	dw NONE ; description (cont)
@@ -7727,6 +8381,158 @@ GoodraCard:
 	db 209 ; Pokedex number
 	db 75 ; level
 	tx LugiaDescription ; description
+	db 0
+
+BagonCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx BagonCardGfx ; gfx
+	tx BagonName ; name
+	db CIRCLE ; rarity
+	db MYSTERY | NONE ; sets
+	dw BAGON
+	db 50 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx HeadbuttName ; name
+	dw NONE ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_NORMAL ; category
+	dw NONE ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+	
+	; attack 2
+	energy COLORLESS, 1 ; energies
+	tx DraconicDreamsName ; name
+	tx DraconicDreamsDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db DAMAGE_NORMAL ; category
+	dw DraconicEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 3
+	db ATK_ANIM_GLOW_ATTACK ; animation
+
+	db 1 ; retreat cost
+	db WR_WATER ; weakness
+	dw +10 ; weakness value (+/-)
+	db NONE ; resistance
+	dw -0 ; resistance value (+/-)
+	tx Gen3Text ; category
+	db 64 ; Pokedex number
+	db 18 ; level
+	tx BagonDescription ; description
+	db 16
+
+ShelgonCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx ShelgonCardGfx ; gfx
+	tx ShelgonName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw SHELGON
+	db 80 ; hp
+	db STAGE1 ; stage
+	tx BagonName ; pre-evo name
+
+	; attack 1
+	energy WATER, 1, COLORLESS, 1 ; energies
+	tx ProtectChargeName ; name
+	tx ProtectChargeDescription ; description
+	dw NONE ; description (cont)
+	db 20 ; damage
+	db RESIDUAL ; category
+	dw ProtectChargeEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NULLIFY_OR_WEAKEN_ATTACK ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_NONE ; animation
+	
+	; attack 2
+	energy FIRE, 1, COLORLESS, 1 ; energies
+	tx DragonbreathName ; name
+	tx MayInflictParalysisDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw Paralysis50PercentEffectCommands ; effect commands
+	db INFLICT_PARALYSIS ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_SMALL_FLAME ; animation
+
+	db 2 ; retreat cost
+	db WR_WATER ; weakness
+	dw +20 ; weakness value (+/-)
+	db WR_GRASS ; resistance
+	dw -20 ; resistance value (+/-)
+	tx Gen3Text ; category
+	db 65 ; Pokedex number
+	db 48 ; level
+	dw 3, 7 ; weakness value (+/-)
+	dw 42 * 10 ; resistance value (+/-)
+	tx ShelgonDescription ; description
+	db 18
+
+SalamenceCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx SalamanceCardGfx ; gfx
+	tx SalamenceName ; name
+	db STAR ; rarity
+	db MYSTERY | NONE ; sets
+	dw SALAMENCE
+	db 110 ; hp
+	db STAGE2 ; stage
+	tx ShelgonName ; pre-evo name
+
+	; attack 1
+	energy WATER, 1, COLORLESS, 1 ; energies
+	tx DragonRageName ; name
+	tx EnergyAbsorptionDescription ; description
+	dw NONE ; description (cont)
+	db 30 ; damage
+	db DAMAGE_NORMAL ; category
+	dw MewtwoAltLV60EnergyAbsorptionEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db SPECIAL_AI_HANDLING ; flags 3
+	db 0
+	db ATK_ANIM_DRAGON_RAGE ; animation
+
+	; attack 2
+	energy FIRE, 1, COLORLESS, 1 ; energies
+	tx CrimsonFireName ; name
+	tx CrimsonFireDescription ; description
+	dw NONE ; description (cont)
+	db 40 ; damage
+	db DAMAGE_PLUS ; category
+	dw BurningFireEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 10
+	db ATK_ANIM_DRAGON_RAGE ; animation
+
+	db 3 ; retreat cost
+	db WR_WATER ; weakness
+	dw +30 ; weakness value (+/-)
+	db WR_FIGHTING ; resistance
+	dw -30 ; resistance value (+/-)
+	tx Gen3Text ; category
+	db 66 ; Pokedex number
+	db 77 ; level
+	tx SalamanceDescription ; description
 	db 0
 
 LugiaCard:
@@ -7755,7 +8561,7 @@ LugiaCard:
 	db ATK_ANIM_HEALING_WIND ; animation
 
 	; attack 2
-	energy COLORLESS, 4, ; energies
+	energy COLORLESS, 4  ; energies
 	tx AeroblastName ; name
 	tx WhirlwindDescription ; description
 	dw NONE ; description (cont)
@@ -7805,7 +8611,7 @@ RegidragoCard:
 	db ATK_ANIM_HEALING_WIND ; animation
 
 	; attack 2
-	energy COLORLESS, 4, ; energies
+	energy COLORLESS, 4  ; energies
 	tx AeroblastName ; name
 	tx WhirlwindDescription ; description
 	dw NONE ; description (cont)
@@ -7855,7 +8661,7 @@ RegigigasCard:
 	db ATK_ANIM_HEALING_WIND ; animation
 
 	; attack 2
-	energy COLORLESS, 4, ; energies
+	energy COLORLESS, 4  ; energies
 	tx AeroblastName ; name
 	tx WhirlwindDescription ; description
 	dw NONE ; description (cont)
@@ -8196,6 +9002,17 @@ ImakuniCard:
 	tx ImakuniDescription ; description
 	tx ImakuniDescription2 ; description (cont)
 
+RoxieCard:
+	db TYPE_SUPPORTER ; type
+	gfx RoxieCardGfx ; gfx
+	tx RoxieName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw ROXIE
+	dw RoxieEffectCommands ; effect commands
+	tx RoxieDescription ; description
+	tx RoxieDescription2 ; description (cont)
+
 PokemonTraderCard:
 	db TYPE_TRAINER ; type
 	gfx PokemonTraderCardGfx ; gfx
@@ -8207,16 +9024,16 @@ PokemonTraderCard:
 	tx PokemonTraderDescription ; description
 	tx PokemonTraderDescription2 ; description (cont)
 
-RareCandyCard:
-	db TYPE_TRAINER ; type
-	gfx RareCandyCardGfx ; gfx
-	tx RareCandyName ; name
+WallyCard:
+	db TYPE_SUPPORTER ; type
+	gfx WallyCardGfx ; gfx
+	tx WallyName ; name
 	db STAR ; rarity
 	db LABORATORY | NONE ; sets
-	dw RARE_CANDY
-	dw RareCandyEffectCommands ; effect commands
-	tx RareCandyDescription ; description
-	tx RareCandyDescription2 ; description (cont)
+	dw WALLY
+	dw WallyEffectCommands ; effect commands
+	tx WallyDescription ; description
+	tx WallyDescription2 ; description (cont)
 
 SubstituteDollCard:
 	db TYPE_TRAINER ; type
@@ -8278,15 +9095,26 @@ EnergySearchCard:
 	tx EnergySearchDescription2 ; description (cont)
 
 EnergyRemovalCard:
-	db TYPE_TRAINER ; type
+	db TYPE_SUPPORTER ; type
 	gfx EnergyRemovalCardGfx ; gfx
 	tx EnergyRemovalName ; name
-	db CIRCLE ; rarity
+	db STAR ; rarity
 	db LABORATORY | NONE ; sets
 	dw ENERGY_REMOVAL
 	dw EnergyRemovalEffectCommands ; effect commands
 	tx EnergyRemovalDescription ; description
 	tx EnergyRemovalDescription2 ; description (cont)
+
+EnergySwitchCard:
+	db TYPE_TRAINER ; type
+	gfx EnergySwitchCardGfx ; gfx
+	tx EnergySwitchName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	dw ENERGY_SWITCH
+	dw EnergySwitchEffectCommands ; effect commands
+	tx EnergySwitchDescription ; description
+	dw NONE ; description (cont)
 
 QuickBallCard:
 	db TYPE_TRAINER ; type
@@ -8309,6 +9137,17 @@ SwitchCard:
 	dw SwitchEffectCommands ; effect commands
 	tx SwitchDescription ; description
 	tx SwitchDescription2 ; description (cont)
+
+SwitchingCupsCard:
+	db TYPE_TRAINER ; type
+	gfx SwitchingCupsCardGfx ; gfx
+	tx SwitchingCupsName ; name
+	db DIAMOND ; rarity
+	db COLOSSEUM | NONE ; sets
+	dw SWITCHING_CUPS
+	dw SwitchingCupsEffectCommands ; effect commands
+	tx SwitchingCupsDescription ; description
+	tx SwitchingCupsDescription2 ; description (cont)
 
 PokemonCenterCard:
 	db TYPE_SUPPORTER ; type
@@ -8343,16 +9182,16 @@ ScoopUpCard:
 	tx ScoopUpDescription ; description
 	tx ScoopUpDescription2 ; description (cont)
 
-ComputerSearchCard:
-	db TYPE_TRAINER ; type
-	gfx ComputerSearchCardGfx ; gfx
-	tx ComputerSearchName ; name
-	db PROMOSTAR ; rarity
-	db PROMOTIONAL | NONE ; sets
-	dw COMPUTER_SEARCH
-	dw ComputerSearchEffectCommands ; effect commands
-	tx ComputerSearchDescription ; description
-	tx ComputerSearchDescription2 ; description (cont)
+RedCard:
+	db TYPE_SUPPORTER ; type
+	gfx RedCardGfx ; gfx
+	tx RedName ; name
+	db STAR ; rarity
+	db LABORATORY | NONE ; sets
+	dw RED
+	dw RedEffectCommands ; effect commands
+	tx RedDescription ; description
+	tx RedDescription2 ; description (cont)
 
 PokedexCard:
 	db TYPE_TRAINER ; type
@@ -8366,26 +9205,37 @@ PokedexCard:
 	tx PokedexDescription2 ; description (cont)
 
 PlusPowerCard:
-	db TYPE_TRAINER ; type
+	db TYPE_TOOL ; type
 	gfx PlusPowerCardGfx ; gfx
 	tx PlusPowerName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | NONE ; sets
 	dw PLUSPOWER
-	dw PlusPowerEffectCommands ; effect commands
+	dw PokemonToolEffectCommands ; effect commands
 	tx PlusPowerDescription ; description
 	tx PlusPowerDescription2 ; description (cont)
 
 DefenderCard:
-	db TYPE_TRAINER ; type
+	db TYPE_TOOL ; type
 	gfx DefenderCardGfx ; gfx
 	tx DefenderName ; name
 	db DIAMOND ; rarity
 	db MYSTERY | NONE ; sets
 	dw DEFENDER
-	dw DefenderEffectCommands ; effect commands
+	dw PokemonToolEffectCommands ; effect commands
 	tx DefenderDescription ; description
 	tx DefenderDescription2 ; description (cont)
+
+ExpShareCard:
+	db TYPE_TOOL ; type
+	gfx ExpShareCardGfx ; gfx
+	tx ExpShareName ; name
+	db DIAMOND ; rarity
+	db MYSTERY | NONE ; sets
+	dw EXPSHARE
+	dw PokemonToolEffectCommands ; effect commands
+	tx ExpShareDescription ; description
+	tx ExpShareDescription2 ; description (cont)
 
 ItemFinderCard:
 	db TYPE_TRAINER ; type
@@ -8483,7 +9333,7 @@ PokemonFluteCard:
 	db TYPE_TRAINER ; type
 	gfx PokemonFluteCardGfx ; gfx
 	tx PokemonFluteName ; name
-	db DIAMOND ; rarity
+	db CIRCLE ; rarity
 	db EVOLUTION | NONE ; sets
 	dw POKEMON_FLUTE
 	dw PokemonFluteEffectCommands ; effect commands
@@ -8644,6 +9494,39 @@ MemoryEnergyCard:
 	tx MemoryEnergyDescription ; description
 	dw NONE ; description (cont)
 
+PotionEnergyCard:
+	db TYPE_ENERGY_DOUBLE_COLORLESS ; type
+	gfx PotionEnergyCardGfx ; gfx
+	tx PotionEnergyName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	dw POTION_ENERGY
+	dw PotionEnergyEffectCommands ; effect commands
+	tx PotionEnergyDescription ; description
+	dw NONE ; description (cont)
+
+FullHealEnergyCard:
+	db TYPE_ENERGY_DOUBLE_COLORLESS ; type
+	gfx FullHealEnergyCardGfx ; gfx
+	tx FullHealEnergyName ; name
+	db CIRCLE ; rarity
+	db LABORATORY | NONE ; sets
+	dw FULLHEAL_ENERGY
+	dw FullHealEnergyEffectCommands ; effect commands
+	tx FullHealEnergyDescription ; description
+	dw NONE ; description (cont)
+
+RainbowEnergyCard:
+	db TYPE_ENERGY_DOUBLE_COLORLESS ; type
+	gfx RainbowEnergyCardGfx ; gfx
+    tx RainbowEnergyName ; name
+    db DIAMOND ; rarity
+    db EVOLUTION | NONE ; sets
+    dw RAINBOW_ENERGY
+    dw RainbowEnergyEffectCommands ; effect commands
+    tx RainbowEnergyDescription ; description
+    dw NONE ; description (cont)
+
 PremierBallCard:
 	db TYPE_TRAINER ; type
 	gfx PremierBallCardGfx ; gfx
@@ -8731,3 +9614,52 @@ ZinniaCard:
 	dw ZinniaEffectCommands ; effect commands
 	tx ZinniaDescription ; description
 	tx ZinniaDescription2 ; description (cont)
+RayquazaCard:
+	db TYPE_PKMN_COLORLESS ; type
+	gfx RayquazaCardGfx ; gfx
+	tx RayquazaName ; name
+	db PROMOSTAR ; rarity
+	db PROMOTIONAL | PRO ; sets
+	dw RAYQUAZA
+	db 80 ; hp
+	db BASIC ; stage
+	dw NONE ; pre-evo name
+
+	; attack 1
+	energy COLORLESS, 1 ; energies
+	tx DragonPulseName ; name
+	tx DragonPulseDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_PLUS ; category
+	dw DragonPulseEffectCommands ; effect commands
+	db NONE ; flags 1
+	db NONE ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_QUICK_ATTACK ; animation
+
+	; attack 2
+	energy COLORLESS, 4 ; energies
+	tx EmeraldBreakName ; name
+	tx DoTheWaveDescription ; description
+	dw NONE ; description (cont)
+	db 10 ; damage
+	db DAMAGE_PLUS ; category
+	dw WigglytuffDoTheWaveEffectCommands ; effect commands
+	db NONE ; flags 1
+	db ATTACHED_ENERGY_BOOST_F ; flags 2
+	db NONE ; flags 3
+	db 0
+	db ATK_ANIM_HIT ; animation
+
+	db 2 ; retreat cost
+	db NONE ; weakness
+	dw +0 ; weakness value (+/-)
+	db NONE ; resistance
+	dw -0 ; resistance value (+/-)
+	tx Gen3Text ; category
+	db 195 ; Pokedex number
+	db 95 ; level
+	tx RayquazaDescription ; description
+	db 3

@@ -1,4 +1,4 @@
-;10/19
+;19/19
 HeatranCardGfx::
 	INCBIN "gfx/cards/heatran.pal"
 	INCBIN "gfx/cards/heatran.attrmap"	
@@ -39,3 +39,39 @@ MissingNoCardGfx::
 	INCBIN "gfx/cards/missingno.pal"
 	INCBIN "gfx/cards/missingno.attrmap"	
 	INCBIN "gfx/cards/missingno.2bpp"
+RainbowEnergyCardGfx::
+	INCBIN "gfx/cards/rainbowenergy.pal"
+	INCBIN "gfx/cards/rainbowenergy.attrmap"	
+	INCBIN "gfx/cards/rainbowenergy.2bpp"
+GibleCardGfx::
+	INCBIN "gfx/cards/gible.pal"
+	INCBIN "gfx/cards/gible.attrmap"	
+	INCBIN "gfx/cards/gible.2bpp"
+SprigatitoCardGfx::
+	INCBIN "gfx/cards/sprigatito.pal"
+	INCBIN "gfx/cards/sprigatito.attrmap"	
+	INCBIN "gfx/cards/sprigatito.2bpp"
+FloragatoCardGfx::
+	INCBIN "gfx/cards/floragato.pal"
+	INCBIN "gfx/cards/floragato.attrmap"	
+	INCBIN "gfx/cards/floragato.2bpp"
+MeowscaradaCardGfx::
+	INCBIN "gfx/cards/meowscarada.pal"
+	INCBIN "gfx/cards/meowscarada.attrmap"	
+	INCBIN "gfx/cards/meowscarada.2bpp"
+CharcadetCardGfx::
+	INCBIN "gfx/cards/charcadet.pal"
+	INCBIN "gfx/cards/charcadet.attrmap"	
+	INCBIN "gfx/cards/charcadet.2bpp"
+ChimcharCardGfx::
+	INCBIN "gfx/cards/chimchar.pal"
+	INCBIN "gfx/cards/chimchar.attrmap"	
+	INCBIN "gfx/cards/chimchar.2bpp"
+MonfernoCardGfx::
+	INCBIN "gfx/cards/monferno.pal"
+	INCBIN "gfx/cards/monferno.attrmap"	
+	INCBIN "gfx/cards/monferno.2bpp"
+InfernapeCardGfx::
+	INCBIN "gfx/cards/infernape.pal"
+	INCBIN "gfx/cards/infernape.attrmap"	
+	INCBIN "gfx/cards/infernape.2bpp"

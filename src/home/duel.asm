@@ -1066,7 +1066,7 @@ PutHandPokemonCardInPlayArea::
 	add e
 	ld l, a
 	ld [hl], $0
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
+	ld a, DUELVARS_ARENA_CARD_ATTACHED_TOOL
 	add e
 	ld l, a
 	ld [hl], $0
@@ -1182,7 +1182,7 @@ EmptyPlayAreaSlot::
 	call .init_duelvar
 	ld a, DUELVARS_ARENA_CARD_CHANGED_TYPE
 	call .init_duelvar
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
+	ld a, DUELVARS_ARENA_CARD_ATTACHED_TOOL
 	call .init_duelvar
 	ld a, DUELVARS_ARENA_CARD_ATTACHED_PLUSPOWER
 .init_duelvar
@@ -1250,7 +1250,7 @@ SwapPlayAreaPokemon::
 	call .swap_duelvar
 	ld a, DUELVARS_ARENA_CARD_ATTACHED_PLUSPOWER
 	call .swap_duelvar
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
+	ld a, DUELVARS_ARENA_CARD_ATTACHED_TOOL
 	call .swap_duelvar
 	set CARD_LOCATION_PLAY_AREA_F, d
 	set CARD_LOCATION_PLAY_AREA_F, e
@@ -1296,6 +1296,27 @@ SwapPlayAreaPokemon::
 	pop af
 	ld [hl], a
 	ret
+HandleRainbowEnergy::
+   push bc 
+   push af
+   push hl
+   push de
+   ldh a, [hTempPlayAreaLocation_ff9d]
+   ld b, a
+   ld a, CARD_LOCATION_ARENA
+   add b
+   ld b, a
+   call GetTurnDuelistVariable
+   ld de, RAINBOW_ENERGY
+   call CountCardIDInLocation
+   ld b, a
+   ld a, [wTempLoadedAttackEnergyNeededAmount]
+   sub b
+   ld [wTempLoadedAttackEnergyNeededAmount], a
+   pop de
+   pop hl
+   pop af
+   pop bc
 GetArenaCardAttachedEnergies::
 	ld e, PLAY_AREA_ARENA
 ; falltrough
@@ -1363,7 +1384,7 @@ GetPlayAreaCardAttachedEnergies::
 	inc hl
 	dec c
 	jr nz, .sum_attached_energies_loop
-	ld [hl], a ; save to wTotalAttachedEnergies
+	ld [hl], a ; save to wTotalAttachedEnergies______________________________________________
 	pop bc
 	pop de
 	pop hl
@@ -1402,6 +1423,7 @@ CountCardIDInLocation::
 	ld a, c
 	pop bc
 	ret
+
 ; returns [([hWhoseTurn] ^ $1) << 8 + a] in a and in [hl]
 ; i.e. duelvar a of the player whose turn it is not
 GetNonTurnDuelistVariable::
@@ -1439,15 +1461,11 @@ ProcessPlayedPokemonCard::
 	call DisplayUsePokemonPowerScreen
 	ldh a, [hTempCardIndex_ff98]
 	call LoadCardDataToBuffer1_FromDeckIndex
-	ld hl, wLoadedCard1Name
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	call LoadTxRam2
+	call LoadCard1NameToRamText
 	ldtx hl, HavePokemonPowerText
 	call DrawWideTextBox_WaitForInput
 	ld hl, wLoadedCard1ID
-	cphl KABUTOPS
+	cphl BASTIODON
 	jr z, .use_pokemon_power
 	ld a, $01 ; check only Muk
 	call CheckCannotUseDueToStatus_OnlyToxicGasIfANon0
@@ -1485,6 +1503,13 @@ ProcessPlayedPokemonCard::
 	call Func_7415
 	ld a, EFFECTCMDTYPE_PKMN_POWER_TRIGGER
 	jp TryExecuteEffectCommandFunction
+
+LoadCard1NameToRamText::
+	ld hl, wLoadedCard1Name
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	jp LoadTxRam2
 
 ; copies, given a card identified by register a (card ID):
 ; - c into wSelectedAttack and b into hTempCardIndex_ff9f
@@ -1722,6 +1747,9 @@ HandleConfusionDamageToSelf::
 ; use Pokemon Power
 UsePokemonPower::
 	call Func_7415
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
+	call TryExecuteEffectCommandFunction
+	jr c, DisplayUsePokemonPowerScreen_WaitForInput
 	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
 	call TryExecuteEffectCommandFunction
 	jr c, DisplayUsePokemonPowerScreen_WaitForInput
@@ -1733,6 +1761,8 @@ UsePokemonPower::
 	ld a, OPPACTION_EXECUTE_PKMN_POWER_EFFECT
 	ldh [hOppActionTableIndex], a
 	ld a, EFFECTCMDTYPE_BEFORE_DAMAGE
+	call TryExecuteEffectCommandFunction
+	ld a, EFFECTCMDTYPE_AFTER_DAMAGE
 	call TryExecuteEffectCommandFunction
 	ld a, OPPACTION_DUEL_MAIN_SCENE
 	ldh [hOppActionTableIndex], a
@@ -2034,11 +2064,13 @@ ApplyDamageModifiers_DamageToTarget::
 	set RESISTANCE, [hl]
 .check_pluspower_and_defender
 	call ApplyFightingFury
+	call ApplyDraconicBlood
 	ld b, CARD_LOCATION_ARENA
 	call ApplyAttachedPluspower
 	call SwapTurn
 	ld b, CARD_LOCATION_ARENA
 	call ApplyAttachedDefender
+	call ApplyIronWill
 	call HandleDamageReduction
 	bit 7, d
 	jr z, .no_underflow
@@ -2121,9 +2153,11 @@ ApplyDamageModifiers_DamageToSelf::
 .not_resistant
 	ld b, CARD_LOCATION_ARENA
 	call ApplyAttachedPluspower
+	call ApplyDraconicBlood
 	call ApplyFightingFury
 	ld b, CARD_LOCATION_ARENA
 	call ApplyAttachedDefender
+	call ApplyIronWill
 	bit 7, d ; test for underflow
 	ret z
 .no_damage
@@ -2148,7 +2182,7 @@ ApplyAttachedPluspower::
 ; increases de by 10 points for each Pluspower found in location b
 ApplyFightingFury::
 	push de
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	jp c,.nope ; return if there's Muk in play
 	ld a, DUELVARS_ARENA_CARD
@@ -2176,6 +2210,40 @@ ApplyFightingFury::
 	pop de
 	ret
 
+ApplyDraconicBlood::
+	push de
+	ld de, BASTIODON
+	call CountPokemonIDInBothArenas
+	jp c,.nope ; return if there's Muk in play
+	ld a, DUELVARS_ARENA_CARD
+	call CheckCannotUseDueToStatus
+	jp c, .nope
+	get_turn_duelist_var
+	ld de, GARCHOMP
+	call CheckPokemonIDInArena
+	jr z,.nope
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	cp 100
+	jr nz,.nope
+	pop de
+	ld a, 2
+	call ATimes10
+	ld l, a
+	ld h, 0
+	jp AddToDamage_DE
+.nope 
+	pop de
+	ret
+
+; Adds the value in hl to damage at de.
+; preserves: bc
+AddToDamage_DE::
+	add hl, de
+	ld e, l
+	ld d, h
+	ret
+
 ; reduces de by 20 points for each Defender found in location b
 ApplyAttachedDefender::
 	push de
@@ -2192,6 +2260,38 @@ ApplyAttachedDefender::
 	ld a, d
 	sbc h
 	ld d, a
+	ret
+; reduces de by 10 points for each Defender found in location b
+ApplyIronWill::
+	push de
+	ld de, BASTIODON
+	call CountPokemonIDInBothArenas
+	jp c,.nope ; return if there's Muk in play
+	ld a, DUELVARS_ARENA_CARD
+	call CheckCannotUseDueToStatus
+	jp c, .nope
+	get_turn_duelist_var
+	call GetArenaCardAttachedEnergies
+	ld a, [wAttachedEnergies + METAL]
+	cp 1
+	jp c,.nope
+	get_turn_duelist_var
+	ld de, AGGRON
+	call CountPokemonIDInPlayArea
+	jp z,.nope
+	ld l, a
+	ld h, 10
+	call HtimesL
+	pop de
+	ld a, e
+	sub l
+	ld e, a
+	ld a, d
+	sbc h
+	ld d, a
+	ret
+.nope 
+	pop de
 	ret
 
 ; hl: address to subtract HP from
@@ -2330,12 +2430,14 @@ DealDamageToPlayAreaPokemon::
 	ld b, CARD_LOCATION_ARENA
 	call ApplyAttachedPluspower
 	call ApplyFightingFury
+	call ApplyDraconicBlood
 	jr .next
 .turn_swapped
 	call SwapTurn
 	ld b, CARD_LOCATION_ARENA
 	call ApplyAttachedPluspower
 	call ApplyFightingFury
+	call ApplyDraconicBlood
 	call SwapTurn
 .next
 	ld a, [wLoadedAttackCategory]
@@ -2345,6 +2447,7 @@ DealDamageToPlayAreaPokemon::
 	or CARD_LOCATION_PLAY_AREA
 	ld b, a
 	call ApplyAttachedDefender
+	call ApplyIronWill
 .skip_defender
 	ld a, [wTempPlayAreaLocation_cceb]
 	or a ; cp PLAY_AREA_ARENA

@@ -57,7 +57,7 @@ TangrowthDescription:
 	line "OG Set: (Boundaries Crossed 6)"
 	line "OG illustrator: (TOKIYA)"
 	done
-DruddigonDescription:
+ArmarougeDescription:
 	text "Booster Pack: (LABORATORY)"
 	line "OG Set: (Flashfire 70)"
 	line "OG illustrator: (Ryota Murayama)"
@@ -147,12 +147,7 @@ PokemonTraderDescription2:
 	text "Booster Pack: (LABORATORY)"
 	line "OG Set: (Team Up 152 b)"
 	line "OG illustrator: (OOYAMA)"
-	done	
-RareCandyDescription2:
-	text "Booster Pack: (LABORATORY)"
-	line "OG Set: (Dark Explorers 100)"
-	line "OG illustrator: (Ryo Ueda)"
-	done		
+	done			
 MysteriousFossillDescriptionCont:
 	text "On your turn, you may discard this"
 	line "card. (Use the Abilities menu.)"
@@ -177,11 +172,6 @@ EnergySearchDescription2:
 	line "OG Set: (Scarlet & Violet 172)"
 	line "OG illustrator: (Toyste Beach)"
 	done
-EnergyRemovalDescription2:
-	text "Booster Pack: (LABORATORY)"
-	line "OG Set: (Base Set 92)"
-	line "OG illustrator: (Keiji Kinebuchi)"
-	done	
 QuickBallDescription2:
 	text "Booster Pack: (MYSTERY)"
 	line "OG Set: (Mysterious Treasures 114)"
@@ -202,7 +192,7 @@ ScoopUpDescription2:
 	line "OG Set: (Rebel Clash 165)"
 	line "OG illustrator: (Ryo Ueda)"
 	done				
-ComputerSearchDescription2:
+RedDescription2:
 	text "Booster Pack: (PROMO)"
 	line "OG Set: (Base Set 71)"
 	line "OG illustrator: (Keiji Kinebuchi)"
@@ -212,16 +202,6 @@ PokedexDescription2:
 	line "OG Set: (Sun & Moon 131)"
 	line "OG illustrator: (5ban Graphics)"
 	done 	
-PlusPowerDescription2:
-	text "Booster Pack: (MYSTERY)"
-	line "OG Set: (Base Set 84)"
-	line "OG illustrator: (Keiji Kinebuchi)"
-	done	
-DefenderDescription2:
-	text "Booster Pack: (MYSTERY)"
-	line "OG Set: (Base Set 80)"
-	line "OG illustrator: (Keiji Kinebuchi)"
-	done	
 ItemFinderDescription2:
 	text "Booster Pack: (LABORATORY)"
 	line "OG Set: (Base Set 74)"
@@ -1140,4 +1120,63 @@ PetalSpikeDescription:
 	done	
 AssassinsRoseName:
 	text "Assassin's Rose"
+	done
+DiscerningSpearName:
+	text "Discerning Spear"
+	done
+DiscerningSpearDescription:
+	text "This attack can only be used if"
+	line "your opponent's Active PKMN has"
+	line "any damage counters on it."
+	done
+FirestormName:
+	text "Firestorm"
+	done
+FirestormDescription:
+	text "You can discard all <FIRE> Energy"
+	line "card attached to This PKMN; this"
+	line "attack does +40 damage."
+	done
+TelepassName:
+	text "Telepass"
+	done
+TelepassDescription:
+	text "Once per turn, put a card from your"
+	line "hand into your deck. Shuffle your"
+	line "deck, then, choose a Supporter card"
+	line "from your opponent's discard pile;"
+	line "use the effects of that card as the"
+	line "effect of this Ability. (If able.)"
+	done
+OrichalcumPulseName:
+	text "Orichalcum Pulse"
+	done
+OrichalcumPulseDescription:
+	text "Once per turn, If your opponent's"
+	line "Active PKMN has any damage counters"
+	line "on it. You can change The Defending"
+	line "PKMN Weakness type to <FIGHTING>."
+	line "(The amount of this doesn't change.)"
+	done
+HadronEngineName:
+	text "Hadron Engine"
+	done
+HadronEngineDescription:
+	text "Once per turn, If your opponent's"
+	line "Active PKMN has any damage counters"
+	line "on it. You can change The Defending"
+	line "PKMN Weakness type to <LIGHTNING>."
+	line "(The amount of this doesn't change.)"
+	done
+MoltenGaiaName:
+	text "Molten Gaia"
+	done
+LongDistanceHypnosisName:
+	text "Long-Distance Hypnosis"
+	done
+LongDistanceHypnosisDescription:
+	text "Once per turn, you may flip a coin."
+	line "If heads, the Defending PKMN is now"
+	line "Asleep. If tails, your Active PKMN"
+	line "is now Asleep."
 	done

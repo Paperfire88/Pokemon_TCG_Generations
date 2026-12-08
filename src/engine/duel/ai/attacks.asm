@@ -729,3 +729,978 @@ GetAIScoreOfAttack:
 
 .done
 	ret
+
+; adds a to wAIScore
+; if there's overflow, it's capped at $ff
+; output:
+;	a = a + wAIScore (capped at $ff)
+AddToAIScore4:
+	push hl
+	ld hl, wAIScore
+	add [hl]
+	jr nc, .no_cap
+	ld a, $ff
+.no_cap
+	ld [hl], a
+	pop hl
+	ret
+
+; subs a from wAIScore
+; if there's underflow, it's capped at $00
+SubFromAIScore4:
+	push hl
+	push de
+	ld e, a
+	ld hl, wAIScore
+	ld a, [hl]
+	or a
+	jr z, .done
+	sub e
+	ld [hl], a
+	jr nc, .done
+	ld [hl], $00
+.done
+	pop de
+	pop hl
+	ret
+
+AddToAIScoreGeneticMemory:
+	push hl
+	ld hl, wAIScoreGeneticMemory
+	add [hl]
+	jr nc, .no_cap
+	ld a, $ff
+.no_cap
+	ld [hl], a
+	pop hl
+	ret
+
+SubFromAIScoreGeneticMemory:
+	push hl
+	push de
+	ld e, a
+	ld hl, wAIScoreGeneticMemory
+	ld a, [hl]
+	or a
+	jr z, .done
+	sub e
+	ld [hl], a
+	jr nc, .done
+	ld [hl], $00
+.done
+	pop de
+	pop hl
+	ret
+
+ScoreGeneticMemory:
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ld [wTempPlayAreaLocation_cceb], a ; store mews location
+
+	xor a
+	ld [wPreviousAIScoreGeneticMemory], a
+	ld [wAIScoreGeneticMemory], a
+	ld [wCurCardCanKO], a
+	ld [wAIGeneticMemoryExpectedDamage], a
+
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+	ld c, -1 ;skip mew/arena ; actually, do check arena too =-1
+
+.loop_OwnplayArea
+	inc c
+	ld a, c
+	cp b
+	jr z, .loop_own_playArea_Done
+
+	ldh [hTempPlayAreaLocation_ff9d], a
+	push bc
+
+	;skip mew for ai
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld a, e
+	cp16 MEW
+	jr nz, .notmew
+	pop bc
+	jr .loop_OwnplayArea
+
+.notmew
+	xor a ; first attack
+	call CheckIfAttackKnocksOutDefendingCard_geneticmemory
+	jr nc, .skipscore_attack1_OKs_OwnplayArea
+	call GetScoreOfAttack_KO
+	jr c, .skipscore_attack1_OKs_OwnplayArea
+
+	call StoreGeneticMemoryInformation
+	xor a
+	ld [wGeneticMemoryDuelistSide], a
+	ld a, 1
+	ld [wCurCardCanKO], a
+
+.skipscore_attack1_OKs_OwnplayArea
+	ld a, SECOND_ATTACK
+	call CheckIfAttackKnocksOutDefendingCard_geneticmemory
+	jr nc, .skipscore_attack2_OKs_OwnplayArea
+	call GetScoreOfAttack_KO
+	jr c, .skipscore_attack2_OKs_OwnplayArea
+
+	call StoreGeneticMemoryInformation
+	xor a
+	ld [wGeneticMemoryDuelistSide], a
+	ld a, 1
+	ld [wCurCardCanKO], a
+
+.skipscore_attack2_OKs_OwnplayArea
+;reset score
+	xor a
+	ld [wAIScoreGeneticMemory], a
+	pop bc
+	jr .loop_OwnplayArea
+
+.loop_own_playArea_Done
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ld b, a
+	ld c, -1
+
+.loop_OpponentsplayArea
+	inc c
+	ld a, c
+	cp b
+	jp z, .loop_Opponent_playArea_Done
+
+	ldh [hTempPlayAreaLocation_ff9d], a
+	push bc
+
+	call SwapTurn
+	ld a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld a, e
+	cp16 MEW
+	jr nz, .notmew_2
+	call SwapTurn
+
+	pop bc
+	jr .loop_OpponentsplayArea
+
+.notmew_2
+	call SwapTurn
+	; call CheckIfAnyAttackKnocksOutDefendingCard_geneticmemory_swapped
+
+	xor a ; first attack
+	call CheckIfAttackKnocksOutDefendingCard_geneticmemory_swapped
+	jr nc, .second_attack_ko
+	call GetScoreOfAttack_KO
+	jr c, .second_attack_ko
+
+	call StoreGeneticMemoryInformation
+	ld a, 1
+	ld [wCurCardCanKO], a ;store ko
+	ld [wGeneticMemoryDuelistSide], a ;store side
+
+.second_attack_ko
+	ld a, SECOND_ATTACK
+	call CheckIfAttackKnocksOutDefendingCard_geneticmemory_swapped
+	jr nc, .skipscore_second_attack_ko
+
+	call GetScoreOfAttack_KO
+	jr c, .skipscore_second_attack_ko
+
+	call StoreGeneticMemoryInformation
+	ld a, 1
+	ld [wCurCardCanKO], a ;store ko
+	ld [wGeneticMemoryDuelistSide], a ;store side
+
+.skipscore_second_attack_ko
+	xor a
+	ld [wAIScoreGeneticMemory], a
+	pop bc
+	jr .loop_OpponentsplayArea
+
+.loop_Opponent_playArea_Done
+;check if an attack ko´s
+	ld a, [wCurCardCanKO]
+	or a
+	jr z, .loop2
+
+;attack Ko´s, return ai Value for SPECIAL_AI_HANDLING
+	ld a, [wPreviousAIScoreGeneticMemory]
+	add $80
+	ret
+
+;otherwise find the best attack to use
+.loop2
+
+	xor a
+	ld [wPreviousAIScoreGeneticMemory], a
+	ld [wAIScoreGeneticMemory], a
+
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetTurnDuelistVariable
+	ld b, a
+	ld c, -1
+
+.loop_OwnplayArea_2
+	inc c
+	ld a, c
+	cp b
+	jr z, .loop_own_playArea_Done_2
+	ldh [hTempPlayAreaLocation_ff9d], a
+	push bc
+
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld a, e
+	cp16 MEW
+	jr nz, .notmew_3
+
+	pop bc
+	jr .loop_OwnplayArea_2
+
+.notmew_3
+	xor a ; first attack
+	call EstimateDamage_VersusDefendingCard_geneticmemory
+	call GetScoreOfAttack_No_KO
+	jr c, .second_attack_no_KO ; skip storeing, if score is lower
+
+	call StoreGeneticMemoryInformation
+	xor a
+	ld [wGeneticMemoryDuelistSide], a ;store side
+
+.second_attack_no_KO
+	xor a
+	ld [wAIScoreGeneticMemory], a
+
+	ld a, SECOND_ATTACK
+	call EstimateDamage_VersusDefendingCard_geneticmemory
+	call GetScoreOfAttack_No_KO
+	jr c, .skipscore_attack2_no_KO
+
+	call StoreGeneticMemoryInformation
+	xor a
+	ld [wGeneticMemoryDuelistSide], a ;store side
+
+.skipscore_attack2_no_KO
+	xor a
+	ld [wAIScoreGeneticMemory], a
+
+	pop bc
+	jr .loop_OwnplayArea_2
+
+
+.loop_own_playArea_Done_2
+	ld a, DUELVARS_NUMBER_OF_POKEMON_IN_PLAY_AREA
+	call GetNonTurnDuelistVariable
+	ld b, a
+	ld c, 0
+
+.loop_OpponentsplayArea_2
+	ld a, c
+	cp b
+	jp z, .loop_Opponent_playArea_Done_2
+	ldh [hTempPlayAreaLocation_ff9d], a
+	push bc
+
+	call SwapTurn
+	ld a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call GetCardIDFromDeckIndex
+	ld a, e
+	cp16 MEW
+	jr nz, .notmew_4
+
+
+	call SwapTurn
+	pop bc
+	inc c
+	jr .loop_OpponentsplayArea_2
+
+.notmew_4
+	call SwapTurn
+;Attack_1
+	;_____________________________________________________
+	xor a ; first attack
+	call EstimateDamage_VersusDefendingCard_geneticmemory_swapped
+	call GetScoreOfAttack_No_KO
+	jr c, .second_attack_no_KO_opponent
+
+	call StoreGeneticMemoryInformation
+	ld a, 1
+	ld [wGeneticMemoryDuelistSide], a ;store side
+
+.second_attack_no_KO_opponent
+	xor a
+	ld [wAIScoreGeneticMemory], a
+	;_____________________________________________________
+
+
+;Attack_2
+	;_____________________________________________________
+	ld a, SECOND_ATTACK
+	call EstimateDamage_VersusDefendingCard_geneticmemory_swapped
+	call GetScoreOfAttack_No_KO
+	jr c, .skipscore_attack2_no_KO_opponent
+
+	call StoreGeneticMemoryInformation
+	ld a, 1
+	ld [wGeneticMemoryDuelistSide], a ;store side
+
+.skipscore_attack2_no_KO_opponent
+	xor a
+	ld [wAIScoreGeneticMemory], a
+	;_____________________________________________________
+
+	pop bc
+	inc c
+	jr .loop_OpponentsplayArea_2
+
+.loop_Opponent_playArea_Done_2
+	ld a, [wPreviousAIScoreGeneticMemory]
+	add $80
+	ret
+
+
+
+
+GeneticMemoryAttack_AIEffectCont:
+	; push hl
+	; push de
+	; push bc
+	; push af
+
+;dunno why i need this, but it works
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	and CNF_SLP_PRZ
+	cp CONFUSED
+	jr z, .skip_print_attack_text
+	call PrintPokemonsAttackText
+	call WaitForWideTextBoxInput
+
+.skip_print_attack_text
+	call ScoreGeneticMemory
+
+.attack
+	; pop hl
+	; pop de
+	; pop bc
+	; pop af
+
+	ld a, 3
+	ld [wMetronomeEnergyCost], a
+
+	ld a, [wGeneticMemoryDuelistSide]
+	or a
+	jr nz, .swapped
+
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	ldh [hTempCardIndex_ff98], a
+	call LoadCardDataToBuffer1_FromDeckIndex
+	jr .store
+
+.swapped
+	call SwapTurn
+	ldh a, [hTempPlayAreaLocation_ffa1]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	ldh [hTempCardIndex_ff98], a
+	call LoadCardDataToBuffer1_FromDeckIndex
+	call SwapTurn
+
+.store
+    ; energy cost of this attack
+    ld a, 3
+    ld [wMetronomeEnergyCost], a
+    ldh a, [hTempCardIndex_ff98]
+	ld d, a
+; 	ld a, [wSelectedAttack]
+; 	ld e, a
+
+	; ld hl, wMetronomeSelectedAttack
+	; ld [hl], d
+; 	inc hl
+; 	ld [hl], e
+
+	ld hl, wMetronomeSelectedAttack
+;	ld d, [hl]
+	inc hl
+	ld e, [hl]
+
+
+; compare selected attack's name with
+; the attack that is loaded, which is Metronome.
+; if equal, then cannot select it.
+; (i.e. cannot use Metronome with Metronome.)
+	ld hl, wLoadedAttackName
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	push hl
+
+	ld a, [wGeneticMemoryDuelistSide]
+	or a
+	jr nz, .swapped2
+
+	call CopyAttackDataAndDamage_FromDeckIndex
+	jr .cont
+
+.swapped2
+	call SwapTurn
+	call CopyAttackDataAndDamage_FromDeckIndex;CopyAttackDataAndDamage_FromCardID
+	call SwapTurn
+
+.cont
+	pop de
+	ld hl, wLoadedAttackName
+	ld a, e
+
+.try_use
+; run the attack checks to determine
+; whether it can be used.
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_1
+	call TryExecuteEffectCommandFunction
+	jr c, .set_carry
+	ld a, EFFECTCMDTYPE_INITIAL_EFFECT_2
+	call TryExecuteEffectCommandFunction
+	jr c, .set_carry
+	; successful
+
+	ld a, EFFECTCMDTYPE_AI_SELECTION
+	call TryExecuteEffectCommandFunction
+
+	ld a, EFFECTCMDTYPE_DISCARD_ENERGY
+	call TryExecuteEffectCommandFunction
+
+	ldh a, [hTempCardIndex_ff9f]
+	ld [wPlayerAttackingCardIndex], a
+	ld a, [wSelectedAttack]
+	ld [wPlayerAttackingAttackIndex], a
+	ld a, [wTempCardID_ccc2]
+	;ldh a, [hTempCardID_ff9b]
+	ld [wPlayerAttackingCardID], a
+	or a
+	ret
+
+.set_carry
+	scf
+	ret
+
+;::::::::::::::::::GENETIC MEMORY SUB FUNCTIONS:::::::::::::::::::::::::::::
+add1toscore:
+	ld a, 1
+	call AddToAIScoreGeneticMemory
+	ret
+
+sub1fromscore:
+	ld a, 1
+	call SubFromAIScoreGeneticMemory
+	ret
+
+; input: a = wAIScoreGeneticMemory
+StoreGeneticMemoryInformation:
+; store score
+	ld [wPreviousAIScoreGeneticMemory], a
+;store area location
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempPlayAreaLocation_ffa1], a
+;Store attack
+	ld a, [wSelectedAttack]
+	ld hl, wMetronomeSelectedAttack
+	inc hl
+	ld [hl], a
+	ret
+
+; output: a = wAIScoreGeneticMemory
+; returns carry, if old score was higher
+GetScoreOfAttack_KO:
+	ld a, 5 ; base value for KO
+	ld [wAIScoreGeneticMemory], a	 ;new score
+	call flagCheck1
+
+	ld a, [wPreviousAIScoreGeneticMemory] ;old score
+	ld b, a
+	ld a, [wAIScoreGeneticMemory]	 ;new score
+	cp b 				 ;if old score > new score, return carry
+	ret
+
+GetScoreOfAttack_No_KO:
+	ld a, [wDamage]
+	ld [wAIGeneticMemoryExpectedDamage], a
+	call AddToAIScoreGeneticMemory
+	call FlagCheck2
+	ld a, [wPreviousAIScoreGeneticMemory]
+	ld b, a
+	ld a, [wAIScoreGeneticMemory]
+	cp b
+	ret
+
+;scores attack according to its set flags
+flagCheck1:
+	; ld a, ATTACK_FLAG1_ADDRESS
+	; or a
+	; jr z, .flag2
+
+	ld a, ATTACK_FLAG1_ADDRESS | LOW_RECOIL_F
+	call CheckLoadedAttackFlag
+	call c, sub1fromscore
+
+	ld a, ATTACK_FLAG1_ADDRESS | HIGH_RECOIL_F
+	call CheckLoadedAttackFlag
+	ld a, 2
+	call c, SubFromAIScoreGeneticMemory
+
+	ld a, ATTACK_FLAG1_ADDRESS | DRAW_CARD_F
+	call CheckLoadedAttackFlag
+	ld a, 2
+	call c, AddToAIScoreGeneticMemory;add1toscore
+
+	ld a, ATTACK_FLAG1_ADDRESS | DAMAGE_TO_OPPONENT_BENCH_F
+	call CheckLoadedAttackFlag
+	call c, add1toscore
+
+; .flag2
+	; ld a, ATTACK_FLAG2_ADDRESS
+	; or a
+	; jr z, .flag3
+
+	ld a, ATTACK_FLAG2_ADDRESS | HEAL_USER_F
+	call CheckLoadedAttackFlag
+	ld a, 2
+	call c, AddToAIScoreGeneticMemory
+
+	ld a, ATTACK_FLAG2_ADDRESS | NULLIFY_OR_WEAKEN_ATTACK_F
+	call CheckLoadedAttackFlag
+	ld a, 2
+	call c, AddToAIScoreGeneticMemory
+
+	ld a, ATTACK_FLAG2_ADDRESS | DISCARD_ENERGY_F
+	call CheckLoadedAttackFlag
+	ld a, 2
+	call c, SubFromAIScoreGeneticMemory
+
+; .flag3
+	ret
+	; ld a, ATTACK_FLAG3_ADDRESS
+	; jr z, .flagcheck_done
+	; ld a, ATTACK_FLAG3_ADDRESS | EFFECTIVE_AGAINST_WATER_F
+	; call CheckLoadedAttackFlag
+
+FlagCheck2:
+	; ld a, ATTACK_FLAG1_ADDRESS
+	; or a
+	; jr z, .flag2_2
+
+	ld a, ATTACK_FLAG1_ADDRESS | LOW_RECOIL_F
+	call CheckLoadedAttackFlag
+	call c, sub1fromscore
+
+	ld a, ATTACK_FLAG1_ADDRESS | HIGH_RECOIL_F
+	call CheckLoadedAttackFlag
+	ld a, 2
+	call c, SubFromAIScoreGeneticMemory
+
+	ld a, ATTACK_FLAG1_ADDRESS | DRAW_CARD_F
+	call CheckLoadedAttackFlag
+	ld a, 2
+	call c, AddToAIScoreGeneticMemory
+
+	ld a, ATTACK_FLAG1_ADDRESS | DAMAGE_TO_OPPONENT_BENCH_F
+	call CheckLoadedAttackFlag
+	call c, add1toscore
+
+	ld a, ATTACK_FLAG1_ADDRESS | INFLICT_SLEEP_F
+	call CheckLoadedAttackFlag
+	jr nc, .skip_sleep
+
+	ld a, [wTempNonTurnDuelistCardID]
+	call add1toscore
+
+.skip_sleep
+	ld a, ATTACK_FLAG1_ADDRESS | INFLICT_PARALYSIS_F
+	call CheckLoadedAttackFlag
+	jr nc, .skip_para
+
+	ld a, 1;2
+	call AddToAIScoreGeneticMemory
+
+.skip_para
+	ld a, ATTACK_FLAG1_ADDRESS | INFLICT_CONFUSION_F
+	call CheckLoadedAttackFlag
+	jr nc, .skip_confusion
+	ld a, 3
+	call SubFromAIScoreGeneticMemory
+	jr .skip_confusion
+.not_ape
+	call add1toscore
+
+
+.skip_confusion
+	ld a, ATTACK_FLAG1_ADDRESS | INFLICT_POISON_F
+	call CheckLoadedAttackFlag
+	jr nc, .skip_poison
+
+	ld a, 5
+	call SubFromAIScoreGeneticMemory
+	jr .skip_poison
+.not_muk
+	call add1toscore
+
+.skip_poison
+
+	ld a, ATTACK_FLAG2_ADDRESS | HEAL_USER_F
+	call CheckLoadedAttackFlag
+	call c, add1toscore
+
+	ld a, ATTACK_FLAG2_ADDRESS | NULLIFY_OR_WEAKEN_ATTACK_F
+	call CheckLoadedAttackFlag
+	ld a, 2
+	call c, AddToAIScoreGeneticMemory
+
+	ld a, ATTACK_FLAG2_ADDRESS | SWITCH_OPPONENT_POKEMON_F
+	call CheckLoadedAttackFlag
+	call c, add1toscore
+
+	ld a, ATTACK_FLAG2_ADDRESS | DISCARD_ENERGY_F
+	call CheckLoadedAttackFlag
+	ld a, 2
+	call c, SubFromAIScoreGeneticMemory
+
+.flag3_2
+
+	ret
+
+CheckIfAttackKnocksOutDefendingCard_geneticmemory_swapped:
+	call EstimateDamage_VersusDefendingCard_geneticmemory_swapped
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	ld hl, wDamage
+	sub [hl]
+	ret c
+	ret nz
+	scf
+	ret
+
+; stores in wDamage, wAIMinDamage and wAIMaxDamage the calculated damage
+; done to the defending Pokémon by a given card and attack
+; input:
+;	a = attack index to take into account
+;	[hTempPlayAreaLocation_ff9d] = location of attacking card to consider
+EstimateDamage_VersusDefendingCard_geneticmemory_swapped:
+	ld [wSelectedAttack], a
+	ld e, a
+	call SwapTurn
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	ld d, a
+	call CopyAttackDataAndDamage_FromDeckIndex
+	call SwapTurn
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	jr nz, .is_attack
+
+; is a Pokémon Power
+; set wDamage, wAIMinDamage and wAIMaxDamage to zero
+	ld hl, wDamage
+	xor a
+	ld [hli], a
+	ld [hl], a
+	ld [wAIMinDamage], a
+	ld [wAIMaxDamage], a
+	ld e, a
+	ld d, a
+	ret
+
+.is_attack
+; set wAIMinDamage and wAIMaxDamage to damage of attack
+; these values take into account the range of damage
+; that the attack can span (e.g. min and max number of hits)
+	ld a, [wDamage]
+	ld [wAIMinDamage], a
+	ld [wAIMaxDamage], a
+	ld a, EFFECTCMDTYPE_AI
+	call TryExecuteEffectCommandFunction ;i think this is ok without swapturn
+	ld a, [wAIMinDamage]
+	ld hl, wAIMaxDamage
+	or [hl]
+	jr nz, .calculation
+	ld a, [wDamage]
+	ld [wAIMinDamage], a
+	ld [wAIMaxDamage], a
+
+.calculation
+; if temp. location is active, damage calculation can be done directly...
+	ld a, [wTempPlayAreaLocation_cceb];	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a
+	jp z, CalculateDamage_VersusDefendingPokemon_geneticmemory;_swapped
+
+; ...otherwise substatuses need to be temporarily reset to account
+; for the switching, to obtain the right damage calculation...
+	; reset substatus1
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS1
+	call GetTurnDuelistVariable
+	push af
+	push hl
+	ld [hl], $00
+	; reset substatus2
+	ld l, DUELVARS_ARENA_CARD_SUBSTATUS2
+	ld a, [hl]
+	push af
+	push hl
+	ld [hl], $00
+	; reset changed resistance
+	ld l, DUELVARS_ARENA_CARD_CHANGED_RESISTANCE
+	ld a, [hl]
+	push af
+	push hl
+	ld [hl], $00
+	call CalculateDamage_VersusDefendingPokemon_geneticmemory;_swapped
+; ...and subsequently recovered to continue the duel normally
+	pop hl
+	pop af
+	ld [hl], a
+	pop hl
+	pop af
+	ld [hl], a
+	pop hl
+	pop af
+	ld [hl], a
+	ret
+
+CheckIfAttackKnocksOutDefendingCard_geneticmemory:
+	call EstimateDamage_VersusDefendingCard_geneticmemory
+	ld a, DUELVARS_ARENA_CARD_HP
+	call GetNonTurnDuelistVariable
+	ld hl, wDamage
+	sub [hl]
+	ret c
+	ret nz
+	scf
+	ret
+
+; stores in wDamage, wAIMinDamage and wAIMaxDamage the calculated damage
+; done to the defending Pokémon by a given card and attack
+; input:
+;	a = attack index to take into account
+;	[hTempPlayAreaLocation_ff9d] = location of attacking card to consider
+EstimateDamage_VersusDefendingCard_geneticmemory:
+	ld [wSelectedAttack], a
+	ld e, a
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	ld d, a
+	call CopyAttackDataAndDamage_FromDeckIndex
+	ld a, [wLoadedAttackCategory]
+	cp POKEMON_POWER
+	jr nz, .is_attack
+
+; is a Pokémon Power
+; set wDamage, wAIMinDamage and wAIMaxDamage to zero
+	ld hl, wDamage
+	xor a
+	ld [hli], a
+	ld [hl], a
+	ld [wAIMinDamage], a
+	ld [wAIMaxDamage], a
+	ld e, a
+	ld d, a
+	ret
+
+.is_attack
+; set wAIMinDamage and wAIMaxDamage to damage of attack
+; these values take into account the range of damage
+; that the attack can span (e.g. min and max number of hits)
+	ld a, [wDamage]
+	ld [wAIMinDamage], a
+	ld [wAIMaxDamage], a
+	ld a, EFFECTCMDTYPE_AI
+	call TryExecuteEffectCommandFunction
+	ld a, [wAIMinDamage]
+	ld hl, wAIMaxDamage
+	or [hl]
+	jr nz, .calculation
+	ld a, [wDamage]
+	ld [wAIMinDamage], a
+	ld [wAIMaxDamage], a
+
+.calculation
+; if temp. location is active, damage calculation can be done directly...
+	ld a, [wTempPlayAreaLocation_cceb];	ldh a, [hTempPlayAreaLocation_ff9d]
+	or a
+	jr z, CalculateDamage_VersusDefendingPokemon_geneticmemory
+
+; ...otherwise substatuses need to be temporarily reset to account
+; for the switching, to obtain the right damage calculation...
+	; reset substatus1
+	ld a, DUELVARS_ARENA_CARD_SUBSTATUS1
+	call GetTurnDuelistVariable
+	push af
+	push hl
+	ld [hl], $00
+	; reset substatus2
+	ld l, DUELVARS_ARENA_CARD_SUBSTATUS2
+	ld a, [hl]
+	push af
+	push hl
+	ld [hl], $00
+	; reset changed resistance
+	ld l, DUELVARS_ARENA_CARD_CHANGED_RESISTANCE
+	ld a, [hl]
+	push af
+	push hl
+	ld [hl], $00
+	call CalculateDamage_VersusDefendingPokemon_geneticmemory
+; ...and subsequently recovered to continue the duel normally
+	pop hl
+	pop af
+	ld [hl], a
+	pop hl
+	pop af
+	ld [hl], a
+	pop hl
+	pop af
+	ld [hl], a
+	ret
+
+
+; calculates the damage that will be dealt to the player's active card
+; using the card that is located in hTempPlayAreaLocation_ff9d
+; taking into account weakness/resistance/pluspowers/defenders/etc
+; and outputs the result capped at a max of $ff
+; input:
+;	[wAIMinDamage] = base damage
+;	[wAIMaxDamage] = base damage
+;	[wDamage]      = base damage
+;	[hTempPlayAreaLocation_ff9d] = turn holder's card location as the attacker
+CalculateDamage_VersusDefendingPokemon_geneticmemory: ; 14453 (5:4453)
+	ld hl, wAIMinDamage
+	call _CalculateDamage_VersusDefendingPokemon_geneticmemory
+	ld hl, wAIMaxDamage
+	call _CalculateDamage_VersusDefendingPokemon_geneticmemory
+	ld hl, wDamage
+;	fallthrough
+
+_CalculateDamage_VersusDefendingPokemon_geneticmemory: ; 14462 (5:4462)
+	ld e, [hl]
+	ld d, $00
+	push hl
+
+	; load this card's data (genetic memory target) ; no, from here on out its mew, not target
+	ld a, [wTempPlayAreaLocation_cceb];ldh a, [hTempPlayAreaLocation_ff9d]
+	add DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld a, [wLoadedCard2ID]
+	ld [wTempTurnDuelistCardID], a
+
+	; load player's arena card data
+	call SwapTurn
+	ld a, DUELVARS_ARENA_CARD
+	call GetTurnDuelistVariable
+	call LoadCardDataToBuffer2_FromDeckIndex
+	ld a, [wLoadedCard2ID]
+	ld [wTempNonTurnDuelistCardID], a
+	call SwapTurn
+
+	push de
+	call HandleNoDamageOrEffectSubstatus
+	pop de
+	jr nc, .vulnerable
+	; invulnerable to damage
+	ld de, $0
+	jp .done
+.vulnerable
+	ld a, [wTempPlayAreaLocation_cceb]
+	or a
+	call z, HandleDoubleDamageSubstatus
+
+	ld a, [wDamage + 1]
+	or a
+	jr nz, .not_resistant
+
+.handle_weakness
+	ld a, [wTempPlayAreaLocation_cceb];ldh a, [hTempPlayAreaLocation_ff9d]
+	call GetPlayAreaCardColor
+	call TranslateColorToWR
+	ld b, a
+	call SwapTurn
+	call GetArenaCardWeakness
+	call SwapTurn
+	and b
+	jr z, .not_weak
+	; double de
+	sla e
+	rl d
+
+.not_weak
+; handle resistance
+	call SwapTurn
+	call GetArenaCardResistance
+	call SwapTurn
+	and b
+	jr z, .not_resistant
+	; farcall Check_DragonBreath
+	; jr c, .not_resistant
+	ld hl, -30
+	add hl, de
+	ld e, l
+	ld d, h
+
+.not_resistant
+	; bit UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
+	; res UNAFFECTED_BY_WEAKNESS_RESISTANCE_F, d
+	or a
+	; apply pluspower and defender boosts
+	ld a, [wTempPlayAreaLocation_cceb]
+	add CARD_LOCATION_ARENA
+	ld b, a
+	call ApplyAttachedPluspower
+	call SwapTurn
+	ld b, CARD_LOCATION_ARENA
+	call ApplyAttachedDefender
+	call HandleDamageReduction
+	; test if de underflowed
+	bit 7, d
+	jr z, .no_underflow
+	ld de, $0
+
+.no_underflow
+
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetTurnDuelistVariable
+	and DOUBLE_POISONED
+	jr z, .not_poisoned
+
+	ld c, 20
+	and DOUBLE_POISONED & (POISONED ^ $ff)
+	jr nz, .add_poison
+	ld c, 10
+.add_poison
+	ld a, c
+	add e
+	ld e, a
+	ld a, $00
+	adc d
+	ld d, a
+.not_poisoned
+	call SwapTurn
+
+.done
+	pop hl
+	ld [hl], e
+	ld a, d
+	or a
+	ret z
+	; cap damage
+	ld a, $ff
+	ld [hl], a
+	ret

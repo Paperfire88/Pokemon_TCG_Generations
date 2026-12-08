@@ -536,11 +536,11 @@ OpenPlayerHandScreen:
 	bit TYPE_ENERGY_F, c
 	jr nz, PlayEnergyCard
 	call PlayPokemonCard
-	jr c, ReloadCardListScreen ; jump if card not played
+	jp c, ReloadCardListScreen ; jump if card not played
 	jp DuelMainInterface
 .trainer_card
 	call PlayTrainerCard
-	jr c, ReloadCardListScreen ; jump if card not played
+	jp c, ReloadCardListScreen ; jump if card not played
 	jp DuelMainInterface
 
 ; play the energy card with deck index at hTempCardIndex_ff98
@@ -552,7 +552,7 @@ PlayEnergyCard:
 .not_water_energy
 	ld a, [wAlreadyPlayedEnergy]
 	and PLAYED_ENERGY_THIS_TURN
-	jr nz, .already_played_energy
+	jp nz, .already_played_energy
 	call HasAlivePokemonInPlayArea
 	call OpenPlayAreaScreenForSelection ; choose card to play energy card on
 	jp c, DuelMainInterface ; exit if no card was chosen
@@ -571,7 +571,43 @@ PlayEnergyCard:
 	ld a, OPPACTION_PLAY_ENERGY
 	ldh [hOppActionTableIndex], a
 	call PrintAttachedEnergyToPokemon
+.effect
+	ldh a, [hWhoseTurn]
+	ld h, a
+	ldh a, [hTempCardIndex_ff98]
+	ldh [hTempCardIndex_ff9f], a
+	call LoadNonPokemonCardEffectCommands
+	xor a
+	ld a, EFFECTCMDTYPE_PKMN_POWER_TRIGGER
+	call TryExecuteEffectCommandFunction
+	ldh a, [hTempCardIndex_ff9f]
 	call HandleOnPlayEnergyEffects
+	jp DuelMainInterface
+
+
+.rainbow
+	ld a, [wAlreadyPlayedEnergy]
+	or a
+	jr nz, .already_played_energy
+
+	call HasAlivePokemonInPlayArea
+	call OpenPlayAreaScreenForSelection ; choose card to play energy card on
+	jp c, DuelMainInterface ; exit if no card was chosen
+.play_energy_set_played_rainbow
+	ld a, 1
+	ld [wAlreadyPlayedEnergy], a
+.play_energy_rainbow
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ldh [hTempPlayAreaLocation_ffa1], a
+	ld e, a
+	ldh a, [hTempCardIndex_ff98]
+	ldh [hTemp_ffa0], a
+	call PutHandCardInPlayArea
+	call PrintPlayAreaCardList_EnableLCD
+	ld a, OPPACTION_PLAY_ENERGY
+	call PrintAttachedEnergyToPokemon
+
+	farcall Deal10DamageToSelfEffect
 	jp DuelMainInterface
 
 .rain_dance_active
@@ -1242,8 +1278,67 @@ SwitchAttackPage:
 	ld [hl], a
 	ret
 
+; given the card at hTempCardIndex_ff98, for each non-empty, non-Pokemon Power attack slot,
+; prints its information at lines 13 (first attack, if any), and 15 (second attack, if any)
+; also, copies zero, one, or both of the following to wDuelTempList, $ff terminated:
+;   if pokemon's first attack slot isn't empty or a Pokemon Power: <card_index>, 0
+;   if pokemon's second attack slot isn't empty or a Pokemon Power: <card_index>, 1
+; return the amount of non-empty, non-Pokemon Power attacks in a.
+PrintAndLoadAttacksToDuelTempListFromSelectedPokemon:
+    call DrawWideTextBox
+
+    ld a, [hTempPlayAreaLocation_ffa1]
+    add DUELVARS_ARENA_CARD
+    call GetTurnDuelistVariable
+
+    ldh [hTempCardIndex_ff98], a
+    call LoadCardDataToBuffer1_FromDeckIndex
+    ld c, 0
+    ld b, 13
+    ld hl, wDuelTempList
+    xor a
+    ld [wCardPageNumber], a
+    ld de, wLoadedCard1Atk1Name
+    call CheckAttackSlotEmptyOrPokemonPower
+    jr c, .check_second_atk_slot
+    ldh a, [hTempCardIndex_ff98]
+    ld [hli], a
+    xor a
+    ld [hli], a
+    inc c
+    push hl
+    push bc
+    ld e, b
+    ld hl, wLoadedCard1Atk1Name
+    call PrintAttackOrPkmnPowerInformation
+    pop bc
+    pop hl
+    inc b
+    inc b ; 15
+
+.check_second_atk_slot
+    ld de, wLoadedCard1Atk2Name
+    call CheckAttackSlotEmptyOrPokemonPower
+    jr c, .done
+    ldh a, [hTempCardIndex_ff98]
+    ld [hli], a
+    ld a, $01
+    ld [hli], a
+    inc c
+    push hl
+    push bc
+    ld e, b
+    ld hl, wLoadedCard1Atk2Name
+    call PrintAttackOrPkmnPowerInformation
+    pop bc
+    pop hl
+
+.done
+    ld a, c
+    ret
+
 PrintAndLoadAttacksFromActivePokemonToDuelTempList:
-	ld a, DUELVARS_ARENA_CARD	
+	ld a, DUELVARS_ARENA_CARD
 	get_turn_duelist_var
 	ldh [hTempCardIndex_ff98], a
 	ld l, DUELVARS_ARENA_CARD_STAGE
@@ -1475,8 +1570,27 @@ CheckIfEnoughEnergiesOfType:
 	; jump if the energies required of this type are not more than the amount attached
 	jr z, .enough_energies
 	jr c, .enough_energies
-	inc hl
-	retscf
+	;check if rainbow needs to pay for a color
+.rainbow
+    push af
+    ;ld [wAttachedRainbowEnergies], a
+    ld a, [wAttachedRainbowEnergies]
+    or a
+    jr z, .not_enough_energies
+    dec a
+    ld [wAttachedRainbowEnergies], a
+    pop af
+    inc [hl]
+    cp [hl]
+    jr z, .enough_energies
+    jr c, .enough_energies
+    jr .rainbow
+
+.not_enough_energies
+    pop af
+    inc hl
+    scf
+    ret
 
 .enough_energies
 	inc hl
@@ -1503,6 +1617,12 @@ CheckIfActiveCardParalyzedOrAsleep:
 	get_turn_duelist_var
 	call GetCardIDFromDeckIndex
 	cp16 MUNCHLAX
+	jr z, .inmune_to_Sleep
+	call GetCardIDFromDeckIndex
+	cp16 MUNNA
+	jr z, .inmune_to_Sleep
+	call GetCardIDFromDeckIndex
+	cp16 MUSHARNA
 	jr z, .inmune_to_Sleep
 	cp16 SNORLAX
 	jr z, .inmune_to_Sleep
@@ -2637,31 +2757,12 @@ DrawDuelHUD:
 	ld b, a
 	ld c, [hl] ; wHUDEnergyAndHPBarsY
 	inc c
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_PLUSPOWER
+	ld a, DUELVARS_ARENA_CARD_ATTACHED_TOOL
 	get_turn_duelist_var
 	or a
-	jr z, .check_defender
-	ld a, SYM_PLUSPOWER
-	call WriteVRAM1ByteToBGMap0
-	inc b
-	ld a, [hl] ; number of attached Pluspower
-	add SYM_0
-	call WriteByteToBGMap0
-	dec b
-.check_defender
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
-	get_turn_duelist_var
-	or a
-	jr z, .done
-	inc c
+	ret z
 	ld a, SYM_DEFENDER
-	call WriteVRAM1ByteToBGMap0
-	inc b
-	ld a, [hl] ; number of attached Defender
-	add SYM_0
-	call WriteByteToBGMap0
-.done
-	ret
+	jp WriteByteToBGMap0
 
 ; draws an horizontal line that separates the arena side of each duelist
 ; also colorizes the line on CGB
@@ -4298,8 +4399,6 @@ PrintAttackOrPkmnPowerInformation:
 	; if in Attack menu and attack 1 description exists, print at 18,e:
 	ld b, 18
 	ld c, e
-	ld a, SYM_SPACE
-	call WriteByteToBGMap0
 .print_damage
 	inc hl
 	inc hl
@@ -4308,6 +4407,14 @@ PrintAttackOrPkmnPowerInformation:
 	ld a, [hl]
 	or a
 	jr z, .print_category
+	cp 100
+	jr z, .100
+	; print attack damage at 15,(e+1) if non-0
+	ld b, 15 ; unless damage has three digits, this is effectively 16
+	ld c, e
+	call WriteTwoDigitNumberInTxSymbolFormat
+	jr .print_category
+.100
 	; print attack damage at 15,(e+1) if non-0
 	ld b, 14 ; unless damage has three digits, this is effectively 16
 	ld c, e
@@ -4672,6 +4779,9 @@ DisplayEnergyOrTrainerCardPage:
 	ld a, [wLoadedCard1Type]
 	cp TYPE_TRAINER
 	jr c, .not_trainer_card
+	ld hl, CardPageToolTextData
+	cp TYPE_TOOL
+	jr z, .got_card_tag
 	ld hl, CardPageSupporterTextData
 	cp TYPE_SUPPORTER
 	jr z, .got_card_tag
@@ -4701,6 +4811,9 @@ CardPageSupporterTextData:
 	db $ff
 CardPageItemTextData:
 	textitem 2, 5, ItemText
+	db $ff
+CardPageToolTextData:
+	textitem 1, 5, ToolText
 	db $ff	
 ; display the card details of the card in wLoadedCard1
 ; print the text at hl
@@ -4817,6 +4930,15 @@ _HasAlivePokemonInPlayArea:
 	ret nz
 	retscf
 
+HandlePlayerSelectionPokemonInPlayArea_AllowCancel:
+	call HasAlivePokemonInPlayArea
+.select
+	call OpenPlayAreaScreenForSelection
+	ld a, $ff
+	ret c
+	ldh a, [hTempPlayAreaLocation_ff9d]
+	ret
+
 OpenPlayAreaScreenForViewing:
 	ld a, START + A_BUTTON
 	jr DisplayPlayAreaScreen
@@ -4882,10 +5004,34 @@ DisplayPlayAreaScreen:
 	get_turn_duelist_var
 	cp -1
 	jr z, .asm_6022
-	call GetCardIDFromDeckIndex
-	call LoadCardDataToBuffer1_FromCardID
-	call OpenCardPage_FromCheckPlayArea
-	jr .asm_6022
+; view the selected card
+; call GetCardIDFromDeckIndex
+; call LoadCardDataToBuffer1_FromCardID
+; call OpenCardPage_FromCheckPlayArea
+; jr .asm_6022
+; view all cards in the selected location
+	ld a, [wCurPlayAreaSlot]
+	call .CreateArenaOrBenchCardList
+	jr c, .skip_ahead ; no cards found
+	ld a, [wSelectedDuelSubMenuItem]
+	ld b, a
+	ld a, [wNoItemSelectionMenuKeys]
+	ld c, a
+	push bc
+	call InitAndDrawCardListScreenLayout
+	ldtx hl, ChooseTheCardYouWishToExamineText
+	ldtx de, DuelistPlayAreaText
+	call SetCardListHeaderText
+	ld a, A_BUTTON | START
+	ld [wNoItemSelectionMenuKeys], a
+	call DisplayCardList
+	pop bc
+	ld a, b
+	ld [wSelectedDuelSubMenuItem], a
+	ld a, c
+	ld [wNoItemSelectionMenuKeys], a
+	jp .asm_6022
+
 .asm_6091
 	ld a, [wExcludeArenaPokemon]
 	ld c, a
@@ -4900,7 +5046,7 @@ DisplayPlayAreaScreen:
 	get_turn_duelist_var
 	or a
 	jr nz, .asm_60ac
-	jr .skip_ahead
+	jp .skip_ahead
 .asm_60ac
 	pop af
 	ldh [hTempCardIndex_ff98], a
@@ -4914,6 +5060,41 @@ DisplayPlayAreaScreen:
 	ldh a, [hTempPlayAreaLocation_ff9d]
 	ldh [hCurMenuItem], a
 	retscf
+
+; fill wDuelTempList with the turn holder's cards
+; in the arena or in a bench slot (their 0-59 deck indexes).
+; if a == 0: search in CARD_LOCATION_ARENA
+; if a != 0: search in CARD_LOCATION_BENCH_[A]
+; return carry if no cards were found
+.CreateArenaOrBenchCardList
+	or CARD_LOCATION_PLAY_AREA
+	ld c, a
+	ld de, wDuelTempList
+	ld a, DUELVARS_CARD_LOCATIONS
+	call GetTurnDuelistVariable
+.next_card_loop
+	ld a, [hl]
+	cp c
+	jr nz, .skip_card ; jump if not in specified play area location
+	ld a, l
+	ld [de], a ; add to wDuelTempList
+	inc de
+.skip_card
+	inc l
+	ld a, l
+	cp DECK_SIZE
+	jr c, .next_card_loop
+; all cards checked
+	ld a, $ff
+	ld [de], a
+	ld a, [wDuelTempList]
+	cp $ff
+	jr z, .no_cards_found
+	or a
+	ret
+.no_cards_found
+	scf
+	ret
 
 PlayAreaScreenMenuParameters_ActivePokemonIncluded:
 	db 0, 0 ; cursor x, cursor y
@@ -5349,23 +5530,7 @@ PrintPlayAreaCardHeader:
 .skip_status
 	; finally check whether to print the Pluspower and/or Defender symbols
 	ld a, [wCurPlayAreaSlot]
-	add DUELVARS_ARENA_CARD_ATTACHED_PLUSPOWER
-	get_turn_duelist_var
-	or a
-	jr z, .not_pluspower
-	ld a, [wCurPlayAreaY]
-	inc a
-	ld c, a
-	ld b, 15
-	ld a, SYM_PLUSPOWER
-	call WriteVRAM1ByteToBGMap0
-	inc b
-	ld a, [hl]
-	add SYM_0
-	call WriteByteToBGMap0
-.not_pluspower
-	ld a, [wCurPlayAreaSlot]
-	add DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
+	add DUELVARS_ARENA_CARD_ATTACHED_TOOL
 	get_turn_duelist_var
 	or a
 	jr z, .not_defender
@@ -5839,8 +6004,17 @@ DisplayOpponentUsedAttackScreen:
 ; hTempCardIndex_ff9f contains the card's deck index
 DisplayUsedTrainerCardDetailScreen::
 	ldh a, [hTempCardIndex_ff9f]
+	call LoadCardDataToBuffer1_FromDeckIndex
+	ld a, [wLoadedCard1Type]
+	cp TYPE_TRAINER
+	jr c, .tool
+	cp TYPE_SUPPORTER
+	jr c, .tool
+	ldh a, [hTempCardIndex_ff9f]
 	ldtx hl, UsedText
 	jp DisplayCardDetailScreen
+.tool
+	jp PrintAttachedEnergyToPokemon
 
 ; prints the name and description of a trainer card, along with the
 ; "Used xxx" text in a text box. this function is used to show the player
@@ -6536,6 +6710,13 @@ DrawWideTextBox_WaitForInput_Bank1:
 
 ; apply and/or refresh status conditions and other events that trigger between turns
 HandleBetweenTurnsEvents:
+	farcall CheckCannotUseDueToStatus_OnlyToxicGasIfANon0
+	jr c, .nothing
+	ld de, FLORGES
+	call CountPokemonIDInPlayArea
+    jr nc, .nothing
+    farcall FloralBreeze_PlayAreaHealEffect
+.nothing
 	call IsArenaPokemonAsleepOrPoisoned
 	jr c, .something_to_handle
 	cp PARALYZED
@@ -6544,9 +6725,7 @@ HandleBetweenTurnsEvents:
 	call IsArenaPokemonAsleepOrPoisoned
 	call SwapTurn
 	jr c, .something_to_handle
-	call DiscardAttachedPluspowers
 	call SwapTurn
-	call DiscardAttachedDefenders
 	jp SwapTurn
 
 .something_to_handle
@@ -6594,7 +6773,6 @@ HandleBetweenTurnsEvents:
 	call WaitForWideTextBoxInput
 
 .discard_pluspower
-	call DiscardAttachedPluspowers
 	call SwapTurn
 	ld a, DUELVARS_ARENA_CARD
 	get_turn_duelist_var
@@ -6613,35 +6791,8 @@ HandleBetweenTurnsEvents:
 	jr c, .asm_6c3a
     call HandleSleepCheck
 .asm_6c3a
-	call DiscardAttachedDefenders
 	call SwapTurn
 	jp HandleBetweenTurnKnockOuts
-
-; discard any PLUSPOWER attached to the turn holder's arena and/or bench Pokemon
-DiscardAttachedPluspowers:
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_PLUSPOWER
-	get_turn_duelist_var
-	ld e, MAX_PLAY_AREA_POKEMON
-	xor a
-.unattach_pluspower_loop
-	ld [hli], a
-	dec e
-	jr nz, .unattach_pluspower_loop
-	ld de, PLUSPOWER
-	jp MoveCardToDiscardPileIfInArena
-
-; discard any DEFENDER attached to the turn holder's arena and/or bench Pokemon
-DiscardAttachedDefenders:
-	ld a, DUELVARS_ARENA_CARD_ATTACHED_DEFENDER
-	get_turn_duelist_var
-	ld e, MAX_PLAY_AREA_POKEMON
-	xor a
-.unattach_defender_loop
-	ld [hli], a
-	dec e
-	jr nz, .unattach_defender_loop
-	ld de, DEFENDER
-	jp MoveCardToDiscardPileIfInArena
 
 ; return carry if the turn holder's arena Pokemon card is asleep, poisoned, or double poisoned.
 ; also, if confused, paralyzed, or asleep, return the status condition in a.
@@ -7293,6 +7444,7 @@ ReplaceKnockedOutPokemon:
 	get_turn_duelist_var
 	or a
 	ret nz
+	call CheckExpShare
 	call ClearAllStatusConditions
 	call HasAlivePokemonInBench
 	jr nc, .can_replace_pokemon
@@ -7344,6 +7496,37 @@ ReplaceKnockedOutPokemon:
 	ldh a, [hTemp_ffa0]
 	ldh [hTempPlayAreaLocation_ff9d], a
 	jr .replace_pokemon
+
+CheckExpShare:
+   	ld b, CARD_LOCATION_ARENA
+   	ld c, 6
+.loop
+   	call CountExpShareEffect
+    cp 1
+    call nc, ExpShareEffect
+    inc b
+    dec c
+    ret z
+    jr .loop
+; needs location in b, returns ammount in a
+CountExpShareEffect:
+	call GetTurnDuelistVariable
+	ld de, EXPSHARE
+	call CountCardIDInLocation
+	ret
+ExpShareEffect:
+	push bc
+	xor a ; PLAY_AREA_ARENA
+	call CreateArenaOrBenchEnergyCardList
+	jr c, .done
+    farcall HandleActivePokemonAndBasicEnergySelectionScreen
+    jr c, .done
+    farcall ExpShareSelectEffect
+    ret c
+    farcall EnergySwitch_TransferEffect
+.done
+    pop bc
+    ret
 
 Func_6fa5:
 	call CountKnockedOutPokemon
@@ -8170,4 +8353,3 @@ HandleModifiedAttackCost_PointToAttackName:
 	ld de, CARD_DATA_ATTACK1_NAME - CARD_DATA_ATTACK1_ENERGY_COST
 	add hl, de
 	ret
-	

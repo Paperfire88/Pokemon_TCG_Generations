@@ -67,7 +67,7 @@ FindRandomCards:
 	dw FERROTHORN                     ; $2b
 	dw MAREEP
 	dw UMBREON
-	dw KABUTO                      ; $8b
+	dw SHIELDON                      ; $8b
 	dw LITWICK
 	dw YANMEGA                    ; $22
 	dw BRUXISH                ; $91
@@ -110,7 +110,7 @@ FindRandomCards:
 	dw SKARMORY
 	dw LUCARIO
 	dw NACLI                      ; $84
-	dw KABUTOPS                    ; $8c
+	dw BASTIODON                    ; $8c
 	dw SNEASEL                    ; $57
 	dw MAGNETON               ; $6b
 	dw CYCLIZAR             ; $ae
@@ -154,7 +154,7 @@ FindRandomCards:
 	dw CORVIKNIGHT                ; $a5
 	dw GOLBAT                      ; $1b
 	dw KIRLIA
-	dw OMASTAR                     ; $5d
+	dw GARCHOMP                     ; $5d
 	dw BOUNSWEET                  ; $23
 	dw SHELMET                    ; $14
 	dw MAGMORTAR                 ; $3c
@@ -215,9 +215,9 @@ FindRandomCards:
 	dw GOOMY                     ; $bf
 	dw ZEBSTRIKA                 ; $67
 	dw CLAWITZER                     ; $50
-	dw DEWGONG                     ; $4c
+	dw FROSMOTH                     ; $4c
 	dw KLINKLANG
-	dw SEEL                        ; $4b
+	dw SNOM                        ; $4b
 	dw DEINO                        ; $8e
 	dw METANG
 	dw GARGANACL                ; $85
@@ -320,13 +320,13 @@ FindRandomCards:
 	dw INKAY               ; $92
 	dw GYARADOS
 	dw TINKATUFF
-	dw OMANYTE                     ; $5c
+	dw GABITE                     ; $5c
 	dw CHARIZARD
 	dw BRONZOR
 	dw WINGULL                    ; $4d
 	dw EELEKTRIK                      ; $e8
 	dw AMPHAROS
-	dw DRUDDIGON
+	dw Armarouge
 	dw DREDNAW               ; $5a
 	dw SHIFTRY
 	dw TAILOW                     ; $a9

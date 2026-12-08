@@ -105,7 +105,7 @@ FirstStrikeCardList:
 	card_item KOMMO_O,             3
 	card_item BILL,             4
     card_item PROFESSOR_OAK,           3
-    card_item RARE_CANDY,    3
+    card_item WALLY,    3
     card_item ENERGY_REMOVAL,    2
     card_item SWITCH,            2
     card_item PLUSPOWER,        3
@@ -198,7 +198,7 @@ ExcavationCardList:
 	card_item FLYGON,			   3
 	card_item PROFESSOR_OAK,       3
 	card_item BILL,                4
-	card_item RARE_CANDY,     3
+	card_item WALLY,     3
 	card_item DEFENDER,   2
 	card_item POTION, 2
 	card_item FULL_HEAL, 1
@@ -225,7 +225,7 @@ RockCrusherCardList:
 	card_item FULL_HEAL, 1
 	card_item DEFENDER,                 2
 	card_item BOSS_ORDERS,                  2
-	card_item RARE_CANDY, 3
+	card_item WALLY, 3
 	deck_list_end
 
 BlueWaterCardList:
@@ -236,8 +236,8 @@ BlueWaterCardList:
 	card_item TYMPOLE,            2
 	card_item PALPITOAD,          1
 	card_item SEISMITOAD,          1
-	card_item SEEL,               2
-	card_item DEWGONG,            1
+	card_item SNOM,               2
+	card_item FROSMOTH,            1
 	card_item WINGULL,           2
 	card_item PELIPPER,           1
 	card_item CLAUNCHER,             2
@@ -247,8 +247,8 @@ BlueWaterCardList:
 	card_item SNEASEL,           1
 	card_item WEAVILE,           1
 	card_item CHEWTLE,             1
-	card_item OMANYTE,            1
-	card_item OMASTAR,            1
+	card_item GABITE,            1
+	card_item GARCHOMP,            1
 	card_item RELICANTH,      1
 	card_item PROFESSOR_OAK,      1
 	card_item BILL,               2
@@ -263,8 +263,8 @@ BlueWaterCardList:
 OnTheBeachCardList:
 	deck_list_start
 	card_item WATER_ENERGY,   16
-	card_item SEEL,            4
-	card_item DEWGONG,         3
+	card_item SNOM,            4
+	card_item FROSMOTH,         3
 	card_item WINGULL,        3
 	card_item PELIPPER,        2
 	card_item HORSEA,            4
@@ -335,7 +335,7 @@ RainDancerCardList:
 	card_item KINGDRA,                 3
 	card_item WINGULL,                2
 	card_item PROFESSOR_OAK,          3
-	card_item RARE_CANDY,         3
+	card_item WALLY,         3
 	card_item ENERGY_SEARCH,            3
 	card_item ENERGY_RETRIEVAL,        2
 	card_item ENERGY_REMOVAL,          3
@@ -444,7 +444,7 @@ ZappingSelfdestructCardList:
 	card_item ELECTIVIRE, 2
 	card_item PROFESSOR_OAK,            4
 	card_item BILL,                     4
-	card_item RARE_CANDY,                     3
+	card_item WALLY,                     3
 	card_item ENERGY_RETRIEVAL,                   1
 	card_item ENERGY_SEARCH,                     3
 	card_item POKEMON_COMMUNICATION, 2
@@ -469,7 +469,7 @@ InsectCollectionCardList:
 	card_item SCYTHER,          1
 	card_item SCIZOR,           1
 	card_item BILL,             2
-	card_item RARE_CANDY,  2
+	card_item WALLY,  2
 	card_item SWITCH,           2
 	card_item POKE_BALL,        2
 	card_item POKEDEX,          2
@@ -487,7 +487,7 @@ JungleCardList:
 	card_item DECIDUEYE, 4
 	card_item SHELMET, 4
 	card_item BILL,             3
-	card_item RARE_CANDY, 3
+	card_item WALLY, 3
 	card_item ENERGY_RETRIEVAL, 2
 	card_item ENERGY_SEARCH,    4
 	card_item POKE_BALL,        4
@@ -511,7 +511,7 @@ FlowerGardenCardList:
 	card_item BILL, 3
 	card_item PROFESSOR_OAK, 3
 	card_item POKEMON_COMMUNICATION,    3
-	card_item RARE_CANDY,          3
+	card_item WALLY,          3
 	card_item ENERGY_SEARCH,            3
 	card_item SWITCH,                   2
 	card_item POTION,                   2
@@ -550,7 +550,7 @@ FlowerPowerCardList:
 	card_item TANGROWTH,         4
 	card_item PROFESSOR_OAK,     3
 	card_item BILL,              4
-	card_item RARE_CANDY,   3
+	card_item WALLY,   3
 	card_item ENERGY_RETRIEVAL,  1
 	card_item ENERGY_SEARCH,     4
 	card_item ENERGY_REMOVAL,    3
@@ -602,7 +602,7 @@ DreamEaterHaunterCardList:
 	card_item BELDUM, 4
 	card_item PROFESSOR_OAK,            3
 	card_item BILL,                     3
-	card_item RARE_CANDY,          2
+	card_item WALLY,          2
 	card_item BOSS_ORDERS,             1
 	card_item POTION,                   2
 	card_item POKEMON_FLUTE, 3
@@ -780,7 +780,7 @@ WondersOfScienceCardList:
 	card_item POTION,     1
 	card_item FULL_HEAL,     1
 	card_item ENERGY_REMOVAL,    3
-	card_item RARE_CANDY,         4
+	card_item WALLY,         4
 	card_item PLUSPOWER,         1
 	card_item BOSS_ORDERS,         1
 	card_item COPYCAT,         1
@@ -881,7 +881,7 @@ FireChargeCardList:
 	card_item BILL,              4
 	card_item ENERGY_RETRIEVAL,  1
 	card_item SUPER_ENERGY_RETRIEVAL, 1
-	card_item RARE_CANDY, 3
+	card_item WALLY, 3
 	card_item ENERGY_SEARCH,     3
 	card_item ENERGY_REMOVAL,    3
 	card_item PLUSPOWER,         2
@@ -952,9 +952,9 @@ FroakieAndFriendsCardList:
 	card_item FROAKIE,        3
 	card_item FROGADIER,          2
 	card_item GRENINJA,    1
-	card_item SEEL,         2
+	card_item SNOM,         2
 	card_item CHEWTLE,         2
-	card_item SEEL,         2
+	card_item SNOM,         2
 	card_item BUIZEL,     1
 	card_item HORSEA,     2
 	card_item ZIGZAGOON,             2
@@ -1099,8 +1099,8 @@ LegendaryRaikouCardList:
 LegendarySuicuneCardList:
 	deck_list_start
 	card_item WATER_ENERGY,     18
-	card_item SEEL,            4
-	card_item DEWGONG,     3
+	card_item SNOM,            4
+	card_item FROSMOTH,     3
 	card_item SUICUNE,     3
 	card_item EEVEE,             4
 	card_item GLACEON, 2
@@ -1130,7 +1130,7 @@ LegendaryLugiaCardList:
 	card_item LUGIA,           4
 	card_item PROFESSOR_OAK,            4
 	card_item BILL,            4
-	card_item RARE_CANDY,          3
+	card_item WALLY,          3
 	card_item ENERGY_SEARCH,            3
 	card_item POKE_BALL, 3
 	card_item ENERGY_REMOVAL,           4
@@ -1153,7 +1153,7 @@ MysteriousPokemonCardList:
 	card_item MEW,         2
 	card_item PROFESSOR_OAK,    1
 	card_item BILL,             2
-	card_item RARE_CANDY,  2
+	card_item WALLY,  2
 	card_item ENERGY_REMOVAL,   1
 	card_item SWITCH,           2
 	card_item POKEMON_CENTER,   1
@@ -1222,8 +1222,8 @@ WaterAndFightingDeckCardList:
 	card_item TYMPOLE,                  2
 	card_item PALPITOAD,                1
 	card_item SEISMITOAD,                1
-	card_item SEEL,                     2
-	card_item DEWGONG,                  1
+	card_item SNOM,                     2
+	card_item FROSMOTH,                  1
 	card_item BASCULIN,                  2
 	card_item BASCULEGION,                  1
 	card_item DEWPIDER,                   2

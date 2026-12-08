@@ -328,16 +328,16 @@ Clerk3Text:
 Gal1WantToTrade1Text:
 	text "We don't use Fire Pokémon cards"
 	line "here at the Water Club."
-	line "I have this rare DRUDDIGON, but"
+	line "I have this rare Armarouge, but"
 	line "I prefer RELICANTH."
 	line "If you own a RELICANTH, would you"
-	line "mind trading it for my DRUDDIGON?"
+	line "mind trading it for my Armarouge?"
 	done
 
 Gal1WantToTrade2Text:
 	text "Hi! We meet again!"
 	line "Have you decided to trade your"
-	line "RELICANTH for my rare DRUDDIGON?"
+	line "RELICANTH for my rare Armarouge?"
 	done
 
 Gal1WouldYouLikeToTradeText:
@@ -360,7 +360,7 @@ Gal1DontOwnCardText:
 
 Gal1CardInDeckText:
 	text "OK! Let's trade your RELICANTH"
-	line "for my DRUDDIGON..."
+	line "for my Armarouge..."
 	line "Oh! I see your RELICANTH"
 	line "is included in your deck."
 	line "I'd feel guilty taking a card"
@@ -370,12 +370,12 @@ Gal1CardInDeckText:
 
 Gal1LetsTradeText:
 	text "OK then, let's trade your"
-	line "RELICANTH for my DRUDDIGON."
+	line "RELICANTH for my Armarouge."
 	done
 
 Gal1TradeCompleteText:
 	text "<RAMNAME> traded a RELICANTH"
-	line "for an DRUDDIGON!"
+	line "for an Armarouge!"
 	done
 
 Gal1ThanksText:

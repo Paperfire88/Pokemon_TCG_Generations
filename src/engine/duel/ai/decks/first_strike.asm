@@ -56,7 +56,7 @@ AIActionTable_FirstStrike:
 
 .list_prize
 	dw KOMMO_O
-	dw RARE_CANDY
+	dw WALLY
 	dw NULL
 
 .store_list_pointers

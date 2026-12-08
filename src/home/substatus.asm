@@ -94,8 +94,12 @@ HandleDamageReductionExceptSubstatus2::
 	ld hl, wTempNonTurnDuelistCardID
 	cphl SPIRITOMB
 	jr z, .prevent_less_than_30_damage ; invisible wall
-	; cphl KABUTO
-	; jr z, .halve_damage2 ; kabuto armor
+	ld a, DUELVARS_ARENA_CARD_STATUS
+	call GetNonTurnDuelistVariable
+	or a
+	ret z
+	cphl GLALIE
+	jr z, .reduce_damage_by_20 ; kabuto armor
 	ret	
 .no_damage
 	ld de, 0
@@ -147,7 +151,7 @@ HandleDamageReductionExceptSubstatus2::
 	ld e, l
 	ld d, h
 	ret
-; check for Invisible Wall, Kabuto Armor, NShield, or Transparency, in order to
+; check for Invisible Wall, Shieldon Armor, NShield, or Transparency, in order to
 ; possibly reduce or make zero the damage at de.
 HandleDamageReductionOrNoDamageFromPkmnPowerEffects::
 	ld a, [wLoadedAttackCategory]
@@ -160,7 +164,7 @@ HandleDamageReductionOrNoDamageFromPkmnPowerEffects::
 	ld a, [wTempPlayAreaLocation_cceb]
 	or a
 	call nz, HandleDamageReductionExceptSubstatus2.pkmn_power
-	push de ; push damage from call above, which handles Invisible Wall and Kabuto Armor
+	push de ; push damage from call above, which handles Invisible Wall and Shieldon Armor
 	call HandleNoDamageOrEffectSubstatus.pkmn_power
 	call nc, HandleTransparency
 	pop de ; restore damage
@@ -272,7 +276,7 @@ HandleNShieldAndTransparency::
 	add e
 	get_turn_duelist_var
 	call GetCardIDFromDeckIndex
-	cp16 MIMIKYU
+	cp16 HEAVY_BALL
 	jr z, .nshield
 	cp16 HEAVY_BALL
 	jr z, .transparency
@@ -401,7 +405,7 @@ HandleNoDamageOrEffectSubstatus::
 	ret nc
 .pkmn_power
 	ld hl, wTempNonTurnDuelistCardID
-	cphl MIMIKYU
+	cphl HEAVY_BALL
 	jr z, .neutralizing_shield
 	or a
 	ret
@@ -486,7 +490,7 @@ NoDamageOrEffectTextIDTable::
 	tx NoDamageOrEffectDueToTransparencyText ; NO_DAMAGE_OR_EFFECT_TRANSPARENCY
 	tx NoDamageOrEffectDueToNShieldText      ; NO_DAMAGE_OR_EFFECT_NSHIELD
 
-; return carry if turn holder has Omanyte and its Clairvoyance Pkmn Power is active
+; return carry if turn holder has Gabite and its Clairvoyance Pkmn Power is active
 IsClairvoyanceActive::
 	call CheckCannotUseDueToStatus_OnlyToxicGasIfANon0
 	ret c
@@ -516,7 +520,7 @@ CheckCannotUseDueToStatus_OnlyToxicGasIfANon0::
 	retscf
 .check_toxic_gas
 	push de
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	pop de
 	ldtx hl, UnableDueToToxicGasText
@@ -694,7 +698,7 @@ GetLoadedCard1RetreatCost::
 	ld a, [wLoadedCard1RetreatCost] ; return regular retreat cost
 	ret
 .dodrio_found
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	jr c, .muk_found
 	ld a, DUELVARS_ARENA_CARD_SUBSTATUS3
@@ -732,10 +736,6 @@ CheckCantRetreatDueToPoisonReef::
 	ld a, [hl]
 	cp $ff
 	jr z, .done
-	call GetCardIDFromDeckIndex
-	cp16 DRAGALGE
-	jr nz, .next
-	inc c
 .next
 	inc hl
 	jr .loop
@@ -783,7 +783,7 @@ IsPrehistoricPowerActive::
 	ret nc
 	call CheckCannotUseDueToStatus_OnlyToxicGasIfANon0
 	ret c
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	ldtx hl, UnableToEvolveDueToPrehistoricPowerText
 	ccf
@@ -848,7 +848,7 @@ IsRainDanceActive::
 	ret nc ; return if no Pkmn Power-capable Blastoise found in turn holder's play area
 	call CheckCannotUseDueToStatus_OnlyToxicGasIfANon0
 	ret c
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	ccf
 	ret
@@ -979,11 +979,11 @@ ApplyStrikesBack_AgainstResidualAttack::
 	call DrawDuelHUDs
 	retscf
 
-; if the id of the card provided in register a as a deck index is KABUTOPS,
+; if the id of the card provided in register a as a deck index is BASTIODON,
 ; clear the changed type of all arena and bench Pokemon
 ClearChangedTypesIfMuk::
 	call GetCardIDFromDeckIndex
-	cp16 KABUTOPS
+	cp16 BASTIODON
 	ret nz
 	call SwapTurn
 	call .zero_changed_types

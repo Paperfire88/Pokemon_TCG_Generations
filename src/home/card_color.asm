@@ -96,7 +96,8 @@ HandleEnergyBurn::
 	ld a, DUELVARS_ARENA_CARD
 	get_turn_duelist_var
 	call GetCardIDFromDeckIndex
-	cp16 EMBOAR
+	ld a, e
+	cp16 KINGDRA
 	ret nz
 	xor a
 	call CheckCannotUseDueToStatus_OnlyToxicGasIfANon0
@@ -109,5 +110,5 @@ HandleEnergyBurn::
 	dec c
 	jr nz, .zero_next_energy
 	ld a, [wTotalAttachedEnergies]
-	ld [wAttachedEnergies], a
+	ld [wAttachedEnergies + WATER], a
 	ret

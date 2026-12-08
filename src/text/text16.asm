@@ -41,8 +41,8 @@ SilentFateName:
 	done
 SilentFateDescription:	
 	text "The Defending PKMN is now Asleep."
-	line "[If it has an Ability, it's also"
-	line "Burned.]"
+	line "If it had an Ability, it's also"
+	line "Burned. You can Switch-out this PKMN"
 	done
 CryoBlizzardName:
 	text "Cryo Blizzard"
@@ -149,8 +149,9 @@ ElectrowebName:
 ElectrowebDescription:
 	text "The Defending PKMN Retreat cost is 1"
 	line "<COLORLESS> more until the end of the next"
-	line "turn, and if it had an Ability, its"
-	line "also paralyzed."
+	line "turn, if it had an Ability, its"
+	line "also paralyzed and this PKMN takes"
+	line "10 recoil damage."
 	done
 CobwebTripName:
 	text "Cobweb Trip"
@@ -370,8 +371,8 @@ ConductivityDescription:
 	text "Whenever your opponent attaches an"
 	line "Energy card from their hand to 1 of"
 	line "their PKMN, put 1 damage counter on"
-	line "that PKMN. You can only activate"
-	line "1 [Conductivity] each time."
+	line "that PKMN. The effect of"
+	line "[Conductivity] doesn't stack."
 	done		
 GigavoltName:
 	text "Gigavolt"
@@ -415,7 +416,7 @@ RageFistName:
 	done
 RageFistDescription:
 	text "If this PKMN is confused, this does"
-	line "+50 damage. If you didn't KO the"
+	line "+50 damage. If you didn't K.O. the"
 	line "opponent's active PKMN, this PKMN"
 	line "is now confused."
 	done	
@@ -674,12 +675,10 @@ IronWillName:
 	text "Iron Will"
 	done
 IronWillDescription:
-	text "Once per turn, search your deck for"
-	line "1 <DEFENDER> DEFENDER. Show it to your"
-	line "opponent and put it into your hand."
-	line "Then, put 1 <HP_NOK> damage counter on"
-	line "your active PKMN. then, Shuffle"
-	line "your deck."
+	text "If your active PKMN has any <METAL>"
+	line "energy attached to it: Your PKMN"
+	line "take -10 damage (before Weakness"
+	line "and/or Resistance)."
 	done
 SteelTackleName:
 	text "Steel Tackle"
@@ -730,8 +729,8 @@ MiracleOracleName:
 	text "Miracle Oracle"
 	done
 MiracleOracleDescription:
-	text "ONCE PER TURN, You can DISCARD 1"
-	line "CARD. THEN, DRAW A CARD."
+	text "Once per turn, you can discard 1"
+	line "card. then, draw a card."
 	done
 MirrorDrawName:
 	text "Mirror Draw"
@@ -951,6 +950,9 @@ YouCannotUseSupporterCardsDuringTheFirstTurnText:
 	done
 SupporterText:
 	text "Supporter"
+	done
+ToolText:
+	text "Pkmn Tool"
 	done
 ItemText:
 	text "Item"

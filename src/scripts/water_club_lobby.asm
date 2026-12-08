@@ -63,8 +63,8 @@ Script_Gal1:
 	print_npc_text Gal1LetsTradeText
 	print_text Gal1TradeCompleteText
 	take_card RELICANTH
-	give_card DRUDDIGON
-	show_card_received_screen DRUDDIGON
+	give_card Armarouge
+	show_card_received_screen Armarouge
 	print_npc_text Gal1ThanksText
 	quit_script_fully
 

@@ -471,13 +471,13 @@ VaporeonLv42Description:
 	line "OG illustrator: (Naoki Saito)"
 	done
 
-OmanyteDescription:
+GabiteDescription:
 	text "Booster Pack: (LOST ISLE)"
 	line "OG Set: (Neo Destiny 37)"
 	line "OG illustrator: (Tomokazu Komiya)"
 	done
 
-OmastarDescription:
+GarchompDescription:
 	text "Booster Pack: (LOST ISLE)"
 	line "OG Set: (Arceus 23)"
 	line "OG illustrator: (Hajime Kusajima)"
@@ -741,13 +741,13 @@ RhydonDescription:
 	line "OG illustrator: (KEIICHIRO ITO)"
 	done
 
-KabutoDescription:
+ShieldonDescription:
 	text "Booster Pack: (LOST ISLE)"
 	line "OG Set: (Power Keepers 51)"
 	line "OG illustrator: (Ken SUGIMORI)"
 	done
 
-KabutopsDescription:
+BastiodonDescription:
 	text "Booster Pack: (LOST ISLE)"
 	line "OG Set: (Holon Phantoms 9)"
 	line "OG illustrator: (Masakazu Fukuda)"

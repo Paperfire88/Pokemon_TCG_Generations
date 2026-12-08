@@ -163,7 +163,7 @@ HealDescription:
 	done
 
 PetalDanceName:
-	text "SweeT Impact"
+	text "Sweet Impact"
 	done
 
 PetalDanceDescription:
@@ -370,10 +370,12 @@ SelfdestructName:
 	done
 
 WeezingsSelfdestructDescription:
-	text "Does 10 damage to each PKMN on"
-	line "each player's Bench. (Don't apply"
-	line "Weakness/Resistance.)" 
-	line "does 60 damage to itself."
+	text "Take 80 recoil damage. Then, Deal 10"
+	line "damage to each player's PKMN in the"
+	line "Bench (Don't apply Weakness and/or"
+	line "Resistance). and if you do, Move any"
+	line "number of Energies attached to this"
+	line "PKMN to another of your own."
 	done
 
 TangelaName:
@@ -868,8 +870,10 @@ MeteorMashName:
 	done
 
 MeteorMashDescription:
-	text "Does +20 damage for each <FIGHTING> Energy"
-	line "attached to this PKMN."
+	text "Flip a coin. If heads, this attack"
+	line "does +30 damage. If this PKMN has"
+	line "any <PSYCHIC> energy attached to it, the"
+	line "defending PKMN is now Confused."
 	done
 
 FocusEnergyDescription:
@@ -877,16 +881,16 @@ FocusEnergyDescription:
 	line "damage is doubled."
 	done
 
-OmastarName:
-	text "Omastar"
+GarchompName:
+	text "Garchomp"
 	done
 
-OmanyteName:
-	text "Omanyte"
+GabiteName:
+	text "Gabite"
 	done
 
 MysteriousFossilName:
-	text "Mysterious Fossil"
+	text "??? Fossil"
 	done
 
 ClairvoyanceName:
@@ -1406,8 +1410,11 @@ StretchKickName:
 	done
 PoisonWhipDescription:
 	text "The Defending PKMN is now Poisoned."
-	line ""
-	; falltrough
+	line "If your opponent has any Benched"
+	line "PKMN, choose 1 of them and deal 20"
+	line "damage to it (Don't apply Weakness"
+	line "or Resistance)."
+	done
 StretchKickDescription:
 	text "If your opponent has any Benched"
 	line "PKMN, choose 1 of them and deal 20"
@@ -1455,22 +1462,22 @@ RamDescription:
 	line "Active Spot. Then, take 20 damage."
 	done
 
-KabutoName:
-	text "Kabuto"
+ShieldonName:
+	text "Shieldon"
 	done
 
-KabutoArmorName:
-	text "Kabuto Armor"
+ShieldonArmorName:
+	text "Shieldon Armor"
 	done
 
-KabutoArmorDescription:
+ShieldonArmorDescription:
 	text "This PKMN takes Half the damage done" 
 	line "from attacks (after Weakness and" 
 	line "Resistance). (rounded down)."
 	done
 
-KabutopsName:
-	text "Kabutops"
+BastiodonName:
+	text "Bastiodon"
 	done
 SharpSickleName:
 	text "Sharp Sickle"
@@ -1619,10 +1626,10 @@ ApplefallDescription:
 	done	
 
 SweetImpactDescription:
-	text "If this attack deals damage, Heal 10"
+	text "If this attack deals damage, Heal 20"
 	line "damage from this PKMN. If this PKMN"
-	line "has any [<FIRE>] energy attached, this"
-	line "attack does +20 damage."
+	line "has any [<FIRE>] energy attached,"
+	line "Draw 2 cards."
 	done	
 
 HuntingName:

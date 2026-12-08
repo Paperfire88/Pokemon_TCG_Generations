@@ -77,7 +77,7 @@ Script_Specs2:
 Data_ebe7:
 	dw PORYGON
 	dw DITTO
-	dw KABUTOPS
+	dw BASTIODON
 	dw FERROTHORN
 
 NPCMovement_ebeb:

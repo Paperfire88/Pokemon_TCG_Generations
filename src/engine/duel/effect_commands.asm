@@ -108,6 +108,14 @@ ExeggutorTeleportEffectCommands: ; After Attacking, swith this pkmn to the becnh
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Teleport_PlayerSelectEffect
 	dbw EFFECTCMDTYPE_AI_SELECTION, Teleport_AISelectEffect
 	db  $00
+SmashTurnEffectCommands: ; After Attacking, swith this pkmn to the becnh (Optional.)
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_DISCARD_ENERGY, PainAmplifier_DamageEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TeleportBlast_BeforeDamageEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, TeleportBlast_SwitchEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Teleport_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, Teleport_AISelectEffect
+	db  $00
 ExeggutorBigEggsplosionEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, BigEggsplosion_MultiplierEffect
@@ -172,12 +180,12 @@ VenusaurSolarPowerEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, SolarPower_CheckUse
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SolarPower_RemoveStatusEffect
 	db  $00
-OmastarWaterGunEffectCommands:
+GarchompWaterGunEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, OmastarWaterGunEffect
-	dbw EFFECTCMDTYPE_AI, OmastarWaterGunEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, GarchompWaterGunEffect
+	dbw EFFECTCMDTYPE_AI, GarchompWaterGunEffect
 	db  $00
-OmanyteClairvoyanceEffectCommands:
+GabiteClairvoyanceEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SetCarryEF
 	db  $00
@@ -192,8 +200,8 @@ BlastoiseHydroPumpEffectCommands:
 	db  $00
 VaporeonHydroPumpEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HydroPumpEffect2
-	dbw EFFECTCMDTYPE_AI, HydroPumpEffect2
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HydroPumpEffect
+	dbw EFFECTCMDTYPE_AI, HydroPumpEffect
 	db  $00
 LiquidationEffectCommands:
 	db BANK("Effect Functions")
@@ -276,11 +284,6 @@ SuicuneBlizzardEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Blizzard_BenchDamage50PercentEffect
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Blizzard_BenchDamageEffect
 	db  $00
-CryoBlizzardEffectCommands:
-	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, CryoBlizzardCheck
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Blizzard_BenchDamageEffect
-	db  $00
 TentacoolCowardiceEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Cowardice_Check
@@ -357,6 +360,11 @@ Sleep50PercentEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Sleep50PercentEffect
 	db  $00
+HypnoticFragranceEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Sleep50PercentEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, HypnoticFragranceEffect
+	db  $00
 GastlyEnergyConversionEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyAbsorption_CheckDiscardPile
@@ -376,6 +384,14 @@ RaltsProphecyEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Prophecy_CheckDeck
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Prophecy_ReorderDeckEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Prophecy_PlayerSelectEffect
+	db  $00	
+SecondSightEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Prophecy_CheckDeck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Sprint_Check
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Prophecy_ReorderDeckEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SetUsedPokemonPowerThisTurn
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Prophecy_PlayerSelectEffect
 	db  $00	
 
@@ -463,7 +479,7 @@ MachampStrikesBackEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SetCarryEF
 	db  $00
-KabutoKabutoArmorEffectCommands:
+ShieldonShieldonArmorEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SetCarryEF
 	db  $00
@@ -647,6 +663,8 @@ MeowthPayDayEffectCommands:
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, PayDayEffect
 	db  $00
 
+SharingDreamsEffectCommands:
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, DreamEaterEffect
 ClefableMetronomeEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Metronome_CheckAttacks
@@ -764,9 +782,9 @@ ImakuniEffectCommands:
 
 EnergyRemovalEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRemoval_EnergyCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Rocket_EnergyCheck
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergyRemoval_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, CheckIfThereis3orMorePrizeCards
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergyRemoval_DiscardEffect
 	dbw EFFECTCMDTYPE_AI_SELECTION, EnergyRemoval_AISelection
 	db  $00
 
@@ -808,7 +826,7 @@ ItemFinderEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ItemFinder_DiscardAddToHandEffect
 	db  $00
 
-DefenderEffectCommands:
+PokemonToolEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Defender_PlayerSelection
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Defender_AttachDefenderEffect
@@ -833,12 +851,12 @@ ImposterProfessorOakEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ImposterProfessorOakEffect2
 	db  $00
 
-ComputerSearchEffectCommands:
+RedEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, HandDeckOnceperDuelCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, ComputerSearch_PlayerDiscardHandSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ComputerSearch_DiscardAddToHandEffect
-	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, ComputerSearch_PlayerDeckSelection
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, HandDeckCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Red_PlayerDiscardHandSelection
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Red_DiscardAddToHandEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Red_PlayerDeckSelection
 	db  $00
 
 ClefairyDollEffectCommands:
@@ -854,16 +872,17 @@ MrFujiEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, MrFuji_ReturnToDeckEffect
 	db  $00
 
-PlusPowerEffectCommands:
-	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PlusPowerEffect
-	db  $00
 
 SwitchEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Your_BenchCheck
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Switch_PlayerSelection
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Switch_SwitchEffect
+	db  $00
+
+SwitchingCupsEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SwitchingCupsEffect
 	db  $00
 
 PokemonCenterEffectCommands:
@@ -879,11 +898,11 @@ PokemonFluteEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PokemonFlute_PlaceInPlayAreaText
 	db  $00
 
-RareCandyEffectCommands:
+WallyEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, RareCandy_HandPlayAreaCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, RareCandy_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, RareCandy_EvolveEffect
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Wally_HandPlayAreaCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Wally_PlayerSelection
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Wally_EvolveEffect
 	db  $00
 
 ScoopUpEffectCommands:
@@ -916,7 +935,7 @@ BillEffectCommands:
 LassEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ThreeCardHandCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, ComputerSearch_PlayerDiscardHandSelection
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Red_PlayerDiscardHandSelection
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Lass2Effect
 	db  $00
 PokeBallEffectCommands:
@@ -947,14 +966,6 @@ DevolutionSprayEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DevolutionSpray_DevolutionEffect
 	db  $00
 
-SuperEnergyRemovalEffectCommands:
-	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergyRemoval_EnergyCheck
-	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergyRemoval_PlayerSelection
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, CheckIfThereis3orMorePrizeCards
-	dbw EFFECTCMDTYPE_AI_SELECTION, EnergyRemoval_AISelection
-	db  $00
-
 SuperEnergyRetrievalEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SuperEnergyRetrieval_HandEnergyCheck
@@ -981,12 +992,6 @@ LowKickEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Low_DamageBoostEffect
 	dbw EFFECTCMDTYPE_AI, Low_AIEffect
 	db  $00
-
-PunkRockEffectCommands:
-	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PunkRock_PoisonOrConfusionEffect
-	dbw EFFECTCMDTYPE_AI, PunkRock_AIEffect
-	db  $00	
 
 VibrationToxicEffectCommands:
 	db BANK("Effect Functions")
@@ -1053,6 +1058,13 @@ LightningHasteEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, LightningHaste_OncePerTurnCheck
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LightningHaste_AttachEnergyEffect
+	db  $00
+HeatingUpEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, HeatingUp_OncePerTurnCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, AbilityPKMNIsYourActivePKMN
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LightningHaste_AttachEnergyEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Put2DamageCounterOnActivePKMN
 	db  $00
 
 ShinyFeatherEffectCommands:
@@ -1177,10 +1189,10 @@ DraconicEffectCommands:
 
 SharpshootingEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, OmastarWaterGunEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, GarchompWaterGunEffect
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, StretchKick_BenchDamageEffect
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Spark_PlayerSelectEffect
-	dbw EFFECTCMDTYPE_AI, OmastarWaterGunEffect
+	dbw EFFECTCMDTYPE_AI, GarchompWaterGunEffect
 	dbw EFFECTCMDTYPE_AI_SELECTION, VictreebelLure_GetBenchPokemonWithLowestHP
 	db  $00
 
@@ -1197,8 +1209,8 @@ HazardousEffectCommands:
 
 HydroDrainEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SeadraWaterGunEffect
-	dbw EFFECTCMDTYPE_AI, SeadraWaterGunEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, WaterGunEffect
+	dbw EFFECTCMDTYPE_AI, WaterGunEffect
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, AbsorbEffect
 	db  $00
 
@@ -1235,8 +1247,8 @@ OctolockEffectCommands:
 	db $00
 CoordinatedShurikenEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, OmastarWaterGunEffect
-	dbw EFFECTCMDTYPE_AI, OmastarWaterGunEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, WaterGunEffect
+	dbw EFFECTCMDTYPE_AI, WaterGunEffect
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Gigashock_BenchDamageEffect
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, Gigashock_PlayerSelectEffect
 	dbw EFFECTCMDTYPE_AI_SELECTION, Gigashock_AISelectEffect
@@ -1341,8 +1353,7 @@ ApplefallEffectCommands:
 
 SweetImpactEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ExtraDamageIfFEnergiesEffect
-	dbw EFFECTCMDTYPE_AI, ExtraDamageIfFEnergiesAIEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SweetImpactEffect
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, ExeggcuteLeechSeedEffect
 	db  $00	
 
@@ -1457,6 +1468,13 @@ PsyShadowEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Sprint_Check
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PsyShadow_AttachEnergyEffect
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, PsyShadow_PlayerSelectEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, EnergyBoost_AISelectEffect
+	db  $00
+PoisonReefEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, PoisonReefCheck
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PsyShadow_AttachEnergyEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, PoisonReef_PlayerSelectEffect
 	dbw EFFECTCMDTYPE_AI_SELECTION, EnergyBoost_AISelectEffect
 	db  $00 
 
@@ -1666,7 +1684,7 @@ SuckerPunchEffectCommands:
 LuckyFindEffectCommands:
 	db BANK("Effect Functions 2")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, DeckCheck2
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, LuckyFindEffectEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergySearch_FarcallAddToHandEffect
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, FindTrainer
 	dbw EFFECTCMDTYPE_AI_SELECTION, AIFindTrainer
 	db  $00
@@ -1735,7 +1753,7 @@ ColorlessCallforFriendEffectCommands:
 
 IronTackleEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, IronTackleEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HardenEffect
 	db  $00	
 
 PoisonSporeEffectCommands:
@@ -1895,6 +1913,12 @@ TradeEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, OneCardHandCheck
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergyRetrieval_PlayerHandSelection
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TradeEffect
+	db  $00
+DynamicSlashEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, OneCardHandCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergyRetrieval_PlayerHandSelection
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PutSelectedCardInDiscardPile
 	db  $00
 
 PlusPowerSearchEffectCommands:
@@ -2117,6 +2141,13 @@ Add2WaterEnergyFromDeckEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, DeckCheck2
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FindIceEffect
 	db  $00
+FindIceEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SprintHandCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, GenericReturnCardtoDeck_PlayerHandSelection
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FindIceEffect2
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, ReturnSelectedCardFromHandtoDeckEffect
+	db  $00
 
 JawLockEffectCommands:
 	db BANK("Effect Functions")
@@ -2330,8 +2361,10 @@ IgniteEffectCommands:
 	db  $00
 SilentFateEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SleepEffect
-	dbw EFFECTCMDTYPE_AFTER_DAMAGE, IgniteEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TeleportBlast_BeforeDamageEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, TeleportBlast_SwitchEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, SilentFateEffect
+	dbw EFFECTCMDTYPE_AI_SELECTION, Teleport_AISelectEffect
 	db  $00	
 BurningVoiceEffectCommands:
 	db BANK("Effect Functions")
@@ -2518,8 +2551,8 @@ DerisiveRoastingEffectCommands:
 
 MeteorMashEffectCommands:
 	db BANK("Effect Functions")
-	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, MeteorMashEffect
-	dbw EFFECTCMDTYPE_AI, MeteorMashEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, MeteorMash_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, MeteorMashEffect
 	db  $00	
 
 MountainEaterEffectCommands:
@@ -2587,6 +2620,12 @@ FairyPollenEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FairyPollenEffect
 	db  $00
+MagicalLeafEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, MachPunch_DamageBoostEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, MagicalLeafEffect
+	dbw EFFECTCMDTYPE_AI, MachPunch_AIEffect
+	db  $00
 FlockPeckEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FlockPeckEffect
@@ -2618,6 +2657,10 @@ TailRevengeEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, SetDefiniteDamageTo0
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TailRevenge_DamageBoostEffect
 	dbw EFFECTCMDTYPE_AI, BlackwingVengeance_AIEffect
+	db  $00
+DevourEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DevourEffect
 	db  $00
 ChemicalScaleEffectCommands:
 	db BANK("Effect Functions")
@@ -2750,6 +2793,18 @@ HalloweenEffectCommands:
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Sprint_Check
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HalloweenEffect
 	db  $00	
+OrichalcumPulseEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, IsActiveOppDamagedAndConversion1_WraknessCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Sprint_Check
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, OrichalcumPulseEffect
+	db  $00
+HadronEngineEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, IsActiveOppDamagedAndConversion1_WraknessCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Sprint_Check
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HadronEngineEffect
+	db  $00
 DragonLauncherEffectCommands:
 	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Your_BenchCheck
@@ -2761,6 +2816,7 @@ PumpkinTrickEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PumpkinEffect
 	db  $00		
 Damage10xEachEnergyInBothPlayAreas:
+	db BANK("Effect Functions")
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, AllEnergyInBothPlayAreas_10xDamageEffect
 	dbw EFFECTCMDTYPE_AI, AllEnergyInBothPlayAreas_10xDamageEffect
 	db  $00	
@@ -2939,3 +2995,147 @@ SweetSpikeEffectCommands:
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, SweetSpike_PlayerSelection
 	dbw EFFECTCMDTYPE_AI_SELECTION, SweetSpike_AI_Selection
 	db $00
+MewGeneticMemoryAttackEffectCommands:
+	db BANK("Effect Functions 2")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, GeneticMemoryAttack_UseAttackEffect
+	dbw EFFECTCMDTYPE_DISCARD_ENERGY, GeneticMemoryAttack_AIEffect
+	;dbw EFFECTCMDTYPE_AI_SELECTION,  GeneticMemoryAttack_AIEffect
+	;dbw EFFECTCMDTYPE_AI, GeneticMemory_SetExpectedAIDamage
+	db  $00
+PainAmplifierEffectCommands: ; Thanks Oats
+	db BANK("Effect Functions")
+  	dbw EFFECTCMDTYPE_AFTER_DAMAGE, PainAmplifier_DamageEffect
+  	db  $00
+
+RainbowEnergyEffectCommands:
+	db BANK("Effect Functions")
+    db  $00
+TimeTravelEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Quickfreeze_InitialEffect
+	dbw EFFECTCMDTYPE_PKMN_POWER_TRIGGER, CurrentActiveCanEvolveThisTurn
+    db  $00
+BubbleDropEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, Water_CheckEnergyEffect
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Conversion1_WeaknessCheck
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, BubbleDropEffect
+    db  $00
+
+PunkRockEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckArenaPokemonHasEnergy_Lightning
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PunkRockEffect
+	db  $00
+EnergySwitchEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, EnergySwitch_PreconditionCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, EnergySwitch_PlayerSelection
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, EnergySwitch_TransferEffect
+	db  $00
+DarkMistEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, PunkRock_PoisonOrConfusionEffect
+	dbw EFFECTCMDTYPE_AI, PunkRock_AIEffect
+	db  $00
+PotionEnergyEffectCommands:
+	db BANK("Effect Functions 2")
+	dbw EFFECTCMDTYPE_PKMN_POWER_TRIGGER, PotionEnergyEffect
+	db $00
+
+FullHealEnergyEffectCommands:
+	db BANK("Effect Functions 2")
+	dbw EFFECTCMDTYPE_PKMN_POWER_TRIGGER, FullHealEnergyEffect
+	db $00
+
+RoxieEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, ImakuniEffectCheck
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, RoxieEffect
+	db  $00
+DoubleIronBashEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DoubleIronBash_MultiplierEffect
+	db  $00
+LiquidMetalEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SnivelEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, MinimizeEffect
+	db  $00
+FutureFortuneEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FutureFortuneEffect
+	db  $00
+FutureDangerEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FutureDangerEffect
+	db  $00
+FutureAwareEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, FutureAwareEffect
+	db  $00
+DiscerningSpearEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, IsActiveOppDamaged
+	db  $00
+FirestormEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, CheckArenaPokemonHasEnergy_Fire
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, FirestormEffect
+	db  $00
+TelepassEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SprintHandCheck
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, GenericReturnCardtoDeck_PlayerHandSelection
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TelepassEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, ReturnSelectedCardFromHandtoDeckEffect
+	db  $00
+PrecognitiveDreamEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, BillEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, SelfSleepEffect
+	db  $00
+CollectingProwessEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, CollectingProwessEffect
+	db  $00
+GuardClawEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, GuardClawEffect
+	db  $00
+DragonbladeEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, Discard3cardsfromyourDeck
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, DragonbladeEffect
+	db $00
+StunNeedleEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, StunNeedleEffect
+	db $00
+DevourEffectEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DevourEffect
+	db $00
+DarkCharizardContinuousFireballEffectCommands:
+	db BANK("Effect Functions 2")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, SetDefiniteDamageTo0_2
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_2, Fire_CheckEnergy2
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, ContinuousFireball_DiscardEffect
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, ContinuousFireball_PlayerMultiplierEffect
+	db $00
+VampiricFangsEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, HexEffect
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, LeechLifeEffect
+	dbw EFFECTCMDTYPE_AI, HexAIEffect ; Define damage for AI here (20+30)
+	db  $00
+DeadlyToxinEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, DeadlyToxinEffect
+	db  $00
+Selfdestruct60DMGEffectCommands:
+	db BANK("Effect Functions")
+	dbw EFFECTCMDTYPE_AFTER_DAMAGE, Selfdestruct80DMGEffect
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TransferEnergyEnergyBombEffectCheck
+	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyBomb_PlayerSelectEffect
+	db  $00

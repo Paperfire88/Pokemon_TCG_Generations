@@ -224,7 +224,7 @@ ToxicGasBookName:
 	done
 
 ToxicGasBookText:
-	text "KABUTOPS Primal Aura is very"
+	text "BASTIODON Primal Aura is very"
 	line "powerful! It can block all Pokémon"
 	line "Abilities! But be careful because it"
 	line "also blocks your own Abilities!"
@@ -546,11 +546,11 @@ PoisonBookText:
 	line "are other ways of healing it."
 	done
 
-GrassPokemonRareCandyBookName:
+GrassPokemonWallyBookName:
 	text "Grass Pokémon & Rare Candy"
 	done
 
-GrassPokemonRareCandyBookText:
+GrassPokemonWallyBookText:
 	text "Many Grass Pokémon are capable of"
 	line "evolving to Stage 2 Pokémon."
 	line "Use the Trainer Card, Rare Candy,"

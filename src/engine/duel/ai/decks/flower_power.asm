@@ -55,7 +55,7 @@ AIActionTable_FlowerPower:
 
 .list_prize
 	dw MEGANIUM
-	dw RARE_CANDY
+	dw WALLY
 	dw NULL
 
 .store_list_pointers

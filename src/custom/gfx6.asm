@@ -1,7 +1,8 @@
-SneaselCardGfx:: ;19/19
+SneaselCardGfx::
 	INCBIN "gfx/cards/sneasel.pal"
 	INCBIN "gfx/cards/sneasel.attrmap"	
 	INCBIN "gfx/cards/sneasel.2bpp"
+
 WeavileCardGfx::
 	INCBIN "gfx/cards/weavile.pal"
  	INCBIN "gfx/cards/weavile.attrmap"	

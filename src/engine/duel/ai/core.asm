@@ -569,6 +569,8 @@ CheckIfCardCanBePlayed:
 	jr c, .pokemon_card
 	cp TYPE_TRAINER
 	jr z, .trainer_card
+	cp TYPE_TOOL
+	jr z, .trainer_card
 	cp TYPE_SUPPORTER
 	jr z, .trainer_card
 
@@ -2272,6 +2274,7 @@ CalculateParticularAttachedEnergyNeeded:
 	sub b
 	pop bc
 	ld [wTempLoadedAttackEnergyNeededAmount], a
+	farcall HandleRainbowEnergy
 	jr .done
 
 ; return carry if there is a card that

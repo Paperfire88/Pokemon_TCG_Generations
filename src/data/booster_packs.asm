@@ -9,11 +9,11 @@ IF LC_CHALLENGE == 1
 	db 0, 11, 0, 0 ; LABORATORY
 	db 0, 11, 0, 0 ; LOST_ISLE
 ELSE
-	db 1, 8, 4, 2 ; COLOSSEUM
-	db 1, 8, 4, 2 ; EVOLUTION
-	db 0, 8, 4, 2 ; MYSTERY
-	db 1, 8, 4, 2 ; LABORATORY
-	db 0, 8, 4, 2 ; LOST_ISLE
+	db 1, 1, 4, 10; COLOSSEUM
+	db 1, 1, 4, 10; EVOLUTION
+	db 0, 1, 4, 10; MYSTERY
+	db 1, 1, 4, 10 ; LABORATORY
+	db 0, 1, 4, 10 ; LOST_ISLE
 ENDC
 MACRO booster_set
 	db \1 >> 4

@@ -1902,7 +1902,7 @@ AIDecide_SuperEnergyRemoval:
 	pop de
 	ret
 
-AIPlay_RareCandy:
+AIPlay_Wally:
 	ld a, [wAITrainerCardToPlay]
 	ldh [hTempCardIndex_ff9f], a
 	ld a, [wAITrainerCardParameter]
@@ -1913,7 +1913,7 @@ AIPlay_RareCandy:
 	bank1call AIMakeDecision
 	ret
 
-AIDecide_RareCandy:
+AIDecide_Wally:
 	call IsPrehistoricPowerActive
 	jp c, .done
 
@@ -2343,7 +2343,7 @@ AIDecide_ProfessorOak:
 	ld [wce06], a
 
 .handle_blastoise
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	jr c, .check_hand
 
@@ -2627,7 +2627,7 @@ AIDecide_EnergyRetrieval:
 	ld a, [wOpponentDeckID]
 	cp GO_GO_RAIN_DANCE_DECK_ID
 	jr nz, .start
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	jr c, .start
 	ld de, GRENINJA
@@ -2893,7 +2893,7 @@ AIDecide_SuperEnergyRetrieval:
 	ld a, [wOpponentDeckID]
 	cp BLISTERING_POKEMON_DECK_ID
 	jr nz, .start
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call CountPokemonIDInBothArenas
 	jr c, .start
 	ld de, GRENINJA
@@ -3886,6 +3886,8 @@ AIDecide_Pokedex:
 	jr z, .find_energy
 	cp TYPE_TRAINER
 	jr nz, .loop_trainers
+	cp TYPE_TOOL
+	jr nz, .loop_trainers
 	cp TYPE_SUPPORTER
 	jr nz, .loop_trainers
 ; found a Trainer card
@@ -4041,6 +4043,8 @@ PickPokedexCards:
 	cp $ff
 	jr z, .done
 	cp TYPE_TRAINER
+	jr nz, .loop_trainers
+	cp TYPE_TOOL
 	jr nz, .loop_trainers
 	cp TYPE_SUPPORTER
 	jr nz, .loop_trainers
@@ -4729,8 +4733,6 @@ AIDecide_Lass:
 	jr z, .loop
 	ld a, [wLoadedCard1Type]
 	cp TYPE_TRAINER
-	jr nz, .loop
-	cp TYPE_SUPPORTER
 	jr nz, .loop
 .no_carry
 	or a
@@ -5523,7 +5525,7 @@ AIDecide_Pokeball:
 	call LookForCardIDInLocation
 	ret c
 	ret		
-AIPlay_ComputerSearch:
+AIPlay_Red:
 	ld a, [wCurrentAIFlags]
 	or AI_FLAG_MODIFIED_HAND
 	ld [wCurrentAIFlags], a
@@ -5541,7 +5543,7 @@ AIPlay_ComputerSearch:
 
 ; checks what Deck ID AI is playing and handle
 ; them in their own routine.
-AIDecide_ComputerSearch:
+AIDecide_Red:
 ; skip if number of cards in hand < 3
 	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
 	get_turn_duelist_var
@@ -5550,19 +5552,19 @@ AIDecide_ComputerSearch:
 
 	ld a, [wOpponentDeckID]
 	cp ROCK_CRUSHER_DECK_ID
-	jr z, AIDecide_ComputerSearch_RockCrusher
+	jr z, AIDecide_Red_RockCrusher
 	cp WONDERS_OF_SCIENCE_DECK_ID
-	jp z, AIDecide_ComputerSearch_WondersOfScience
+	jp z, AIDecide_Red_WondersOfScience
 	cp FIRE_CHARGE_DECK_ID
-	jp z, AIDecide_ComputerSearch_FireCharge
+	jp z, AIDecide_Red_FireCharge
 	cp ANGER_DECK_ID
-	jp z, AIDecide_ComputerSearch_Anger
+	jp z, AIDecide_Red_Anger
 
 .no_carry
 	or a
 	ret
 
-AIDecide_ComputerSearch_RockCrusher:
+AIDecide_Red_RockCrusher:
 ; if number of cards in hand is equal to 3,
 ; target Professor Oak in deck
 	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
@@ -5749,7 +5751,7 @@ AIDecide_ComputerSearch_RockCrusher:
 	ld a, [wce06]
 	retscf
 
-AIDecide_ComputerSearch_WondersOfScience:
+AIDecide_Red_WondersOfScience:
 ; if number of cards in hand < 5, target Professor Oak in deck
 	ld a, DUELVARS_NUMBER_OF_CARDS_IN_HAND
 	get_turn_duelist_var
@@ -5772,7 +5774,7 @@ AIDecide_ComputerSearch_WondersOfScience:
 	ld de, PHANTUMP
 	call LookForCardIDInHandList_Bank8
 	jr nc, .target_grimer
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	call LookForCardIDInHandList_Bank8
 	jr nc, .target_muk
 
@@ -5793,7 +5795,7 @@ AIDecide_ComputerSearch_WondersOfScience:
 ; first check Muk
 ; if in deck, check cards to discard.
 .target_muk
-	ld de, KABUTOPS
+	ld de, BASTIODON
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation
 	jp nc, .no_carry ; can be a jr
@@ -5821,7 +5823,7 @@ AIDecide_ComputerSearch_WondersOfScience:
 	ld a, [wce06]
 	retscf
 
-AIDecide_ComputerSearch_FireCharge:
+AIDecide_Red_FireCharge:
 ; pick target card in deck from highest to lowest priority.
 ; if not found in hand, go to corresponding branch.
 	ld de, STANTLER
@@ -5885,7 +5887,7 @@ AIDecide_ComputerSearch_FireCharge:
 	ld a, [wce06]
 	retscf
 
-AIDecide_ComputerSearch_Anger:
+AIDecide_Red_Anger:
 ; for each of the following cards,
 ; first run a check if there's a pre-evolution in
 ; Play Area or in the hand. If there is, choose it as target.
@@ -6013,11 +6015,11 @@ AIDecide_PokemonTrader_LegendarySuicune:
 ; if doesn't have Seel in Hand or Play Area,
 ; look for it in the deck.
 ; otherwise, look for Dewgong instead.
-	ld de, SEEL
+	ld de, SNOM
 	call LookForCardIDInHandAndPlayArea
 	jr c, .dewgong
 
-	ld de, SEEL
+	ld de, SNOM
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation
 	jr nc, .dewgong
@@ -6025,10 +6027,10 @@ AIDecide_PokemonTrader_LegendarySuicune:
 	jr .check_hand
 
 .dewgong
-	ld de, DEWGONG
+	ld de, FROSMOTH
 	call LookForCardIDInHandAndPlayArea
 	jr c, .no_carry
-	ld de, DEWGONG
+	ld de, FROSMOTH
 	ld a, CARD_LOCATION_DECK
 	call LookForCardIDInLocation
 	jr nc, .no_carry
@@ -6270,12 +6272,12 @@ AIDecide_PokemonTrader_SoundOfTheWaves:
 ; Play Area or in the hand. If there is, choose it as target.
 ; otherwise, check if the evolution card is in
 ; hand and if so, choose it as target instead.
-	ld bc, SEEL
-	ld de, DEWGONG
+	ld bc, SNOM
+	ld de, FROSMOTH
 	call LookForCardIDInDeck_GivenCardIDInHandAndPlayArea
 	jr c, .choose_hand
-	ld de, SEEL
-	ld bc, DEWGONG
+	ld de, SNOM
+	ld bc, FROSMOTH
 	call LookForCardIDInDeck_GivenCardIDInHand
 	jr c, .choose_hand
 	ld bc, FROAKIE
@@ -6324,7 +6326,7 @@ AIDecide_PokemonTrader_SoundOfTheWaves:
 ; look for card in hand to trade with
 .choose_hand
 	ld [wce1a], a
-	ld de, SEEL
+	ld de, SNOM
 	call CheckIfHasCardIDInHand
 	jr c, .set_carry
 	ld de, CLAUNCHER

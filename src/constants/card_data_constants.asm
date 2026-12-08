@@ -90,7 +90,7 @@ DEF PKMN_CARD_DATA_LENGTH EQU _RS
 	const METAL		  ; $07
 DEF NUM_COLORED_TYPES EQU const_value
 	const COLORLESS   ; $08
-	const UNUSED 	  ; $09
+	const RAINBOW 	  ; $09
 DEF NUM_TYPES EQU const_value
 
 ; generic type (color) flag constants
@@ -127,7 +127,8 @@ DEF TYPE_ENERGY EQU const_value		   ; $10
 	const TYPE_ENERGY_DOUBLE_COLORLESS ; $18
 	const_skip 7
 	const TYPE_TRAINER                 ; $20
-	const TYPE_SUPPORTER       ; $21
+	const TYPE_TOOL       			   ; $21
+	const TYPE_SUPPORTER			   ; $22
 DEF NUM_CARD_TYPES EQU const_value - 15
 
 DEF TYPE_PKMN      EQU %1111

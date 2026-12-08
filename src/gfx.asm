@@ -1440,14 +1440,14 @@ DragalgeCardGfx::
 	INCBIN "gfx/cards/dragalge.pal"
 	INCBIN "gfx/cards/dragalge.attrmap"
 	INCBIN "gfx/cards/dragalge.2bpp"
-SeelCardGfx::
-	INCBIN "gfx/cards/seel.pal"
-	INCBIN "gfx/cards/seel.attrmap"
-	INCBIN "gfx/cards/seel.2bpp"
-DewgongCardGfx::
-	INCBIN "gfx/cards/dewgong.pal"
-	INCBIN "gfx/cards/dewgong.attrmap"
-	INCBIN "gfx/cards/dewgong.2bpp"
+PotionEnergyCardGfx::
+	INCBIN "gfx/cards/potionenergy.pal"
+	INCBIN "gfx/cards/potionenergy.attrmap"	
+	INCBIN "gfx/cards/potionenergy.2bpp"
+FullHealEnergyCardGfx::
+	INCBIN "gfx/cards/fullhealenergy.pal"
+	INCBIN "gfx/cards/fullhealenergy.attrmap"	
+	INCBIN "gfx/cards/fullhealenergy.2bpp"
 WingullCardGfx::
 	INCBIN "gfx/cards/wingull.pal"
 	INCBIN "gfx/cards/wingull.attrmap"
@@ -1492,14 +1492,14 @@ VaporeonLv42CardGfx::
 	INCBIN "gfx/cards/vaporeon2.pal"
 	INCBIN "gfx/cards/vaporeon2.attrmap"
 	INCBIN "gfx/cards/vaporeon2.2bpp"
-OmanyteCardGfx::
-	INCBIN "gfx/cards/omanyte.pal"
-	INCBIN "gfx/cards/omanyte.attrmap"
-	INCBIN "gfx/cards/omanyte.2bpp"
-OmastarCardGfx::
-	INCBIN "gfx/cards/omastar.pal"
-	INCBIN "gfx/cards/omastar.attrmap"
-	INCBIN "gfx/cards/omastar.2bpp"
+GabiteCardGfx::
+	INCBIN "gfx/cards/gabite.pal"
+	INCBIN "gfx/cards/gabite.attrmap"
+	INCBIN "gfx/cards/gabite.2bpp"
+GarchompCardGfx::
+	INCBIN "gfx/cards/garchomp.pal"
+	INCBIN "gfx/cards/garchomp.attrmap"
+	INCBIN "gfx/cards/garchomp.2bpp"
 RelicanthCardGfx::
 	INCBIN "gfx/cards/relicanth.pal"
 	INCBIN "gfx/cards/relicanth.attrmap"
@@ -1519,9 +1519,9 @@ HelioptileCardGfx::
 	INCBIN "gfx/cards/pikachu3.attrmap"
 	INCBIN "gfx/cards/pikachu3.2bpp"
 EmolgaCardGfx::
-	INCBIN "gfx/cards/pikachu2.pal"
-	INCBIN "gfx/cards/pikachu2.attrmap"
-	INCBIN "gfx/cards/pikachu2.2bpp"
+	INCBIN "gfx/cards/emolga.pal"
+	INCBIN "gfx/cards/emolga.attrmap"
+	INCBIN "gfx/cards/emolga.2bpp"
 PincurchinCardGfx::
 	INCBIN "gfx/cards/pincurchin.pal"
 	INCBIN "gfx/cards/pincurchin.attrmap"
@@ -1535,9 +1535,9 @@ LuxioCardGfx::
 	INCBIN "gfx/cards/luxio.attrmap"
 	INCBIN "gfx/cards/luxio.2bpp"
 LuxrayCardGfx::
-	INCBIN "gfx/cards/surfingpikachu2.pal"
-	INCBIN "gfx/cards/surfingpikachu2.attrmap"
-	INCBIN "gfx/cards/surfingpikachu2.2bpp"
+	INCBIN "gfx/cards/luxray.pal"
+	INCBIN "gfx/cards/luxray.attrmap"
+	INCBIN "gfx/cards/luxray.2bpp"
 ZebstrikaCardGfx::
 	INCBIN "gfx/cards/zebstrika.pal"
 	INCBIN "gfx/cards/zebstrika.attrmap"
@@ -1613,9 +1613,9 @@ SilicobraCardGfx::
 	INCBIN "gfx/cards/silicobra.attrmap"
 	INCBIN "gfx/cards/silicobra.2bpp"
 SandacondaCardGfx::
-	INCBIN "gfx/cards/dugtrio.pal"
-	INCBIN "gfx/cards/dugtrio.attrmap"
-	INCBIN "gfx/cards/dugtrio.2bpp"
+	INCBIN "gfx/cards/sandaconda.pal"
+	INCBIN "gfx/cards/sandaconda.attrmap"
+	INCBIN "gfx/cards/sandaconda.2bpp"
 CroagunkCardGfx::
 	INCBIN "gfx/cards/croagunk.pal"
 	INCBIN "gfx/cards/croagunk.attrmap"
@@ -1674,14 +1674,14 @@ CopperajahCardGfx::
 	INCBIN "gfx/cards/copperajah.pal"
 	INCBIN "gfx/cards/copperajah.attrmap"
 	INCBIN "gfx/cards/copperajah.2bpp"
-KabutoCardGfx::
-	INCBIN "gfx/cards/kabuto.pal"
-	INCBIN "gfx/cards/kabuto.attrmap"
-	INCBIN "gfx/cards/kabuto.2bpp"
-KabutopsCardGfx::
-	INCBIN "gfx/cards/kabutops.pal"
-	INCBIN "gfx/cards/kabutops.attrmap"
-	INCBIN "gfx/cards/kabutops.2bpp"
+ShieldonCardGfx::
+	INCBIN "gfx/cards/shieldon.pal"
+	INCBIN "gfx/cards/shieldon.attrmap"
+	INCBIN "gfx/cards/shieldon.2bpp"
+BastiodonCardGfx::
+	INCBIN "gfx/cards/bastiodon.pal"
+	INCBIN "gfx/cards/bastiodon.attrmap"
+	INCBIN "gfx/cards/bastiodon.2bpp"
 TyrantrumCardGfx::
 	INCBIN "gfx/cards/tyrantrum.pal"
 	INCBIN "gfx/cards/tyrantrum.attrmap"
@@ -1900,10 +1900,10 @@ PokemonTraderCardGfx::
 	INCBIN "gfx/cards/pokemontrader.pal"
 	INCBIN "gfx/cards/pokemontrader.attrmap"
 	INCBIN "gfx/cards/pokemontrader.2bpp"	
-RareCandyCardGfx::
-	INCBIN "gfx/cards/pokemonbreeder.pal"
-	INCBIN "gfx/cards/pokemonbreeder.attrmap"
-	INCBIN "gfx/cards/pokemonbreeder.2bpp"	
+WallyCardGfx::
+	INCBIN "gfx/cards/wally.pal"
+	INCBIN "gfx/cards/wally.attrmap"
+	INCBIN "gfx/cards/wally.2bpp"	
 SubstituteDollCardGfx::
 	INCBIN "gfx/cards/substitute.pal"
 	INCBIN "gfx/cards/substitute.attrmap"	
@@ -1925,9 +1925,9 @@ EnergySearchCardGfx::
 	INCBIN "gfx/cards/energysearch.attrmap"	
 	INCBIN "gfx/cards/energysearch.2bpp"
 EnergyRemovalCardGfx::
-	INCBIN "gfx/cards/energyremoval.pal"
-	INCBIN "gfx/cards/energyremoval.attrmap"
-	INCBIN "gfx/cards/energyremoval.2bpp"	
+	INCBIN "gfx/cards/rockets.pal"
+	INCBIN "gfx/cards/rockets.attrmap"
+	INCBIN "gfx/cards/rockets.2bpp"	
 PokemonCenterCardGfx::
 	INCBIN "gfx/cards/pokemoncenter.pal"
 	INCBIN "gfx/cards/pokemoncenter.attrmap"
@@ -1940,10 +1940,10 @@ ScoopUpCardGfx::
 	INCBIN "gfx/cards/scoopup.pal"
 	INCBIN "gfx/cards/scoopup.attrmap"	
 	INCBIN "gfx/cards/scoopup.2bpp"
-ComputerSearchCardGfx::
-	INCBIN "gfx/cards/computersearch.pal"
-	INCBIN "gfx/cards/computersearch.attrmap"	
-	INCBIN "gfx/cards/computersearch.2bpp"
+RedCardGfx::
+	INCBIN "gfx/cards/red.pal"
+	INCBIN "gfx/cards/red.attrmap"	
+	INCBIN "gfx/cards/red.2bpp"
 PokedexCardGfx::
 	INCBIN "gfx/cards/rotomdex.pal"
 	INCBIN "gfx/cards/rotomdex.attrmap"	

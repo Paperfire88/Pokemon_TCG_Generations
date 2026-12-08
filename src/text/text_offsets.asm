@@ -1155,8 +1155,8 @@ TextOffsets::
 	textpointer GrassPokemonBookText
 	textpointer PoisonBookName
 	textpointer PoisonBookText
-	textpointer GrassPokemonRareCandyBookName
-	textpointer GrassPokemonRareCandyBookText
+	textpointer GrassPokemonWallyBookName
+	textpointer GrassPokemonWallyBookText
 	textpointer PsychicPokemonBookName
 	textpointer PsychicPokemonBookText
 	textpointer SleepBookName
@@ -2295,13 +2295,13 @@ TextOffsets::
 	textpointer FocusEnergyDescription
 	textpointer DrednawDescription
 	textpointer VaporeonLv42Description
-	textpointer OmanyteName
+	textpointer GabiteName
 	textpointer MysteriousFossilName
 	textpointer ClairvoyanceName
 	textpointer ClairvoyanceDescription
-	textpointer OmanyteDescription
-	textpointer OmastarName
-	textpointer OmastarDescription
+	textpointer GabiteDescription
+	textpointer GarchompName
+	textpointer GarchompDescription
 	textpointer SuicuneName
 	textpointer FreezeDryName
 	textpointer BlizzardName
@@ -2469,14 +2469,14 @@ TextOffsets::
 	textpointer RamName
 	textpointer RamDescription
 	textpointer RhydonDescription
-	textpointer KabutoName
-	textpointer KabutoArmorName
-	textpointer KabutoArmorDescription
-	textpointer KabutoDescription
-	textpointer KabutopsName
+	textpointer ShieldonName
+	textpointer ShieldonArmorName
+	textpointer ShieldonArmorDescription
+	textpointer ShieldonDescription
+	textpointer BastiodonName
 	textpointer SharpSickleName
 	textpointer AbsorbName
-	textpointer KabutopsDescription
+	textpointer BastiodonDescription
 	textpointer TyrantrumName
 	textpointer PrehistoricPowerName
 	textpointer PrehistoricPowerDescription
@@ -2693,8 +2693,8 @@ TextOffsets::
 	textpointer ImakuniDescription
 	textpointer PokemonTraderName
 	textpointer PokemonTraderDescription
-	textpointer RareCandyName
-	textpointer RareCandyDescription
+	textpointer WallyName
+	textpointer WallyDescription
 	textpointer SubstituteDollName
 	textpointer ClefairyDollDescription
 	textpointer ClefairyDollDescriptionCont
@@ -2716,8 +2716,8 @@ TextOffsets::
 	textpointer PokeBallDescription
 	textpointer ScoopUpName
 	textpointer ScoopUpDescription
-	textpointer ComputerSearchName
-	textpointer ComputerSearchDescription
+	textpointer RedName
+	textpointer RedDescription
 	textpointer PokedexName
 	textpointer PokedexDescription
 	textpointer PlusPowerName
@@ -2864,7 +2864,7 @@ TextOffsets::
 	textpointer DangerousRougueDescription		; 0x0c28
 	textpointer	WattrelName					; 0x0c29
 	textpointer ElectromagneticSonarName		; 0x0c2a
-	textpointer DruddigonName					; 0x0c2b
+	textpointer ArmarougeName					; 0x0c2b
 	textpointer	DragonClawName					; 0x0c2c
 	textpointer	MagbyName						; 0x0c2e
 	textpointer Mag2Name						; 0x0c2f
@@ -2891,7 +2891,8 @@ TextOffsets::
 	textpointer LastRespectsDescription		; 0x0c38
 	textpointer DarkRevivalDescription	; 0x0c39 
 	textpointer NinjaTornadoName	; 0x0c4a 
-	textpointer DarkMistName	; 0x0c4b 
+	textpointer DarkMistName	; 0x0c4b
+	textpointer DarkMistDescription
 	textpointer ViseBiteName	; 0x0c4d
 	textpointer	JawLockName	; 0x0c4e
 	textpointer ThunderFangName; 0x0c4f
@@ -3617,7 +3618,7 @@ TextOffsets::
 	textpointer ChooseA3RetCostPKMNCardFromDeckText
 	textpointer A3RetCostText
 	textpointer TangrowthDescription
-	textpointer DruddigonDescription
+	textpointer ArmarougeDescription
 	textpointer GrubbinDescription
 	textpointer RaltsDescription
 	textpointer KirliaDescription
@@ -3639,7 +3640,7 @@ TextOffsets::
 	textpointer MrFujiDescription2
 	textpointer LassDescription2
 	textpointer PokemonTraderDescription2
-	textpointer RareCandyDescription2
+	textpointer WallyDescription2
 	textpointer MysteriousFossillDescriptionCont
 	textpointer EnergyRetrievalDescription2
 	textpointer SuperEnergyRetrievalDescription2
@@ -3650,7 +3651,7 @@ TextOffsets::
 	textpointer PokemonCenterDescription2
 	textpointer PokeBallDescription2
 	textpointer ScoopUpDescription2
-	textpointer ComputerSearchDescription2
+	textpointer RedDescription2
 	textpointer PokedexDescription2
 	textpointer PlusPowerDescription2
 	textpointer DefenderDescription2
@@ -4321,3 +4322,180 @@ TextOffsets::
 	textpointer Gen8Text
 	textpointer Gen9Text
 	textpointer DrapionDescription
+	textpointer PainAmplifierName
+	textpointer PainAmplifierDescription
+	textpointer DynamicSlashName
+	textpointer DynamicSlashDescription
+	textpointer RainbowEnergyName
+	textpointer RainbowEnergyDescription
+	textpointer GroupSwimName
+	textpointer GroupSwimDescription
+	textpointer TimeTravelName
+	textpointer TimeTravelDescription
+	textpointer PhantomTorrentName
+	textpointer BubbleDropName
+	textpointer BubbleDropDescription
+	textpointer GibleName
+	textpointer GibleDescription
+	textpointer SprigatitoName
+	textpointer SprigatitoDescription
+	textpointer FloragatoName
+	textpointer FloragatoDescription
+	textpointer MeowscaradaName
+	textpointer MeowscaradaDescription
+	textpointer CharcadetName
+	textpointer CharcadetDescription
+	textpointer ChimcharName
+	textpointer ChimcharDescription
+	textpointer MonfernoName
+	textpointer MonfernoDescription
+	textpointer InfernapeName
+	textpointer InfernapeDescription
+	textpointer GliscorName
+	textpointer GliscorDescription
+	textpointer GligarName
+	textpointer GligarDescription
+	textpointer SableyeName
+	textpointer SableyeDescription
+	textpointer PoochyenaName
+	textpointer PoochyenaDescription
+	textpointer MightyenaName
+	textpointer MightyenaDescription
+	textpointer ZangooseName
+	textpointer ZangooseDescription
+	textpointer FlabebeName
+	textpointer FlabebeDescription
+	textpointer FloetteName
+	textpointer FloetteDescription
+	textpointer FlorgesName
+	textpointer FlorgesDescription
+	textpointer SnomName
+	textpointer SnomDescription
+	textpointer FrosmothName
+	textpointer FrosmothDescription
+	textpointer SewaddleName
+	textpointer SewaddleDescription
+	textpointer SwadloonName
+	textpointer SwadloonDescription
+	textpointer LeavannyName
+	textpointer LeavannyDescription
+	textpointer PinecoName
+	textpointer PinecoDescription
+	textpointer ForretressName
+	textpointer ForretressDescription
+	textpointer NoibatName
+	textpointer NoibatDescription
+	textpointer NoivernName
+	textpointer NoivernDescription
+	textpointer GrowlitheName
+	textpointer GrowlitheDescription
+	textpointer ArcanineName
+	textpointer ArcanineDescription
+	textpointer SlugmaName
+	textpointer SlugmaDescription
+	textpointer MagcargoName
+	textpointer MagcargoDescription
+	textpointer EnergySwitchName
+	textpointer EnergySwitchDescription
+	textpointer PotionEnergyName
+	textpointer PotionEnergyDescription
+	textpointer FullHealEnergyName
+	textpointer FullHealEnergyDescription
+	textpointer DurantName
+	textpointer DurantDescription
+	textpointer PiplupName
+	textpointer PiplupDescription
+	textpointer PrinplupName
+	textpointer PrinplupDescription
+	textpointer EmpoleonName
+	textpointer EmpoleonDescription
+	textpointer RoxieName
+	textpointer RoxieDescription
+	textpointer RoxieDescription2
+	textpointer RevivalBlessingDescription
+	textpointer ScarabCycleName
+	textpointer ScarabCycleDescription
+	textpointer RollingRoundName
+	textpointer RollingRoundDescription
+	textpointer	DoubleIronBashName
+	textpointer DoubleIronBashDescription
+	textpointer LiquidMetalName
+	textpointer LiquidMetalDescription
+	textpointer PackHuntingName
+	textpointer PackHuntingDescription
+	textpointer DroughtName
+	textpointer DroughtDescription
+	textpointer HighWaterName
+	textpointer HighWaterDescription
+	textpointer GiantWhirlpoolName
+	textpointer GiantWhirlpoolDescription
+	textpointer FloralBreezeName
+	textpointer FloralBreezeDescription
+	textpointer SecondSightName
+	textpointer SecondSightDescription
+	textpointer FutureFortuneName
+	textpointer FutureFortuneDescription
+	textpointer FutureDangerName
+	textpointer FutureDangerDescription
+	textpointer FutureAwareName
+	textpointer FutureAwareDescription
+	textpointer HypnoticFragranceName
+	textpointer HypnoticFragranceDescription
+	textpointer MagicalLeafName
+	textpointer MagicalLeafDescription
+	textpointer DiscerningSpearName
+	textpointer DiscerningSpearDescription
+	textpointer FirestormName
+	textpointer FirestormDescription
+	textpointer TelepassName
+	textpointer TelepassDescription
+	textpointer OrichalcumPulseName
+	textpointer OrichalcumPulseDescription
+	textpointer HadronEngineName
+	textpointer HadronEngineDescription
+	textpointer MoltenGaiaName
+	textpointer LongDistanceHypnosisName
+	textpointer LongDistanceHypnosisDescription
+	textpointer SharingDreamsName
+	textpointer SharingDreamsDescription
+	textpointer PrecognitiveDreamName
+	textpointer	PrecognitiveDreamDescription
+	textpointer CollectingProwessName
+	textpointer CollectingProwessDescription
+	textpointer DragonbladeName
+	textpointer DragonbladeDescription
+	textpointer DraconicBloodName
+	textpointer DraconicBloodDescription
+	textpointer GuardClawName
+	textpointer GuardClawDescription
+	textpointer StunNeedleDescription
+	textpointer DevourName
+	textpointer DevourDescription
+	textpointer SmashTurnDescription
+	textpointer HeatingUpName
+	textpointer HeatingUpDescription
+	textpointer ContinuousFireballName
+	textpointer ContinuousFireballDescription
+	textpointer VampiricFangsName
+	textpointer VampiricFangsDescription
+	textpointer DeadlyToxinName
+	textpointer DeadlyToxinDescription
+	textpointer RecreationName
+	textpointer RecreationDescription
+	textpointer PawmiName
+	textpointer PawmiDescription	
+	textpointer PawmoName
+	textpointer PawmoDescription
+	textpointer PawmotName
+	textpointer PawmotDescription
+	textpointer ExpShareName
+	textpointer ExpShareDescription
+	textpointer ExpShareDescription2
+	textpointer AlreadyHasAToolAttachedText
+	textpointer ChoosePokemonToAttachToolToText
+	textpointer ToolText
+	textpointer DragonScaleName
+	textpointer DragonScaleDescription
+	textpointer SwitchingCupsName
+	textpointer SwitchingCupsDescription
+	textpointer SwitchingCupsDescription2

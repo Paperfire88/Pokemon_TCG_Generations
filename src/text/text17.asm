@@ -195,12 +195,12 @@ ChipOffName:
 	text "Chip Off"
 	done
 ChipOffDescription:
-	text "If the Defending PKMN has any <HP_NOK>"
-	line "damage counter on it,Choose a random"
-	line "card from your opponents hand.reveal" 
-	line "it and shuffles it back into their"
-	line "deck.[If it was affected by a status"
-	line "condition, repeat this effect again]"
+	text "If the Defending PKMN has any [<HP_NOK>]"
+	line "damage counter on it: your opponent"
+	line "randomly reveals a card from their" 
+	line "hand and shuffles it back into their"
+	line "deck [If it was affected by a status"
+	line "condition, apply this effect again]"
 	done
 SeedotName:
 	text "Seedot"
@@ -874,4 +874,437 @@ DrapionDescription:
 	text "Booster Pack: (LABORATORY)"
 	line "OG Set: (Platinum 123/P-PROMO)"
 	line "OG illustrator: (Ryo Ueda)"
+	done
+PainAmplifierName:
+	text "Pain Amplifier"
+	done
+PainAmplifierDescription:
+	text "Put 1 damage counter on each of your"
+	line "opponent's damaged Pkmn."
+	done
+DynamicSlashName:
+	text "Dynamic Slash"
+	done
+DynamicSlashDescription:
+	text "You discard 1 card from your hand,"
+	line "to use this Attack."
+	done
+GroupSwimName:
+	text "Group Swim"
+	done
+
+GroupSwimDescription:
+	text "Search your deck for a <WATER> PKMN and"
+	line "put it into your hand. Then, shuffle"
+	line "your deck."
+	done
+TimeTravelName:
+	text "Time Travel"
+	done
+TimeTravelDescription:
+	text "Once per turn, When you play this"
+	line "PKMN from your hand, you can use"
+	line "this effect: your current active"
+	line "PKMN can evolve this turn."
+	done
+PhantomTorrentName:
+	text "Phantom Torrent"
+	done
+BubbleDropName:
+	text "Bubble Drop"
+	done
+BubbleDropDescription:
+	text "Before doing damage, you can Bounce"
+	line "1 <WATER> Energy attached to this PKMN"
+	line "to your hand; change the Defending"
+	line "PKMN Weakness type to <WATER> (the amount"
+	line "doesn't change)."
+	done
+GibleName:
+	text "Gible"
+	done
+GibleDescription:
+	text "Booster Pack: COLOSSEUM"
+	line "OG Set: Promo-A46 (Pocket)"
+	line "OG Artist: Uninori"
+	done
+SprigatitoName:
+	text "Sprigatito"
+	done
+SprigatitoDescription:
+	text "Sprigatito"
+	done
+FloragatoName:
+	text "Floragato"
+	done
+FloragatoDescription:
+	text "Floragato"
+	done
+MeowscaradaName:
+	text "Meowscarada"
+	done
+MeowscaradaDescription:
+	text "Meowscarada"
+	done
+CharcadetName:
+	text "Charcadet"
+	done
+CharcadetDescription:
+	text "Charcadet"
+	done
+ChimcharName:
+	text "Chimchar"
+	done
+ChimcharDescription:
+	text "Chimchar"
+	done
+MonfernoName:
+	text "Monferno"
+	done
+MonfernoDescription:
+	text "Monferno"
+	done
+InfernapeName:
+	text "Infernape"
+	done
+InfernapeDescription:
+	text "Infernape"
+	done
+GligarName:
+	text "Gligar"
+	done
+GligarDescription:
+	text "Gligar"
+	done
+GliscorName:
+	text "Gliscor"
+	done
+GliscorDescription:
+	text "Gliscor"
+	done
+SableyeName:
+	text "Sableye"
+	done
+SableyeDescription:
+	text "Sableye"
+	done
+PoochyenaName:
+	text "Poochyena"
+	done
+PoochyenaDescription:
+	text "Poochyena"
+	done
+MightyenaName:
+	text "Mightyena"
+	done
+MightyenaDescription:
+	text "Mightyena"
+	done
+ZangooseName:
+	text "Zangoose"
+	done
+ZangooseDescription:
+	text "Zangoose"
+	done
+FlabebeName:
+	text "Flabébé"
+	done
+FlabebeDescription:
+	text "Flabébé"
+	done
+FloetteName:
+	text "Floette"
+	done
+FloetteDescription:
+	text "Floette"
+	done
+FlorgesName:
+	text "Florges"
+	done
+FlorgesDescription:
+	text "Florges"
+	done
+SnomName:
+	text "Snom"
+	done
+SnomDescription:
+	text "Snom"
+	done
+FrosmothName:
+	text "Frosmoth"
+	done
+FrosmothDescription:
+	text "Frosmoth"
+	done
+SewaddleName:
+	text "Sewaddle"
+	done
+SewaddleDescription:
+	text "Sewaddle"
+	done
+SwadloonName:
+	text "Swadloon"
+	done
+SwadloonDescription:
+	text "Swadloon"
+	done
+LeavannyName:
+	text "Leavanny"
+	done
+LeavannyDescription:
+	text "Leavanny"
+	done
+PinecoName:
+	text "Pineco"
+	done
+PinecoDescription:
+	text "Pineco"
+	done
+ForretressName:
+	text "Forretress"
+	done
+ForretressDescription:
+	text "Forretress"
+	done
+NoibatName:
+	text "Noibat"
+	done
+NoibatDescription:
+	text "Noibat"
+	done
+NoivernName:
+	text "Noivern"
+	done
+NoivernDescription:
+	text "Noivern"
+	done
+GrowlitheName:
+	text "Growlithe"
+	done
+GrowlitheDescription:
+	text "Growlithe"
+	done
+ArcanineName:
+	text "Arcanine"
+	done
+ArcanineDescription:
+	text "Arcanine"
+	done
+SlugmaName:
+	text "Slugma"
+	done
+SlugmaDescription:
+	text "Slugma"
+	done
+MagcargoName:
+	text "Magcargo"
+	done
+MagcargoDescription:
+	text "Magcargo"
+	done
+
+EnergySwitchName:
+	text "Energy Switch"
+	done
+
+EnergySwitchDescription:
+	text "Move a Basic Energy from 1 of your"
+	line "Pokémon to another of your Pokémon."
+	done
+PotionEnergyName:
+	text "Potion Energy"
+	done
+PotionEnergyDescription:
+	text "      -[Special Energy Card]-"
+	line "Provides 1 [<COLORLESS>] Energy. When you"
+	line "attach this card from your hand to"
+	line "a PKMN, Heal 10 damage from it."
+	done
+FullHealEnergyName:
+	text "Full Heal Energy"
+	done
+FullHealEnergyDescription:
+	text "      -[Special Energy Card]-"
+	line "Provides 1 [<COLORLESS>] Energy. When you"
+	line "attach this card from your hand to"
+	line "a PKMN, it recovers from all status"
+	line "conditions."
+	done
+DurantName:
+	text "Durant"
+	done
+DurantDescription:
+	text "Durant"
+	done
+PiplupName:
+	text "Piplup"
+	done
+PiplupDescription:
+	text "Piplup"
+	done
+PrinplupName:
+	text "Prinplup"
+	done
+PrinplupDescription:
+	text "Prinplup"
+	done
+EmpoleonName:
+	text "Empoleon"
+	done
+EmpoleonDescription:
+	text "Empoleon"
+	done
+RoxieName:
+	text "Roxie"
+	done
+RoxieDescription:
+	text "Draw a card. If your active PKMN has"
+	line "any <DARKNESS> energy attached: Both Active"
+	line "PKMN are now Poisoned <POISONED>."
+	done
+RoxieDescription2:
+	text "[Supporter rule]: You cant play it"
+	line "during the first turn. You can only"
+	line "play 1 Supporter during your turn."
+	line ""
+	line "Booster Pack: (LOST ISLE)"
+	line "OG Set: (Chaos Rising 081)"
+	line "OG illustrator: (Mochipuyo/Nobusawa)"
+	done
+RevivalBlessingDescription:
+	text "If your Bench isn't full: Put 1 PKMN"
+	line "from your discard pile onto your"
+	line "bench as a basic PKMN. then, Put"
+	line "damage counters on that PKMN equal"
+	line "to half its HP (rounded down)."
+	done
+ScarabCycleName:
+	text "Scarab Cycle"
+	done
+ScarabCycleDescription:
+	text "If you have 20 or more cards in your"
+	line "Discard Pile: shuffle this card and"
+	line "any cards attached to it into your"
+	line "deck. Then, Take 1 Prize Card."
+	done
+RollingRoundName:
+	text "Rolling Round"
+	done
+RollingRoundDescription:
+	text "Search your deck for a PKMN and"
+	line "discard it. Shuffle your deck."
+	line "Then, Your opponent Switches out"
+	line "their Active PKMN with 1 of their"
+	line "Benched PKMN."
+	done
+DoubleIronBashName:
+	text "Double Iron Bash"
+	done
+DoubleIronBashDescription:
+	text "Flip 2 coins. This attack does 20"
+	line "damage for each heads. If the"
+	line "defending PKMN has <FIRE> a Weakness,"
+	line "this does +30 damage."
+	done
+LiquidMetalName:
+	text "Liquid Metal"
+	done
+LiquidMetalDescription:
+	text "During your opponent's next turn,"
+	line "the Defending PKMN attacks does -20"
+	line "less damage and this PKMN takes -20"
+	line "less damage."
+	done
+PackHuntingName:
+	text "Pack Hunting"
+	done
+
+PackHuntingDescription:
+	text "Search your deck for a <DARKNESS> PKMN and"
+	line "put it into your hand. Then, shuffle"
+	line "your deck."
+	done
+DroughtName:
+	text "Drought"
+	done
+DroughtDescription:
+	text "Attach up to 2 <FIGHTING> Energy cards from"
+	line "your hand to 1 of your PKMN."
+	done
+HighWaterName:
+	text "High Water"
+	done
+HighWaterDescription:
+	text "Attach up to 2 <WATER> Energy cards from"
+	line "your hand to 1 of your PKMN."
+	done
+GiantWhirlpoolName:
+	text "Giant Whirlpool"
+	done
+GiantWhirlpoolDescription:
+	text "You can Bounce 2 [<WATER>] Energy"
+	line "attached to this PKMN to your hand;"
+	line "this attack does +40 damage."
+	done
+FloralBreezeName:
+	text "Floral Breeze"
+	done
+FloralBreezeDescription:
+	text "Heal 10 damage from each of your"
+	line "PKMN at the end of your turn. The effect of"
+	line "[Floral Breeze] doesn't stack."
+	done
+SecondSightName:
+	text "Second Sight"
+	done
+SecondSightDescription:
+	text "Once per turn, Look at the top 3"
+	line "cards of either player's deck and"
+	line "put them back in any order."
+	done
+FutureFortuneName:
+	text "Future Fortune"
+	done
+FutureFortuneDescription:
+	text "Discard the top card of your"
+	line "opponent's deck. If it is an Energy;"
+	line "draw 3 cards."
+	done
+FutureDangerName:
+	text "Future Danger"
+	done
+FutureDangerDescription:
+	text "Discard the top card of your"
+	line "opponent's deck. If it is a PKMN"
+	line "card; Deal 20 damage to 1 of your"
+	line "opponent's PKMN at random. then,"
+	line "the Defending PKMN is now Confused."
+	done
+FutureAwareName:
+	text "Future Aware"
+	done
+FutureAwareDescription:
+	text "Discard the top card of your"
+	line "opponent's deck. If it is a Trainer;"
+	line "During your opponent's next turn,"
+	line "this PKMN takes 0 damage from"
+	line "attacks that deal 40 damage or less."
+	done
+HypnoticFragranceName:
+	text "Hypnotic Fragrance"
+	done
+HypnoticFragranceDescription:
+	text "Flip a coin. If heads, the Defending"
+	line "PKMN is now Asleep. If you healed HP"
+	line "this turn, draw a card."
+	done
+MagicalLeafName:
+	text "Magical Leaf"
+	done
+MagicalLeafDescription:
+	text "Flip a coin. If heads, this attack"
+	line "does +10 damage. If your opponent"
+	line "has 3 or more basic Energies in the"
+	line "Discard Pile, Heal 20 Damage from"
+	line "this PKMN."
 	done

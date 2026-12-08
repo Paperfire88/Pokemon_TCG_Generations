@@ -76,9 +76,8 @@ VoltswitchDescription:
 	done
 	
 NuzzleDescription:
-	text "Flip a coin. If heads, the Defending"
-	line "PKMN is now Paralyzed.Either Way,"
-	line "Draw a Card."
+	text "Draw a Card. Flip a coin. If heads,"
+	line "the Defending PKMN is now Paralyzed."
 	done
 
 RainbowBurnDescription:
@@ -193,7 +192,7 @@ PoisonBoostName:
 	done
 
 PoisonBoostDescription:
-	text "If the Defending PKMN is <POISONED> Poisoned,"
+	text "If the Defending PKMN is Poisoned,"
 	line "this does +30 damage."
 	done
 
@@ -203,11 +202,10 @@ DigDrainName:
 
 SharpshootingDescription:
 	text "This attack does +10 damage for each"
-	line "extra <WATER> energy attached to this"
-	line "PKMN (in addition to its attack cost"
-	line "and up to +30 damage). This attack"
-	line "also does 20 damage to 1 of your"
-	line "opponent's Benched PKMN. (If any.)"
+	line "<WATER> Energy attached to this PKMN"
+	line "(up to 3), in addition to the attack"
+	line "cost.This attack also does 20 damage"
+	line "to 1 of your opponent's Benched PKMN"
 	line "(Don't apply Weakness/Resistance)"
 	done
 
@@ -806,10 +804,9 @@ LuckyFindName:
 	done
 
 LuckyFindDescription:
-	text "Flip a coin. If heads, Search your"
-	line "deck for a Trainer Card and put"
-	line "it into your hand. Then, shuffle"
-	line "your deck."
+	text "Search your deck for an Item card"
+	line "and put it into your hand. Then,"
+	line "shuffle your deck."
 	done	
 PowerGemName:
 	text "Power Gem"
@@ -980,7 +977,7 @@ DarkDestructionName:
 DarkDestructionDescription:
 	text "Does +10 damage for each damage"
 	line "counter on this PKMN. If this PKMN" 
-	line "has 4 or more <DARKNESS> energy attached"
+	line "has 4 or more [<DARKNESS>] energy attached"
 	line "to it; Discard the top 3 cards of"
 	line "each player's deck."
 	done
@@ -1320,3 +1317,138 @@ Choose1FireEnergyCardsFromDiscardPileText:
 	text "Choose 1 <FIRE> Energy card"
 	line "from the Discard Pile."
 	done
+SharingDreamsName:
+	text "Sharing Dreams"
+	done
+SharingDreamsDescription:
+	text "This attack can be used even if this"
+	line "PKMN is Asleep."
+	line "If the Defending PKMN is Asleep,"
+	line "Choose 1 Attack from the Defending"
+	line "PKMN and use it as this attack."
+	line "(Ignoring its Energy Cost.)"
+	done
+PrecognitiveDreamName:
+	text "Precognitive Dream"
+	done
+PrecognitiveDreamDescription:
+	text "This attack can be used even if this"
+	line "PKMN is Asleep. Draw 2 cards. Then,"
+	line "This PKMN is now Asleep."
+	done
+CollectingProwessName:
+	text "Collecting Prowess"
+	done
+CollectingProwessDescription:
+	text "If you have more cards in your hand"
+	line "than your opponent, Move any Energy"
+	line "from the defending PKMN to 1 of your"
+	line "opponent's Benched PKMN. Otherwise,"
+	line "Draw 2 cards."
+	done
+DragonbladeName:
+	text "Dragonblade"
+	done
+DragonbladeDescription:
+	text "Discard the top 3 cards from your"
+	line "Deck. After doing damage, if the"
+	line "defending PKMN is [K.O.]: during"
+	line "your opponent's next turn, prevent"
+	line "all damage deal to this PKMN."
+	done
+DraconicBloodName:
+	text "Draconic-Blood"
+	done
+DraconicBloodDescription:
+	text "If the defending PKMN has 100 or"
+	line "more remaining HP: Attacks used by"
+	line "this PKMN deal +20 more damage to"
+	line "the active PKMN."
+	done
+GuardClawName:
+	text "Guard Claw"
+	done
+GuardClawDescription:
+	text "Discard the top card of your deck."
+	line "If it is a PKMN card; During your"
+	line "opponents next turn, this PKMN takes"
+	line "-20 less damage."
+	done
+StunNeedleDescription:
+	text "If your Opponent's PKMN is a Stage 2"
+	line "PKMN: the Defending PKMN is now"
+	line "Paralyzed and this PKMN takes 20"
+	line "recoil damage."
+	done
+DevourName:
+	text "Devour"
+	done
+DevourDescription:
+	text "Discard the top card of your"
+	line "opponent's deck for each [Durant]"
+	line "in play."
+	done
+SmashTurnDescription:
+	text "Put 1 damage counter on each of your"
+	line "opponent's damaged Pkmn. After doing"
+	line "damage, you can Switch this PKMN"
+	line "with 1 of your Benched PKMN (If any)"
+	done
+HeatingUpName:
+	text "Heating-Up"
+	done
+HeatingUpDescription:
+	text "Once per turn, If this is your"
+	line "active PKMN: Attach 1 <FIRE>"
+	line "Energy card from your discard pile"
+	line "to this PKMN. then, Put 2 Damage"
+	line "counters on it."
+	done
+ContinuousFireballName:
+	text "Flame Cannon"
+	done
+ContinuousFireballDescription:
+	text "Flip coins for each <FIRE> Energy cards"
+	line "attached to this PKMN. This attack"
+	line "does 40 damage for each Heads, then"
+	line "discard that many <FIRE> energy cards"
+	line "from this PKMN."
+	done
+VampiricFangsName:
+	text "Vampiric Fangs"
+	done
+VampiricFangsDescription:
+	text "Heal this PKMN for the damage done."
+	line "If the Defending PKMN is Affected By"
+	line "a Status Condition, this attack"
+	line "does +20 damage."
+	done
+DeadlyToxinName:
+	text "Deadly Toxin"
+	done
+DeadlyToxinDescription:
+	text "The Defending PKMN is now Poisoned."
+	line "If it was already Poisoned, it's"
+	line "also Burned. If it had 2 or more"
+	line "Status Conditions on it, it's also"
+	line "Paralyzed."
+	done
+RecreationName:
+	text "Re-creation"
+	done
+RecreationDescription:
+	text "Choose 1 Attack from a PKMN in Play"
+	line "and use it as this attack. (Ignoring"
+	line "its Energy Cost.)"
+	done
+RainbowEnergyName:
+    text "Rainbow Energy"
+    done
+RainbowEnergyDescription:
+    text "Deal 10 Damge to the Pokémon you"
+    line "attached this Energy to."
+    line "While Attached to a Pokémon, This"
+    line "Energy counts as any colored Energy."
+    line "(still pays only for 1 energy cost)."
+    line "it Doesn't count as a basic Energy."
+    done

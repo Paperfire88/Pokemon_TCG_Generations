@@ -12,6 +12,9 @@ CardPointers::
 	dab DoubleColorlessEnergyCard
 	dab RecycleEnergyCard
 	dab MemoryEnergyCard
+	dab PotionEnergyCard
+	dab FullHealEnergyCard
+	dab RainbowEnergyCard
 	;Grass
 	dab ChikoritaCard
 	dab BayleefCard
@@ -25,8 +28,6 @@ CardPointers::
 	dab DecidueyeCard
 	dab ShelmetCard
 	dab AccelgorCard
-	dab KarrablastCard
-	dab EscavalierCard
 	dab IllumiseCard
 	dab VolbeatCard
 	dab ApplinCard
@@ -43,8 +44,6 @@ CardPointers::
 	dab TrevenantCard
 	dab SnoverCard
 	dab AbomasnowCard
-	dab FerroseedCard
-	dab FerrothornCard
 	dab TangelaLv8Card
 	dab TangrowthCard	
 	dab ScytherCard
@@ -55,6 +54,12 @@ CardPointers::
 	dab RoseliaCard
 	dab RoseradeCard
 	dab LeafeonCard
+	dab SprigatitoCard
+	dab FloragatoCard
+	dab MeowscaradaCard
+	dab SewaddleCard
+	dab SwadloonCard
+	dab LeavannyCard
 	dab ShayminCard
 	;Fire
 	dab TepigCard
@@ -79,6 +84,11 @@ CardPointers::
 	dab MagbyCard
 	dab MagmarLv24Card
 	dab MagmortarCard
+	dab ChimcharCard
+	dab MonfernoCard
+	dab InfernapeCard
+	dab GrowlitheCard
+	dab ArcanineCard
 	dab FlareonLv28Card
 	dab TortunatorCard
 	dab FuecocoCard
@@ -91,7 +101,10 @@ CardPointers::
 	dab BagonCard
 	dab ShelgonCard
 	dab SalamenceCard
-	dab DruddigonCard
+	dab CharcadetCard
+	dab ArmarougeCard
+	dab SlugmaCard
+	dab MagcargoCard
 	dab CharmanderCard
 	dab CharmeleonCard
 	dab CharizardCard
@@ -105,11 +118,14 @@ CardPointers::
 	dab BruxishCard
 	dab BuizelCard
 	dab FloatzelCard
-	dab SeelCard
-	dab DewgongCard
+	dab SnomCard
+	dab FrosmothCard
 	dab SnoruntCard
 	dab GlalieCard
 	dab FroslassCard
+	dab PiplupCard
+	dab PrinplupCard
+	dab EmpoleonCard
 	dab TympoleCard
 	dab PalpitoadCard
 	dab SeismitoadCard
@@ -139,8 +155,6 @@ CardPointers::
 	dab SwinubCard
 	dab PiloswineCard
 	dab MamoswineCard
-	dab OmanyteCard
-	dab OmastarCard
 	dab RegiceCard
 	dab SuicuneCard
 	dab KyogreCard
@@ -164,6 +178,9 @@ CardPointers::
 	dab ElekidCard
 	dab ElectabuzzLv35Card
 	dab ElectivireCard
+	dab PawmiCard
+	dab PawmoCard
+	dab PawmotCard
 	dab PincurchinCard
 	dab GrubbinCard
 	dab CharjabugCard
@@ -191,8 +208,6 @@ CardPointers::
 	dab KrookodileCard
 	dab ClobbopusCard
 	dab GrapploctCard
-	dab MeowthCard
-	dab PerrserkerCard
 	dab SilicobraCard
 	dab SandacondaCard
 	dab MankeyCard
@@ -216,14 +231,15 @@ CardPointers::
 	dab HitmonleeCard
 	dab HitmonchanCard
 	dab HitmontopCard
-	dab CufantCard
-	dab CopperajahCard
+	dab GligarCard
+	dab GliscorCard
+	dab GibleCard
+	dab GabiteCard
+	dab GarchompCard
 	dab Jangmo_oCard
 	dab Hakamo_oCard
 	dab Kommo_oCard
 	dab HawluchaCard
-	dab KabutoCard
-	dab KabutopsCard
 	dab TyruntCard
 	dab TyrantrumCard
 	dab ScizorCard
@@ -235,8 +251,6 @@ CardPointers::
 	dab RaltsCard
 	dab KirliaCard
 	dab GardevoirCard
-	dab InkayCard
-	dab MalamarCard
 	dab DuskullCard
 	dab DusclopsCard
 	dab DusknoirCard
@@ -262,12 +276,12 @@ CardPointers::
 	dab RibombeeCard
 	dab NatuCard
 	dab XatuCard
+	dab FlabebeCard
+	dab FloetteCard
+	dab FlorgesCard
 	dab GothitaCard
 	dab GothoritaCard
 	dab GothitelleCard
-	dab BeldumCard
-	dab MetangCard
-	dab MetagrossCard
 	dab PumpkabooCard
 	dab GourgeistCard
 	dab GolettCard
@@ -285,6 +299,8 @@ CardPointers::
 	dab DeinoCard
 	dab ZweilousCard
 	dab HydreigonCard
+	dab PoochyenaCard
+	dab MightyenaCard
 	dab MurkrowCard
 	dab HonchkrowCard
 	dab SkrelpCard
@@ -301,6 +317,9 @@ CardPointers::
 	dab VenipedeCard
 	dab WhirlipedeCard
 	dab ScolipedeCard
+	dab InkayCard
+	dab MalamarCard
+	dab SableyeCard
 	dab CroagunkCard
 	dab ToxicroakCard
 	; dab CorphishCard
@@ -315,8 +334,6 @@ CardPointers::
 	dab SeedotCard
 	dab NuzleafCard
 	dab ShiftryCard
-	dab PawniardCard
-	dab BisharpCard
 	dab GastlyCard
 	dab HaunterCard
 	dab GengarCard
@@ -330,8 +347,15 @@ CardPointers::
 	dab AronCard
 	dab LaironCard
 	dab AggronCard
+	dab PinecoCard
+	dab ForretressCard
+	dab KarrablastCard
+	dab EscavalierCard
+	dab FerroseedCard
+	dab FerrothornCard
 	dab BronzorCard
 	dab BronzongCard
+	dab DurantCard
 	dab OnixCard
 	dab SteelixCard
 	dab GimmighoulCard
@@ -341,12 +365,23 @@ CardPointers::
 	dab KlinkCard
 	dab KlangCard
 	dab KlinklangCard
+	dab MeowthCard
+	dab PerrserkerCard
+	dab CufantCard
+	dab CopperajahCard
+	dab ShieldonCard
+	dab BastiodonCard
+	dab PawniardCard
+	dab BisharpCard
 	dab SkarmoryCard
 	dab HonedgeCard
 	dab DoubladeCard
 	dab AegislashCard
 	dab MeltanCard
 	dab MelmetalCard
+	dab BeldumCard
+	dab MetangCard
+	dab MetagrossCard
 	dab JirachiCard
 	dab RegisteelCard
 	;Colorless
@@ -358,6 +393,7 @@ CardPointers::
 	dab TailowCard
 	dab SwellowCard
 	dab CyclizarCard
+	dab ZangooseCard
 	dab TogepiCard
 	dab TogeticCard
 	dab TogekissCard
@@ -379,6 +415,8 @@ CardPointers::
 	dab DrampaCard
 	dab MunchlaxCard
 	dab SnorlaxCard
+	dab NoibatCard
+	dab NoivernCard
 	dab GoomyCard
 	dab SliggooCard
 	dab GoodraCard
@@ -397,6 +435,7 @@ CardPointers::
 	dab MrFujiCard
 	dab LassCard
 	dab ImakuniCard
+	dab RoxieCard
 	dab PokemonCenterCard
 	dab CopycatCard
 	dab RoseannesResearchCard
@@ -408,6 +447,7 @@ CardPointers::
 	dab MoonStoneCard
 	dab PokemonTraderCard
 	dab AcroBikeCard
+	dab EnergySwitchCard
 	dab EnergyRetrievalCard
 	dab SuperEnergyRetrievalCard
 	dab EnergyRemovalCard
@@ -423,16 +463,18 @@ CardPointers::
 	dab FullHealCard
 	dab DevolutionSprayCard
 	dab ReviveCard
-	dab RareCandyCard
+	dab WallyCard
 	dab PlusPowerCard
 	dab DefenderCard
+	dab ExpShareCard
 	dab RecycleCard
 	dab PokemonFluteCard
 	dab SuperRodCard
 	dab ScoopUpCard
 	dab SwitchCard
+	dab SwitchingCupsCard
 	dab PokedexCard
 	dab ItemFinderCard
-	dab ComputerSearchCard
+	dab RedCard
 	dwb NULL, $0
 	assert_table_length NUM_CARDS + 2

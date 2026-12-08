@@ -963,7 +963,7 @@ ScriptCommand_PickNextMan1RequestedCard:
 
 Man1RequestedCardsList:
 	dw VIBRAVA
-	dw OMASTAR
+	dw GARCHOMP
 	dw BRELOOM
 	dw DARMANITAN
 	dw FERROTHORN
