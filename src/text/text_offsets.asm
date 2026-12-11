@@ -4499,3 +4499,10 @@ TextOffsets::
 	textpointer SwitchingCupsName
 	textpointer SwitchingCupsDescription
 	textpointer SwitchingCupsDescription2
+	textpointer StadiumText
+	textpointer MayOnlyUseOneStadiumCardText
+	textpointer ThereIsAlreadyAnEqualStadiumInPlayText
+	textpointer EchoGymName
+	textpointer EchoGymDescription
+	textpointer EchoGymDescription2
+	textpointer YouCannotUseStadiumCardsDuringTheFirstTurnText

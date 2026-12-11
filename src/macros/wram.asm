@@ -121,6 +121,9 @@ MACRO duel_vars
 ; Cards in the discard pile go first, cards still in the deck go last, and others go in-between.
 \1DeckCards::                    ds DECK_SIZE
 
+; stores the card index of the player's active Stadium card
+\1StadiumCard::                  ds $1
+
 ; Stores x = (60 - deck remaining cards).
 ; The first x cards in the \1DeckCards array are no longer in the drawable deck this duel.
 ; The top card of the duelist's deck is at \1DeckCards + [\1NumberOfCardsNotInDeck].
@@ -221,5 +224,5 @@ MACRO duel_vars
 ; see LAST_TURN_EFFECT_* constants.
 \1ArenaCardLastTurnEffect::      ds $1
 
-	ds $7
+	ds $6
 ENDM

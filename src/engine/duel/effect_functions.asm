@@ -5801,6 +5801,7 @@ Defender_AttachDefenderEffect:
 
 ; increase number of Defender cards of this location by 1
 	ldh a, [hTemp_ffa0]
+	farcall PrintAttachedEnergyToPokemon
 	add DUELVARS_ARENA_CARD_ATTACHED_TOOL
 	get_turn_duelist_var
 	inc [hl]

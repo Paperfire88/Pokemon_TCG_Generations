@@ -1,4 +1,4 @@
-;14/19
+;15/19
 ArcanineCardGfx::
 	INCBIN "gfx/cards/arcanine.pal"
 	INCBIN "gfx/cards/arcanine.attrmap"	
@@ -55,3 +55,7 @@ SwitchingCupsCardGfx::
 	INCBIN "gfx/cards/switching_cups.pal"
 	INCBIN "gfx/cards/switching_cups.attrmap"	
 	INCBIN "gfx/cards/switching_cups.2bpp"
+EchoGymCardGfx::
+	INCBIN "gfx/cards/echogym.pal"
+	INCBIN "gfx/cards/echogym.attrmap"	
+	INCBIN "gfx/cards/echogym.2bpp"

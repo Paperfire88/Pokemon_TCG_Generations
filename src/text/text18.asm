@@ -132,3 +132,39 @@ SwitchingCupsDescription2:
 	line "OG Set: (Evolving Skies 162)"
 	line "OG illustrator: (Ryo Ueda)"
 	done
+StadiumText:
+	text " Stadium"
+	done
+MayOnlyUseOneStadiumCardText:
+	text "You already used a Stadium card"
+	line "this turn."
+	done
+ThereIsAlreadyAnEqualStadiumInPlayText:
+	text "There is already another Stadium"
+	line "card with the same name in play."
+	done
+YouCannotUseStadiumCardsDuringTheFirstTurnText:
+	text "You can't use Stadium cards during"
+	line "the first turn of the game."
+	done
+EchoGymName:
+	text "Echo Gym"
+	done
+EchoGymDescription:
+	text "This card stays in play. Discard it"
+	line "if another Stadium card is played."
+	line ""
+	line "Whenever an card or effect discards"
+	line "another player's non-<COLORLESS> Energy card"
+	line "from a PKMN, return that Energy card"
+	line "to its owner's hand."
+	done
+EchoGymDescription2:
+	text "[Stadium rule]: Can't be played if"
+	line "it's the 1st turn, if a Stadium with"
+	line "the same name is on play, or if you"
+	line "already played a Stadium this turn."
+	line "Booster Pack: (LOST ISLE)"
+	line "OG Set: (Neo Genesis 84) by"
+	line "Shin-ichi Yoshikawa, CR CG gangs"
+	done

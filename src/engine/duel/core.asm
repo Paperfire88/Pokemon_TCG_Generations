@@ -4782,6 +4782,9 @@ DisplayEnergyOrTrainerCardPage:
 	ld hl, CardPageToolTextData
 	cp TYPE_TOOL
 	jr z, .got_card_tag
+	ld hl, CardPageStadiumTextData
+	cp TYPE_STADIUM
+	jr z, .got_card_tag
 	ld hl, CardPageSupporterTextData
 	cp TYPE_SUPPORTER
 	jr z, .got_card_tag
@@ -4814,7 +4817,10 @@ CardPageItemTextData:
 	db $ff
 CardPageToolTextData:
 	textitem 1, 5, ToolText
-	db $ff	
+	db $ff
+CardPageStadiumTextData:
+	textitem 1, 5, StadiumText
+	db $ff
 ; display the card details of the card in wLoadedCard1
 ; print the text at hl
 _DisplayCardDetailScreen:
@@ -6004,17 +6010,8 @@ DisplayOpponentUsedAttackScreen:
 ; hTempCardIndex_ff9f contains the card's deck index
 DisplayUsedTrainerCardDetailScreen::
 	ldh a, [hTempCardIndex_ff9f]
-	call LoadCardDataToBuffer1_FromDeckIndex
-	ld a, [wLoadedCard1Type]
-	cp TYPE_TRAINER
-	jr c, .tool
-	cp TYPE_SUPPORTER
-	jr c, .tool
-	ldh a, [hTempCardIndex_ff9f]
 	ldtx hl, UsedText
 	jp DisplayCardDetailScreen
-.tool
-	jp PrintAttachedEnergyToPokemon
 
 ; prints the name and description of a trainer card, along with the
 ; "Used xxx" text in a text box. this function is used to show the player
@@ -6494,6 +6491,8 @@ OppAction_PlayTrainerCard:
 	ld a, $01
 	ld [wSkipDuelistIsThinkingDelay], a
 	ld a, [wLoadedCard1Type]
+	cp TYPE_STADIUM
+	jr z, .stadium_card
 	cp TYPE_SUPPORTER
 	ret nz
 .supporter_card
@@ -6502,6 +6501,11 @@ OppAction_PlayTrainerCard:
 	ret z  ; unable to play during the first turn
 	ld a, [wAlreadyPlayedEnergy]
 	or PLAYED_SUPPORTER_THIS_TURN
+	ld [wAlreadyPlayedEnergy], a
+	ret
+.stadium_card
+	ld a, [wAlreadyPlayedEnergy]
+	or PLAYED_STADIUM_THIS_TURN
 	ld [wAlreadyPlayedEnergy], a
 	ret
 
@@ -7806,6 +7810,9 @@ InitializeDuelVariables:
 	inc l
 	dec c
 	jr nz, .init_play_area
+	; initialize to $ff the active stadium card
+	ld l, DUELVARS_STADIUM_CARD
+	ld [hl], $ff
 	ret
 
 ; draw [wDuelInitialPrizes] cards from the turn holder's deck and place them as prizes:

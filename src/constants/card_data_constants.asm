@@ -129,7 +129,8 @@ DEF TYPE_ENERGY EQU const_value		   ; $10
 	const TYPE_TRAINER                 ; $20
 	const TYPE_TOOL       			   ; $21
 	const TYPE_SUPPORTER			   ; $22
-DEF NUM_CARD_TYPES EQU const_value - 15
+	const TYPE_STADIUM				   ; $23
+DEF NUM_CARD_TYPES EQU const_value - 16
 
 DEF TYPE_PKMN      EQU %1111
 DEF TYPE_ENERGY_F  EQU 4

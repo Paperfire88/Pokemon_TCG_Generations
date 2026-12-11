@@ -465,4 +465,5 @@
 	const POKEDEX                     ; $d7
 	const ITEM_FINDER                 ; $da
 	const RED             ; $d6
+	const ECHO_GYM
 DEF NUM_CARDS EQU const_value - 1

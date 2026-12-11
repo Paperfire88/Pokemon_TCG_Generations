@@ -476,5 +476,6 @@ CardPointers::
 	dab PokedexCard
 	dab ItemFinderCard
 	dab RedCard
+	dab EchoGymCard
 	dwb NULL, $0
 	assert_table_length NUM_CARDS + 2

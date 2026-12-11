@@ -9663,3 +9663,14 @@ RayquazaCard:
 	db 95 ; level
 	tx RayquazaDescription ; description
 	db 3
+
+EchoGymCard:
+	db TYPE_STADIUM ; type
+	gfx EchoGymCardGfx ; gfx
+	tx EchoGymName ; name
+	db DIAMOND ; rarity
+	db LOST_ISLE | NONE ; sets
+	dw ECHO_GYM
+	dw StadiumCardEffectCommands  ; effect commands
+	tx EchoGymDescription ; description
+	tx EchoGymDescription2 ; description (cont)

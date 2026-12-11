@@ -2913,6 +2913,8 @@ PrintConfirmationCardList:
 	push de
 	push bc
 	ld a, [wLoadedCard1Type]
+	cp TYPE_STADIUM
+	jr nc, .stadium
 	cp TYPE_ENERGY
 	jr nc, .not_pkmn_card
 
@@ -2941,6 +2943,9 @@ PrintConfirmationCardList:
 	cp TYPE_SUPPORTER
 	jr nc, .supporter
 	ld a, ICON_TILE_TRAINER
+	jr .got_tile
+.stadium
+	ld a, ICON_TILE_STADIUM
 	jr .got_tile
 .supporter
 	ld a, ICON_TILE_SUPPORTER
@@ -3003,6 +3008,7 @@ GetCardTypeIconPalette:
 	db ICON_TILE_STAGE_2_POKEMON, $2
 	db ICON_TILE_TRAINER,         $3
 	db ICON_TILE_SUPPORTER,       $2
+	db ICON_TILE_STADIUM,		  $3
 	db $00, $ff
 
 ; copies b bytes from hl to de

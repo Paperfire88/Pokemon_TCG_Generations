@@ -1860,8 +1860,18 @@ PlayTrainerCard::
 	call LoadNonPokemonCardEffectCommands
 	xor a
 	ld a, [wLoadedCard1Type]
+	cp TYPE_STADIUM
+	jr nc, .Stadium
 	cp TYPE_SUPPORTER
-	jr nz, .play_card
+	jr nc, .Supporter
+	jr .play_card
+.Stadium
+	ldtx hl, YouCannotUseStadiumCardsDuringTheFirstTurnText
+	ld a, [wDuelTurns]
+	or a
+	jr z, .cant_use
+	jr .play_card
+.Supporter
 	; Supporter Trainer
 	ldtx hl, MayOnlyUseOneSupporterCardText
 	ld a, [wAlreadyPlayedEnergy]

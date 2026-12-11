@@ -3139,3 +3139,8 @@ Selfdestruct60DMGEffectCommands:
 	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, TransferEnergyEnergyBombEffectCheck
 	dbw EFFECTCMDTYPE_REQUIRE_SELECTION, EnergyBomb_PlayerSelectEffect
 	db  $00
+StadiumCardEffectCommands:
+	db BANK("Effect Functions 2")
+	dbw EFFECTCMDTYPE_INITIAL_EFFECT_1, StadiumCard_PreconditionCheck
+	dbw EFFECTCMDTYPE_BEFORE_DAMAGE, StadiumCard_PutInPlayEffect
+	db  $00

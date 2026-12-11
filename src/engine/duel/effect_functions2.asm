@@ -5488,3 +5488,78 @@ Gigashock_BenchDamageEffect:
 	jr .loop_selection
 .done
 	jp SwapTurn
+
+; 1. A player may play only 1 Stadium card during their turn.
+; 2. If a Stadium card is already in play, any Stadium cards
+; 	 with the same name cannot be played.
+StadiumCard_PreconditionCheck:
+	ld a, [wAlreadyPlayedEnergy]
+	and PLAYED_STADIUM_THIS_TURN
+	scf
+	ret nz  ; already played
+
+	ld a, [wLoadedCard1ID]
+	ld e, a
+	ld d, 0
+	call CheckSpecificStadiumIsInPlay
+	ccf
+	ldtx hl, ThereIsAlreadyAnEqualStadiumInPlayText
+	ret
+
+StadiumCard_PutInPlayEffect:
+; discard previous Stadium, if any
+	call PutStadiumCardInDiscardPile  ; sets hl to duel var
+; store the Stadium and put it in play
+	ldh a, [hTempCardIndex_ff9f]
+	ld [hl], a
+	call RemoveCardFromHand  ; preserves af, hl, bc, de
+	call GetTurnDuelistVariable  ; preserves bc, de
+	ld [hl], CARD_LOCATION_STADIUM
+; discard previous opponent Stadium, if any
+	call SwapTurn
+	call PutStadiumCardInDiscardPile
+	jp SwapTurn
+
+; input:
+;		de: ID of the Stadium to check for
+; output:
+;		carry: set if the Stadium is not found
+CheckSpecificStadiumIsInPlay:
+	call SwapTurn
+	call .CheckTurnHolder
+	call SwapTurn
+	ret nc  ; found
+	; fallthrough
+
+; carry set if not found
+.CheckTurnHolder
+	ld a, DUELVARS_STADIUM_CARD
+	call GetTurnDuelistVariable
+	cp $ff
+	jr z, .no_stadium
+	push de
+	call GetCardIDFromDeckIndex  ; preserves hl
+	ld a, e
+	pop de
+	cp e
+	ret z  ; found
+.no_stadium
+	scf
+	ret
+; input: none
+; output:
+;		a: deck index of the previous Stadium card
+;		hl: pointing to DUELVARS_STADIUM_CARD variable
+;   carry: set if a Stadium was discarded
+; preserves: bc, de
+PutStadiumCardInDiscardPile:
+	ld a, DUELVARS_STADIUM_CARD
+	call GetTurnDuelistVariable
+	cp $ff
+	ret z  ; no stadium
+; reset duel variable
+	ld [hl], $ff
+; move stadium to discard pile
+	call PutCardInDiscardPile  ; preserves everything
+	scf
+	ret

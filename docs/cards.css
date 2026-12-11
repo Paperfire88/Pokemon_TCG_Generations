@@ -513,6 +513,15 @@ body {
   padding-left: 3rem;
 }
 
+.tcg-card--trainer .tcg-card__stadium {
+  flex: 2;
+  font-size: 1.2rem;
+  color: #33991f;
+  font-weight:bolder;
+  font-style:italic;
+}
+
+
 .tcg-card--energy .tcg-card__energy {
   flex: 2;
   font-size: 1.2rem;
@@ -694,6 +703,13 @@ body {
   letter-spacing: 0em;
   padding-right: 0.9rem;
 }
+.tcg-card--trainer .tcg-attack__description1 {
+  font-size: 0.9rem;
+  padding-left: 0.9rem;
+  letter-spacing: 0em;
+  padding-right: 0.9rem;
+  text-justify: newspaper;
+}
 .tcg-card--energy .tcg-attack__description {
   font-size: 0.9rem;
   padding-left: 0.9rem;
@@ -761,6 +777,18 @@ body {
   font-weight: bolder;
   color: #5a3fa6;
   font-size: 0.5.9rem;
+}
+.tcg-card__attributes .tcg-card__stadiumRule {
+  font-weight: bolder;
+  color: #33991f;
+  font-size: 0.5rem;
+  padding: 0rem 0rem;
+}
+
+.tcg-card__attributes .tcg-card__stadiumRuleDec {
+  align-content:center;
+  letter-spacing: 0;
+  font-size: 0.4rem;
 }
 
 .tcg-card--darkness .tcg-card__attributes dt {
